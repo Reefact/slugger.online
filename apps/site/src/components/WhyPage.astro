@@ -5,7 +5,7 @@ import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
 import { axes, freshnessDays, options, rightOfReply, verifiedOn } from '../comparison';
 
-import { tables } from '../copy';
+import { playgroundIn, tables } from '../copy';
 import type { Locale } from '../copy';
 
 interface Props {
@@ -220,7 +220,9 @@ const others = options.filter((option) => option.id !== 'slugger');
             lead={copy.why.exitLead}
             offers={['Slugger', 'Slugger.Core']}
             placement={placements.afterTheComparison}
-            extra={{ href: '/playground/', label: copy.why.exitExtra }}
+            {/* The playground takes no prefix, so it is handed the language instead (§6.6).
+                A bare address here would open an English one without a word about it. */}
+            extra={{ href: playgroundIn(locale), label: copy.why.exitExtra }}
         />
 
         <p class="prose">
