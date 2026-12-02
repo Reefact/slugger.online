@@ -19,10 +19,17 @@ import { join } from 'node:path';
 /** Below this, what is left is a word or two of punctuation rather than a sentence. */
 const WORDS = 3;
 
-const roots = ['apps/site/src/pages', 'apps/site/src/components', 'apps/site/src/layouts'];
+// The playground is a half of this site, not a neighbour of it (§8.6): a sentence typed
+// into its component is as untranslated as one typed into a page.
+const roots = [
+    'apps/site/src/pages',
+    'apps/site/src/components',
+    'apps/site/src/layouts',
+    'apps/playground',
+];
 
 /** The table's own renderer: its job is to put markup around words it is given. */
-const exempt = new Set(['apps/site/src/copy/Sentence.astro']);
+const exempt = new Set(['apps/site/src/copy/Sentence.astro', 'apps/playground/_Imports.razor']);
 
 async function templates(directory) {
     const found = [];
@@ -31,8 +38,11 @@ async function templates(directory) {
         const path = join(directory, entry.name);
 
         if (entry.isDirectory()) {
+            // Build output, not source.
+            if (entry.name === 'bin' || entry.name === 'obj' || entry.name === 'node_modules') { continue; }
+
             found.push(...(await templates(path)));
-        } else if (entry.name.endsWith('.astro')) {
+        } else if (entry.name.endsWith('.astro') || entry.name.endsWith('.razor')) {
             found.push(path);
         }
     }
@@ -58,7 +68,33 @@ function withoutExpressions(source) {
     return kept;
 }
 
-function prose(source) {
+/**
+ * Razor says in `@`-led syntax what Astro says in braces: directives, control flow and
+ * expressions. None of it is prose, and a check that cannot tell them apart reports a
+ * component's own plumbing as untranslated text — which is a check nobody keeps.
+ */
+function withoutRazor(source) {
+    let text = source;
+
+    // Directives, which are whole lines.
+    text = text.replace(
+        /^[ \t]*@(inject|using|page|inherits|implements|attribute|namespace|layout|typeparam)\b.*$/gm,
+        ' ',
+    );
+
+    // `@(…)`, `@if (…)`, `@foreach (…)` and the rest, parentheses included, one nesting deep.
+    text = text.replace(/@[A-Za-z_]*\s*\([^()]*(?:\([^()]*\)[^()]*)*\)/g, ' ');
+
+    // What is left of an expression: `@_copy.Something`, `@theme.Name`.
+    text = text.replace(/@[A-Za-z_][\w.]*/g, ' ');
+
+    // The keywords that carry no parentheses.
+    text = text.replace(/\b(else|try|catch|finally)\b/g, ' ');
+
+    return text;
+}
+
+function prose(source, razor) {
     let text = source;
 
     // The frontmatter is code, and so is anything inside a script or a style.
@@ -68,6 +104,8 @@ function prose(source) {
     // Comments, in both the shapes a template writes them.
     text = text.replace(/<!--[\s\S]*?-->/g, ' ');
     text = text.replace(/@\*[\s\S]*?\*@/g, ' ');
+
+    if (razor) { text = withoutRazor(text); }
 
     text = withoutExpressions(text);
     text = text.replace(/<[^>]*>/g, ' ');
@@ -81,7 +119,7 @@ for (const root of roots) {
     for (const path of await templates(root)) {
         if (exempt.has(path)) { continue; }
 
-        const text = prose(await readFile(path, 'utf8'));
+        const text = prose(await readFile(path, 'utf8'), path.endsWith('.razor'));
 
         for (const run of text.split(/[\n.;:!?]/)) {
             const words = run.match(/[\p{L}][\p{L}'’-]+/gu) ?? [];

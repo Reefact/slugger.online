@@ -1,4 +1,6 @@
 @inject HttpClient Http
+@inject NavigationManager Navigation
+@inject IJSRuntime Js
 
 @*
     THE WHOLE APPLICATION, with no router and no layout component — and that is a trimming
@@ -18,11 +20,11 @@
 <div class="shell">
     <header class="site-header">
         <a class="wordmark" href="/">slugger</a>
-        <span class="slot-name">Playground</span>
+        <span class="slot-name">@_copy.Playground</span>
     </header>
 
     <main id="main">
-        <p class="slot-name">Drawn in your browser, by the engine itself</p>
+        <p class="slot-name">@_copy.DrawnByTheEngine</p>
         <p class="slug @Fitting" data-slug>@_slug</p>
 
         @*
@@ -35,15 +37,13 @@
         }
 
         <div class="controls">
-            <button type="button" @onclick="Draw" disabled="@(_chosen.Count == 0)">Draw another</button>
+            <button type="button" @onclick="Draw" disabled="@(_chosen.Count == 0)">@_copy.DrawAnother</button>
         </div>
 
         <section class="picker" aria-labelledby="themes-heading">
-            <h2 class="slot-name" id="themes-heading">Themes</h2>
+            <h2 class="slot-name" id="themes-heading">@_copy.ThemesHeading</h2>
             <p class="prose">
-                The catalogue's themes, at the tag this site was built from. Pick more than one
-                and the engine draws from all of them at once, exactly as
-                <code>--theme</code> repeated does.
+                @_copy.ThemesLeadBefore<code>--theme</code>@_copy.ThemesLeadAfter
             </p>
 
             <div class="choices">
@@ -60,12 +60,8 @@
         </section>
 
         <section class="picker" aria-labelledby="options-heading">
-            <h2 class="slot-name" id="options-heading">Options</h2>
-            <p class="prose">
-                The options the command line offers, and the same list (§10.5). An option is off
-                until you turn it on, as a flag is until you type it; what it does is the
-                command's own description of it.
-            </p>
+            <h2 class="slot-name" id="options-heading">@_copy.OptionsHeading</h2>
+            <p class="prose">@_copy.OptionsLead</p>
 
             @foreach (DrawOption option in _options)
             {
@@ -112,13 +108,8 @@
             knowing whether their work held up.
         *@
         <section class="picker" aria-labelledby="yours-heading">
-            <h2 class="slot-name" id="yours-heading">Your theme</h2>
-            <p class="prose">
-                Open a theme file, or paste one. It is read here, in this page: it is sent nowhere,
-                saved nowhere, and known to nobody. There is no server to send it to. For the same
-                reason a theme you opened cannot be shared by its address — sharing it would mean
-                transmitting it.
-            </p>
+            <h2 class="slot-name" id="yours-heading">@_copy.YourThemeHeading</h2>
+            <p class="prose">@_copy.YourThemeLead</p>
 
             <div class="controls">
                 <label class="choice">
@@ -134,7 +125,7 @@
                 is read.
             *@
             <textarea class="theme-input" rows="6" spellcheck="false"
-                      placeholder="{ &quot;nouns&quot;: [...], &quot;adjectives&quot;: [...] }"
+                      placeholder="@_copy.ThemePlaceholder"
                       @bind="_json"></textarea>
 
             @if (_waiver is not null)
@@ -153,7 +144,7 @@
                     — including when it is empty (§5.7, §10.4).
                 *@
                 <button type="button" @onclick="Measure" aria-busy="@_measuring">
-                    @(_measuring ? "Measuring…" : "Measure this theme")
+                    @(_measuring ? _copy.Measuring : _copy.Measure)
                 </button>
             </div>
 
@@ -168,13 +159,11 @@
                     <p class="verdict @(analysis.IsAccepted ? "verdict--accepted" : "verdict--refused")" data-verdict>
                         @if (analysis.IsAccepted)
                         {
-                            @(analysis.FloorsWaived
-                                ? $"\"{analysis.Name}\" is accepted with the size floors waived."
-                                : $"\"{analysis.Name}\" is accepted as it is.")
+                            @($"\u201c{analysis.Name}\u201d {(analysis.FloorsWaived ? _copy.AcceptedWaived : _copy.AcceptedAsItIs)}")
                         }
                         else
                         {
-                            @($"\"{analysis.Name}\" would be refused.")
+                            @($"\u201c{analysis.Name}\u201d {_copy.WouldBeRefused}")
                         }
                     </p>
 
@@ -208,27 +197,27 @@
                             an author wants to know by how much, not only that.
                         *@
                         <dl class="measured">
-                            <dt>Combinations</dt>
-                            <dd>@measured.Combinations.ToString("N0")</dd>
+                            <dt>@_copy.Combinations</dt>
+                            <dd>@_copy.Figure(measured.Combinations)</dd>
 
-                            <dt>Longest slug</dt>
+                            <dt>@_copy.LongestSlug</dt>
                             <dd><code>@measured.LongestSlug</code></dd>
 
-                            <dt>Least exposed</dt>
-                            <dd><code>@measured.LeastExposed.Word</code> — @measured.LeastExposed.Nouns nouns</dd>
+                            <dt>@_copy.LeastExposed</dt>
+                            <dd><code>@measured.LeastExposed.Word</code> — @measured.LeastExposed.Nouns@_copy.Nouns</dd>
 
-                            <dt>Most exposed</dt>
-                            <dd><code>@measured.MostExposed.Word</code> — @measured.MostExposed.Nouns nouns</dd>
+                            <dt>@_copy.MostExposed</dt>
+                            <dd><code>@measured.MostExposed.Word</code> — @measured.MostExposed.Nouns@_copy.Nouns</dd>
 
                             @if (measured.DuplicatedNouns.Count > 0)
                             {
-                                <dt>Duplicated nouns</dt>
+                                <dt>@_copy.DuplicatedNouns</dt>
                                 <dd>@string.Join(", ", measured.DuplicatedNouns)</dd>
                             }
 
                             @if (measured.UnreachableCategories.Count > 0)
                             {
-                                <dt>Unreachable categories</dt>
+                                <dt>@_copy.UnreachableCategories</dt>
                                 <dd>@string.Join(", ", measured.UnreachableCategories)</dd>
                             }
                         </dl>
@@ -245,17 +234,17 @@
                             *@
                             <table class="margins">
                                 <thead>
-                                    <tr><th scope="col">Rule</th><th scope="col">Worst case</th><th scope="col">Limit</th><th scope="col">Margin</th><th scope="col">Subject</th></tr>
+                                    <tr><th scope="col">@_copy.Rule</th><th scope="col">@_copy.WorstCase</th><th scope="col">@_copy.Limit</th><th scope="col">@_copy.Margin</th><th scope="col">@_copy.Subject</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach (ThemeMargin margin in measured.Margins)
                                     {
                                         <tr class="@(margin.Margin < 0 ? "margin--under" : null)">
                                             <td>@margin.Rule</td>
-                                            <td>@margin.WorstCase.ToString("N0")</td>
-                                            <td>@margin.Limit.ToString("N0")</td>
+                                            <td>@_copy.Figure(margin.WorstCase)</td>
+                                            <td>@_copy.Figure(margin.Limit)</td>
                                             <td>@margin.Margin.ToString("+#,##0;-#,##0;0")</td>
-                                            <td>@margin.Subject@(margin.Beside is null ? null : $" beside {margin.Beside}")</td>
+                                            <td>@margin.Subject@(margin.Beside is null ? null : $"{_copy.Beside}{margin.Beside}")</td>
                                         </tr>
                                     }
                                 </tbody>
@@ -264,7 +253,7 @@
                     }
                     else
                     {
-                        <p class="prose note">There is nothing to measure yet.</p>
+                        <p class="prose note">@_copy.NothingToMeasure</p>
                     }
 
                     @*
@@ -276,22 +265,22 @@
                     {
                         <div class="controls">
                             <button type="button" @onclick="RunProtocol" aria-busy="@_running">
-                                @(_running ? "Taking slugs apart…" : "Take a sample apart")
+                                @(_running ? _copy.TakingApart : _copy.TakeASampleApart)
                             </button>
                         </div>
 
                         @if (_checked is { } ran)
                         {
                             <p class="prose" data-sample>
-                                <strong>@ran.Drawn.ToString("N0")</strong> slugs drawn and taken apart.
+                                <strong>@_copy.Figure(ran.Drawn)</strong>@_copy.DrawnAndTakenApart
                                 @if (ran.Faults.Count == 0)
                                 {
-                                    @:Every term stood where the file allows it.
+                                    @_copy.EveryTermStood
                                 }
                                 else
                                 {
-                                    <strong class="refused-count">@ran.Faults.Count.ToString("N0")</strong>
-                                    @:of them hold a term the file does not allow there.
+                                    <strong class="refused-count">@_copy.Figure(ran.Faults.Count)</strong>
+                                    @_copy.HoldATermNotAllowed
                                 }
                             </p>
 
@@ -302,7 +291,11 @@
                                     {
                                         <li>
                                             <code class="code">@fault.Slug</code>
-                                            <span>@fault.Problem</span>
+                                            <span>
+                                                @(fault.Problem.UnknownNoun
+                                                    ? _copy.NotANoun(fault.Problem.Subject)
+                                                    : _copy.CannotStandBefore(fault.Problem.Before, fault.Problem.Subject))
+                                            </span>
                                         </li>
                                     }
                                 </ul>
@@ -315,11 +308,7 @@
                         phases of the protocol that find the most are human readings, and none of
                         them automates.
                     *@
-                    <p class="prose note">
-                        This says whether the file holds together with what it declares. It does not
-                        say whether the theme reads well — that is a reading, and nothing here
-                        replaces it.
-                    </p>
+                    <p class="prose note">@_copy.WhatThisSays</p>
                 </div>
             }
         </section>
@@ -327,11 +316,9 @@
         <p class="prose">
             @if (_combinations > 0)
             {
-                <strong>@_combinations.ToString("N0")</strong>
-                @: distinct names are reachable with these options.
+                <strong>@_copy.Figure(_combinations)</strong>@_copy.ReachableAfter
             }
-            Nothing you choose here leaves your browser, and there is no second generator: the
-            engine on this page is the one the command runs.
+            @_copy.Everything
         </p>
     </main>
 </div>
@@ -389,11 +376,21 @@
     private Checked? _checked;
     private bool _running;
 
+    // §6.6 — the language the site opened this page with. English until the address says
+    // otherwise; never read from the browser, which would be the negotiation §6.1 refuses.
+    private PlaygroundCopy _copy = PlaygroundCopy.For(null);
+
     private string _slug = string.Empty;
     private string? _refusal;
     private long _combinations;
 
     protected override async Task OnInitializedAsync() {
+        _copy = PlaygroundCopy.For(Language());
+
+        // The document says which language it is in, for whatever reads it aloud. index.html is
+        // one file serving both, so this is the only place that can say it.
+        await Js.InvokeVoidAsync("document.documentElement.setAttribute", "lang", _copy.Locale);
+
         try {
             CatalogueTheme[] themes = await Http.GetFromJsonAsync("themes/index.json", PlaygroundJson.Default.CatalogueThemeArray)
                                    ?? [];
@@ -403,7 +400,7 @@
             _options.AddRange(options?.Options ?? []);
             _waiver = options?.Waiver;
         } catch (Exception failure) {
-            _refusal = $"The catalogue did not load: {failure.Message}";
+            _refusal = $"{_copy.CatalogueDidNotLoad}{failure.Message}";
 
             return;
         }
@@ -415,6 +412,15 @@
             _chosen.Add(first.Name);
             await DrawAsync();
         }
+    }
+
+    /// <summary>The language asked for in the address, or null for the default.</summary>
+    private string? Language() {
+        foreach (string pair in new Uri(Navigation.Uri).Query.TrimStart('?').Split('&')) {
+            if (pair.StartsWith("lang=", StringComparison.Ordinal)) { return pair["lang=".Length..]; }
+        }
+
+        return null;
     }
 
     private async Task ChooseTheme(string name, bool chosen) {
@@ -548,7 +554,7 @@
         if (_chosen.Count == 0) {
             _slug = string.Empty;
             _combinations = 0;
-            _refusal = "Choose at least one theme.";
+            _refusal = _copy.ChooseATheme;
             StateHasChanged();
 
             return;

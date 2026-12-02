@@ -336,6 +336,31 @@ else
     ok
 fi
 
+# §6.1, §6.5 — the second language is served, and every page of it says which language it is
+# in. A page that declares the wrong one is read aloud wrong and hyphenated wrong, and nothing
+# about it looks broken.
+check "every French page declares its language (§6.5)"
+wrong_lang=""
+while IFS= read -r page; do
+    grep -q '<html lang="fr"' "$page" || wrong_lang="${wrong_lang}${page} "
+done < <(find dist/fr -name '*.html' -type f 2>/dev/null)
+french="$(find dist/fr -name '*.html' -type f 2>/dev/null | wc -l)"
+if [[ $french -eq 0 ]]; then
+    bad "no French page in the artefact"
+elif [[ -n $wrong_lang ]]; then
+    bad "not declared French: $wrong_lang"
+else ok; fi
+
+# §6.6 — the playground is served under ONE prefix and cannot take a second, so the page that
+# opens it hands it its language. A French page linking the bare address would open an English
+# playground without a word about it.
+check "the French pages hand the playground their language (§6.6)"
+unhanded=""
+while IFS= read -r page; do
+    grep -oE 'href="/playground/[^"]*"' "$page" | grep -qv 'lang=fr' && unhanded="${unhanded}${page} "
+done < <(grep -rl '/playground/' dist/fr --include='*.html' 2>/dev/null || true)
+if [[ -z $unhanded ]]; then ok; else bad "opens an English playground: $unhanded"; fi
+
 # §8.5 — the mark. The reference check above already proves the three files are in the
 # artefact; this one proves every page still asks for them. The two failures it is for: a
 # layout that loses a link in a refactor, and the playground drifting away from the site it
