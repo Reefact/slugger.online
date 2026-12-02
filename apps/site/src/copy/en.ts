@@ -11,6 +11,7 @@
  * than a string — see `types.ts` for why fragments do not survive a second language.
  */
 
+import { comparison } from './en.comparison';
 import type { Sentence } from './types';
 
 const locale = 'en';
@@ -139,6 +140,9 @@ export const en = {
 
         allThemes: 'All themes',
     },
+
+    /** The comparison's words, in their own file: §11 is long enough to read on its own. */
+    comparison,
 
     why: {
         title: 'Why slugger — slugger',

@@ -5,9 +5,33 @@
 // months ago is not a broken page, and refusing to publish one would mean refusing to
 // publish anything on a quiet week. It FAILS on the two things that are defects rather than
 // age.
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../apps/site/src/comparison.ts', import.meta.url), 'utf8');
+
+/**
+ * The notes moved to `copy/` when the site took a second language (§6.2), and this follows
+ * them — into EVERY language rather than English alone. A French note that points at a row
+ * is as broken as an English one, and only a check that reads both would say so.
+ */
+const copy = new URL('../apps/site/src/copy/', import.meta.url);
+const languages = (await readdir(copy)).filter((name) => name.endsWith('.comparison.ts'));
+
+/** The string literals of one `notes: { … }` block, concatenation folded back together. */
+function notesOf(text) {
+    const found = [];
+
+    for (const [, block] of text.matchAll(/\n {12}notes: \{\n([\s\S]*?)\n {12}\},/g)) {
+        for (const [, entry] of block.matchAll(/\n? *(?:'[^']*'|"[^"]*"|[\w-]+):\s*([\s\S]*?),(?=\n {16}(?:'[^']*'|"[^"]*"|[\w-]+):|$)/g)) {
+            const pieces = [...entry.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g)]
+                .map(([, single, double]) => single ?? double);
+
+            if (pieces.length > 0) { found.push(pieces.join('')); }
+        }
+    }
+
+    return found;
+}
 
 const read = (name) => {
     const found = source.match(new RegExp(`export const ${name} = '([^']+)'`))
@@ -36,10 +60,21 @@ let failed = false;
 // §11.7 — NO REFERENCE ANOTHER RENDERING CAN BREAK. The same sentences are rendered three
 // ways; the duel hides columns and the matrix drops the notes entirely, so "above", "below"
 // and "the previous row" point at nothing in two of the three.
-const notes = [...source.matchAll(/note:\s*\n?\s*'((?:[^'\\]|\\.)*)'/g)].map(([, note]) => note);
+const notes = [];
 
-if (notes.length === 0) {
-    console.error('check-comparison: no cell note found. The parse is wrong, not the data.');
+for (const language of languages) {
+    const read = notesOf(await readFile(new URL(language, copy), 'utf8'));
+
+    if (read.length === 0) {
+        console.error(`check-comparison: no cell note found in ${language}. The parse is wrong, not the data.`);
+        process.exit(1);
+    }
+
+    notes.push(...read);
+}
+
+if (languages.length === 0) {
+    console.error('check-comparison: no language declares the comparison.');
     process.exit(1);
 }
 
@@ -69,7 +104,10 @@ if (failed) {
     process.exit(1);
 }
 
-console.log(`check-comparison: ${notes.length} notes, last checked ${days} days ago.`);
+console.log(
+    `check-comparison: ${notes.length} notes across ${languages.length} language(s), `
+    + `last checked ${days} days ago.`,
+);
 
 if (days > freshnessDays) {
     console.warn(
