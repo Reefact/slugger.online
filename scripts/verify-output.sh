@@ -216,7 +216,11 @@ check "the comparison page is there (§11)"
 # would compile and publish a criterion nobody was taught.
 check "every axis carries its question in the page (§11.4)"
 if [[ -f dist/why-slugger/index.html ]]; then
-    declared="$(grep -oE "question: '" apps/site/src/comparison.ts | wc -l || true)"
+    # Counted off the union comparison.ts declares, which is the list every language is held
+    # to (§11.4). The questions themselves moved to copy/ with the rest of the words (§6.2),
+    # so counting them here would be asking one language whether it had taught itself.
+    declared="$(sed -n '/^export type AxisId =/,/;$/p' apps/site/src/comparison.ts |
+        grep -cE "^ *\| '" || true)"
     rendered="$(grep -o 'class="axis-question"' dist/why-slugger/index.html | wc -l || true)"
     [[ $declared -gt 0 && $declared -eq $rendered ]] && ok ||
         bad "$declared axes declared, $rendered questions rendered"
