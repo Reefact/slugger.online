@@ -7,8 +7,22 @@ using System.Text.Json;
 
 namespace Slugger.Playground;
 
+/// <summary>
+///     Why a drawn slug is not allowed by the theme's own declarations. WHAT, never the
+///     sentence: the page words it in the reader's language (§6.2), and the filter does not
+///     hold two wordings of the same finding.
+/// </summary>
+/// <param name="Subject">The noun the slug ends on.</param>
+/// <param name="Before">What stood in front of it, or empty when the noun itself is unknown.</param>
+internal sealed record Refusal(string Subject, string Before) {
+
+    /// <summary>Whether the theme carries no such noun at all.</summary>
+    internal bool UnknownNoun => Before.Length == 0;
+
+}
+
 /// <summary>One drawn slug the theme's own declarations do not allow, and why.</summary>
-internal sealed record Fault(string Slug, string Problem);
+internal sealed record Fault(string Slug, Refusal Problem);
 
 /// <summary>What a run of the mechanical phase found.</summary>
 internal sealed record Checked(int Drawn, IReadOnlyList<Fault> Faults);
@@ -180,13 +194,13 @@ internal sealed class Protocol {
 
     /// <summary>What the theme's declarations refuse in this slug, or null when they allow it.</summary>
     /// <param name="marked">A slug drawn with its term boundaries marked.</param>
-    internal string? Fault(string marked) {
+    internal Refusal? Fault(string marked) {
         string[] terms = [.. marked.Split(TermSeparator).Select(Clean)];
         string value = terms[^1];
         string[] before = terms[..^1];
 
         if (!_nouns.TryGetValue(value, out List<Entry>? entries)) {
-            return $"\"{value}\" is not a noun of the theme";
+            return new Refusal(value, string.Empty);
         }
 
         foreach (Entry entry in entries) {
@@ -205,7 +219,7 @@ internal sealed class Protocol {
             }
         }
 
-        return $"{string.Join(" + ", before)} cannot stand in front of \"{value}\"";
+        return new Refusal(value, string.Join(" + ", before));
     }
 
     /// <summary>The pool a noun reaches in one section: its categories and the floor, less its own exclusions.</summary>

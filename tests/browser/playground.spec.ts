@@ -328,6 +328,34 @@ test('a file too large to read is refused, and the page still works', async ({ p
     await expect(page.locator('[data-reasons] li').first()).toBeVisible();
 });
 
+/**
+ * §6.6 — the playground cannot take a second prefix, so it is handed its language by the page
+ * that opens it. Nothing here negotiates: the address decides, never the browser (§6.1).
+ */
+test('the playground speaks the language the site opened it in', async ({ page }) => {
+    await page.goto('/playground/?lang=fr');
+    await expect(page.locator('[data-slug]')).not.toBeEmpty({ timeout: 90_000 });
+
+    // index.html is one file serving both languages, so the document says which it is only
+    // once the application has read the address.
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+
+    await expect(page.getByRole('button', { name: 'Tirer encore' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Votre thème' })).toBeVisible();
+
+    // And what the LIBRARY wrote is not translated (§6.3, §6.4): the option descriptions are
+    // the command's own, in the command's language, on a French page.
+    const options = page.getByRole('region', { name: 'Options' });
+
+    await expect(options.getByRole('checkbox', { name: '--casing' })).toBeVisible();
+
+    // The address decides and the browser does not: the bare address is English even here.
+    await page.goto('/playground/');
+    await expect(page.locator('[data-slug]')).not.toBeEmpty({ timeout: 90_000 });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('button', { name: 'Draw another' })).toBeVisible();
+});
+
 test('the home page shows a slug without loading the .NET runtime', async ({ page }) => {
     // §12.1 and §9.8: a visitor who only reads the presentation never pays for the runtime.
     const framework: string[] = [];
