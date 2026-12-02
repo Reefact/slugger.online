@@ -2,6 +2,10 @@
  * Package names, versions, install commands and publication state live in ONE place —
  * specification §14.1. No page writes them.
  *
+ * FACTS ONLY. What a half is called in a reader's terms, and the words a state is announced
+ * with, are the site's own words and live in `copy/` with every other sentence (§6.2) — a
+ * word kept here would be a word the second language never gets.
+ *
  * Nothing here is a fact this repository owns: the registry is the source (§2). Raising a
  * version is a one-line change, and `state` is what §5.7 renders in plain words. A slot
  * whose state is not `published` must not offer a copyable command, and §16 fails the
@@ -16,10 +20,6 @@ export type PublicationState = 'published' | 'prerelease' | 'unpublished';
 export interface Package {
     /** The registry identifier. */
     readonly id: string;
-    /** What this half is, in the reader's terms — never the package id. */
-    readonly label: string;
-    /** Who it is for, in one line. */
-    readonly audience: string;
     readonly version: string;
     readonly state: PublicationState;
     /** The command a reader runs. Rendered, never typed into a page. */
@@ -33,16 +33,12 @@ export interface Package {
 export const packages: readonly Package[] = [
     {
         id: 'Slugger',
-        label: 'The command',
-        audience: 'Draw names from a terminal, and write themes of your own.',
         version: '1.2.1',
         state: 'published',
         command: 'dotnet tool install --global Slugger',
     },
     {
         id: 'Slugger.Core',
-        label: 'The engine',
-        audience: 'Generate names from C#, with no command line involved.',
         version: '1.0.0',
         state: 'published',
         command: 'dotnet add package Slugger.Core',
@@ -52,9 +48,3 @@ export const packages: readonly Package[] = [
 /** Where the reader goes for what this site does not write (§7.5). */
 export const repository = 'https://github.com/Reefact/slugger';
 
-/** The words §5.7 renders for each state. Never a colour alone (§13.4). */
-export const stateWording: Record<PublicationState, string | null> = {
-    published: null,
-    prerelease: 'Pre-release — the command needs a prerelease flag.',
-    unpublished: 'Not published yet — nothing to install.',
-};

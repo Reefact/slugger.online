@@ -1,6 +1,6 @@
 ---
 import { en } from '../copy/en';
-import { packages, stateWording } from '../metadata';
+import { packages } from '../metadata';
 import type { Placement } from '../measurement';
 
 interface Props {
@@ -29,7 +29,7 @@ const shown = packages.filter((pkg) => offers.includes(pkg.id));
             shown.map((pkg) => (
                 <div>
                     <dt>
-                        {pkg.label} &middot; {pkg.id} {pkg.version}
+                        {en.packages[pkg.id].label} &middot; {pkg.id} {pkg.version}
                     </dt>
                     <dd>
                         {pkg.state === 'published' ? (
@@ -53,7 +53,7 @@ const shown = packages.filter((pkg) => offers.includes(pkg.id));
                                 </code>
                             </div>
                         ) : (
-                            <p class="state">{stateWording[pkg.state]}</p>
+                            <p class="state">{en.publication[pkg.state]}</p>
                         )}
                     </dd>
                 </div>
