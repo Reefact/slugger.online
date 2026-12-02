@@ -361,6 +361,31 @@ while IFS= read -r page; do
 done < <(grep -rl '/playground/' dist/fr --include='*.html' 2>/dev/null || true)
 if [[ -z $unhanded ]]; then ok; else bad "opens an English playground: $unhanded"; fi
 
+# §6.5 — the page a reader reaches without choosing it. A request matching no asset is
+# rewritten to the nearest 404.html walking up the path, so /fr/anything is answered by
+# dist/fr/404.html — and only if that file is in the artefact. Nothing else fails when it is
+# missing: the host quietly answers the English one, and the French table's own sentence,
+# which the language table forced somebody to write, is never shown to anybody.
+check "the French side has its own not-found page (§6.5)"
+if [[ ! -f dist/fr/404.html ]]; then
+    bad "dist/fr/404.html is missing: /fr/ gets the English page"
+elif ! grep -q '<html lang="fr"' dist/fr/404.html; then
+    bad "dist/fr/404.html does not declare French"
+elif ! grep -qE 'href="/fr/"' dist/fr/404.html; then
+    bad "dist/fr/404.html sends a French reader to the English home page"
+else ok; fi
+
+# §6.5 — and NEITHER of them offers the switch. The address a reader typed exists in neither
+# language, so a switch would offer them the other language's version of nothing. Every other
+# route carries one, which is exactly why leaving it off has to be checked rather than trusted
+# to stay off through the next layout change.
+check "neither not-found page offers a language switch (§6.5)"
+switching=""
+for page in dist/404.html dist/fr/404.html; do
+    [[ -f $page ]] && grep -q 'class="language"' "$page" && switching="${switching}${page} "
+done
+if [[ -z $switching ]]; then ok; else bad "offers to switch to nothing: $switching"; fi
+
 # §8.5 — the mark. The reference check above already proves the three files are in the
 # artefact; this one proves every page still asks for them. The two failures it is for: a
 # layout that loses a link in a refactor, and the playground drifting away from the site it

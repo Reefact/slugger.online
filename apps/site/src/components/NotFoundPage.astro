@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Sentence from '../copy/Sentence.astro';
+
+import { tables } from '../copy';
+import type { Locale } from '../copy';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = tables[locale];
+---
+
+<!--
+    The page for an address that does not exist, in both languages — §6.5.
+
+    IT TAKES NO LANGUAGE SWITCH. Every other route names its counterpart, because a reader
+    on it can be shown the same page in the other language. Here there is no same page: the
+    address they typed exists in neither, and a switch would offer to show them the other
+    language's version of nothing. The way out is the home page, in their own language,
+    which the sentence below gives them.
+
+    The host picks between these two without a line of code: a request matching no asset is
+    rewritten to the nearest `404.html` walking up from the path, so `/fr/anything` is
+    answered by `/fr/404.html` and everything else by the one at the root (§12.3).
+-->
+<Base locale={locale} alternate={null} title={copy.notFound.title} description={copy.notFound.description}>
+    <section class="shell">
+        <h1>{copy.notFound.heading}</h1>
+        <p class="prose"><Sentence parts={copy.notFound.body()} /></p>
+    </section>
+</Base>
