@@ -364,6 +364,10 @@
     // so a long one breaks mid-letter at a display size — the one thing a name must never do
     // to a reader. The size steps down with the length. It is layout and nothing else: the
     // text stays exactly what the engine drew (§14.3).
+    // Two megabytes of theme, and the number of the draw allowed to publish.
+    private const long MaxThemeBytes = 2 * 1024 * 1024;
+
+    private int _revision;
     private string _fileName = string.Empty;
 
     private string? Fitting => _slug.Length switch {
@@ -443,12 +447,29 @@
     private async Task OpenFile(InputFileChangeEventArgs chosen) {
         IBrowserFile file = chosen.File;
 
-        // A theme is words, not data: a megabyte is already far past any of them. The cap is what
-        // keeps a mistaken file from filling the tab rather than a judgement about themes.
-        using StreamReader reader = new(file.OpenReadStream(2 * 1024 * 1024));
+        try {
+            // A theme is words, not data: two megabytes is already far past any of them. The cap
+            // is what keeps a mistaken file from filling the tab rather than a judgement about
+            // themes — and opening a file past it THROWS, as does a read that fails afterwards.
+            // Both would leave the component by way of an event handler, which in Blazor means an
+            // unhandled error and a page the visitor can do nothing more with.
+            using StreamReader reader = new(file.OpenReadStream(MaxThemeBytes));
 
-        _json = await reader.ReadToEndAsync();
-        _fileName = Path.GetFileNameWithoutExtension(file.Name);
+            _json = await reader.ReadToEndAsync();
+            _fileName = Path.GetFileNameWithoutExtension(file.Name);
+        } catch (Exception failure) {
+            // The runtime's own sentence, which is the only one that knows what went wrong. It is
+            // not a library refusal and is not treated as one: what §10.4 governs is the wording
+            // of a refusal the engine gave, and the engine was never reached.
+            _analysis = null;
+            _protocol = null;
+            _checked = null;
+            _refusal = failure.Message;
+
+            StateHasChanged();
+
+            return;
+        }
 
         await MeasureAsync();
     }
@@ -512,6 +533,13 @@
     }
 
     private async Task DrawAsync() {
+        // A draw that waits on a theme's file suspends here, and the visitor goes on choosing. The
+        // draw that STARTS last must be the one that publishes, but the one that FINISHES last is
+        // whichever fetch returns first — so an older draw could resume afterwards and put a slug,
+        // a count, or a refusal on screen for a theme no longer chosen. Each draw takes a number
+        // and publishes only while it is still the current one.
+        int revision = ++_revision;
+
         // The slug is NOT blanked here. A redraw replaces one value with another, and an empty
         // frame between them is a flicker to a reader and nothing at all to a test reading the
         // moment after a click. It is cleared only where there is genuinely nothing to show.
@@ -527,10 +555,16 @@
         }
 
         try {
+            // Taken before the first await, so one draw works from one selection even if the
+            // visitor changes it while a file is on its way.
+            string[] selection = [.. Available.Where(theme => _chosen.Contains(theme.Name)).Select(theme => theme.Name)];
+
             List<SluggerTheme> themes = [];
-            foreach (string name in Available.Where(theme => _chosen.Contains(theme.Name)).Select(theme => theme.Name)) {
+            foreach (string name in selection) {
                 themes.Add(await LoadAsync(name));
             }
+
+            if (revision != _revision) { return; }
 
             GenerationOptions options = GenerationOptions.Default;
             foreach ((string property, string value) in _set) {
@@ -541,7 +575,7 @@
 
             _combinations = generator.Combinations;
             _slug = generator.Next();
-        } catch (Exception refused) {
+        } catch (Exception refused) when (revision == _revision) {
             // The engine refuses a combination the controls can express — a segment mode a theme
             // cannot serve, a length no word fits under. Its own sentence says which, and it is
             // the sentence a reader would have got from the command (§10.4).

@@ -160,6 +160,117 @@ test('a theme the visitor opens is refused with its reasons, measured, and drawn
     await expect(page.locator('[data-faults]')).toHaveCount(0);
 });
 
+/**
+ * §10.2 promises an author enough to draw with their theme "including by lifting the floors
+ * for a file still being written". Nothing asserted that lifting them can make a theme
+ * drawable at all: the refused theme stays refused for a reason no waiver reaches, and the
+ * theme drawn afterwards already loaded under the ordinary rules.
+ *
+ * The theme here is a published one with its nouns cut down — derived mechanically from the
+ * artefact, the way the narrative derives its flat theme, rather than written by hand. What
+ * is left is refused only for its size, which is exactly the file an author has at the point
+ * where this matters to them.
+ */
+test('waiving the floors makes a theme refused only for its size drawable', async ({ page }) => {
+    await page.goto('/playground/');
+    await expect(page.locator('[data-slug]')).not.toBeEmpty({ timeout: 90_000 });
+
+    const published = JSON.parse(readFileSync('dist/playground/themes/cocktails.json', 'utf8'));
+    const small = JSON.stringify({ ...published, nouns: published.nouns.slice(0, 3) });
+
+    const yours = page.getByRole('region', { name: 'Your theme' });
+
+    await yours.locator('textarea').evaluate((node: HTMLTextAreaElement, value: string) => {
+        node.value = value;
+        node.dispatchEvent(new Event('change', { bubbles: true }));
+    }, small);
+    await yours.getByRole('button', { name: 'Measure' }).click();
+
+    await expect(page.locator('[data-verdict]')).toContainText('refused');
+
+    const reasons = page.locator('[data-reasons] li');
+    const counted = await reasons.count();
+
+    expect(counted).toBeGreaterThan(0);
+
+    await yours.getByRole('checkbox', { name: '--allow-small-theme' }).check();
+
+    // Every reason it had was a floor, so the waiver clears all of them — and the theme is
+    // then drawable, which is the half §10.2 asks for and nothing asserted.
+    await expect(page.locator('[data-verdict]')).toContainText('waived');
+    await expect(reasons).toHaveCount(0);
+    await expect(page.locator('[data-slug]')).not.toBeEmpty();
+    await expect(page.locator('[data-refusal]')).toHaveCount(0);
+});
+
+/**
+ * A draw that waits on a theme's file suspends, and the visitor goes on choosing. The draw
+ * that starts last must be the one that publishes — but the one that FINISHES last is
+ * whichever fetch returns first, so an older draw can resume afterwards and put a slug on
+ * screen for a theme nobody has chosen any more.
+ */
+test('a draw left behind by a newer one publishes nothing', async ({ page }) => {
+    // Only a theme's own file, never the manifest the page needs to start at all.
+    await page.route(/\/playground\/themes\/(?!index\.json)[^/]+\.json$/, async route => {
+        await new Promise(resolve => { setTimeout(resolve, 1_500); });
+        await route.continue();
+    });
+
+    await page.goto('/playground/');
+    await expect(page.locator('[data-slug]')).not.toBeEmpty({ timeout: 90_000 });
+
+    const themes = page.getByRole('region', { name: 'Themes' });
+    const manifest: { name: string; origin: string }[] = await page.evaluate(() =>
+        fetch('themes/index.json').then(response => response.json()),
+    );
+
+    const fetched = manifest.find(theme => theme.origin !== 'embedded')!;
+
+    // Choosing it suspends a draw on its file; clearing the selection starts another that
+    // finishes first. The suspended one resumes last, and must publish nothing.
+    await themes.getByRole('checkbox', { name: fetched.name, exact: true }).check();
+
+    for (const box of await themes.getByRole('checkbox').all()) {
+        await box.uncheck();
+    }
+
+    await expect(page.locator('[data-refusal]')).toContainText('Choose at least one theme');
+
+    // Long enough for the delayed file to have arrived and the older draw to have resumed.
+    await page.waitForTimeout(3_000);
+
+    await expect(page.locator('[data-refusal]')).toContainText('Choose at least one theme');
+    await expect(page.locator('[data-slug]')).toBeEmpty();
+});
+
+/**
+ * The file picker, which the tests above never touch: they paste. A file past the cap throws
+ * before the theme can be measured, and an exception leaving a Blazor event handler is an
+ * unhandled error and a page the visitor can do nothing more with.
+ */
+test('a file too large to read is refused, and the page still works', async ({ page }) => {
+    await page.goto('/playground/');
+    await expect(page.locator('[data-slug]')).not.toBeEmpty({ timeout: 90_000 });
+
+    const yours = page.getByRole('region', { name: 'Your theme' });
+    const picker = yours.locator('input[type="file"]');
+
+    await picker.setInputFiles({
+        name: 'enormous.json',
+        mimeType: 'application/json',
+        buffer: Buffer.alloc(3 * 1024 * 1024, ' '),
+    });
+
+    await expect(page.locator('[data-refusal]')).toBeVisible();
+    await expect(page.locator('[data-report]')).toHaveCount(0);
+
+    // Still usable: a theme opened afterwards is read and measured as if nothing had happened.
+    await picker.setInputFiles('apps/site/src/themes/hasty.json');
+
+    await expect(page.locator('[data-verdict]')).toContainText('refused');
+    await expect(page.locator('[data-reasons] li').first()).toBeVisible();
+});
+
 test('the home page shows a slug without loading the .NET runtime', async ({ page }) => {
     // §12.1 and §9.8: a visitor who only reads the presentation never pays for the runtime.
     const framework: string[] = [];
