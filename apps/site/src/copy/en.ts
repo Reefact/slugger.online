@@ -75,6 +75,192 @@ export const en = {
         noDescription: 'This theme declares no description.',
     },
 
+    /** The engine's report, printed in two places and translated once. */
+    score: {
+        rule: 'Rule',
+        worstCase: 'Worst case',
+        floor: 'Floor',
+        margin: 'Margin',
+    },
+
+    theme: {
+        title: (heading: string): string => `${heading} — slugger themes`,
+        describe: (name: string): string =>
+            `The ${name} theme, measured by the slugger engine.`,
+        registerFirst: 'Register it first',
+        readyToUse: 'Ready to use',
+
+        draws: 'What it draws',
+
+        measured: 'Measured',
+        accepted: 'Accepted — this theme clears every rule the engine applies.',
+        // Counting words is a rule of the language, not of the page: one reason, two reasons,
+        // and a language that agrees differently writes this line differently.
+        refused: (reasons: number): string =>
+            `Refused for ${figure(reasons)} ${reasons === 1 ? 'reason' : 'reasons'}.`,
+
+        combinations: 'Distinct names',
+        longestSlug: 'Longest name it can draw',
+        leastExposed: 'Least exposed word',
+        mostExposed: 'Most exposed word',
+        reaches: (word: string, nouns: number): string =>
+            `${word} \u2014 reaches ${figure(nouns)}`,
+
+        remarks: 'Worth knowing',
+        refusals: 'Why it is refused',
+
+        provenance: 'Where it comes from',
+        author: 'Written by',
+        version: 'Version',
+        createdAt: 'First written',
+        publishedAt: 'This version published',
+        source: 'Original',
+        sourceLabel: 'the file it was copied from',
+
+        mirroredAt: (pinnedTag: string): string =>
+            `Mirrored from the library at ${pinnedTag}.`,
+        embedded: 'Carried inside the engine — nothing to register.',
+
+        allThemes: 'All themes',
+    },
+
+    why: {
+        title: 'Why slugger — slugger',
+        description:
+            'What slugger does that other name generators do not, what they do that it does '
+            + 'not, and how to decide in a minute.',
+
+        problemMark: 'The problem',
+        heading: 'Why slugger',
+        whatItDoes: (): Sentence => [
+            'Name generators draw an adjective from a flat list, where anything goes with '
+            + 'anything. ',
+            { strong: 'slugger lets a noun declare what it is' },
+            ', so a word only reaches a noun it can actually describe — and the vocabulary is '
+            + 'a file you write rather than a list somebody compiled into a program.',
+        ],
+
+        /** §4's three questions, answered in a line each, before any criterion. */
+        answers: [
+            {
+                question: 'Does it replace what I use?',
+                answer:
+                    'No. It answers a case a flat list does not: names where a wrong pair would '
+                    + 'be noticed. If yours never are, you do not need this.',
+            },
+            {
+                question: 'What does mine not do?',
+                answer:
+                    'It cannot stop an adjective reaching a noun it makes no sense on, and it '
+                    + 'cannot tell you your word list has a hole in it.',
+            },
+            {
+                question: 'Can I try it on one thing?',
+                answer:
+                    'Yes. One run, no migration, nothing removed — and you can start from the '
+                    + 'vocabulary you already have.',
+            },
+        ],
+
+        needMark: 'The need',
+        needHeading: 'Find yourself here first',
+        needLead:
+            "Four situations, one per option. Comparing before recognising which one you are in "
+            + "is how a comparison wastes a reader's minute.",
+        coexistence: (): Sentence => [
+            { strong: 'Nothing here has to be removed for slugger to be used.' },
+            ' It takes no migration and introduces itself on one run. A project that keeps its '
+            + 'current generator can even borrow its vocabulary: two of the themes slugger ships '
+            + "do exactly that, under the original licences, with attribution on the theme's page.",
+        ],
+
+        criteriaMark: 'The criteria',
+        criteriaHeading: 'Ten questions, each one explained before it is used',
+        termElsewhere: (term: string): string =>
+            `The term for it, if you meet it elsewhere: ${term}.`,
+
+        proofMark: 'The proof',
+        proofHeading: 'Everything at once',
+        proofLead:
+            'The same answers as above, in one table. It is last because reading it first means '
+            + 'learning ten criteria before knowing whether any of them is yours.',
+        matrixQuestion: 'Question',
+
+        sourcesHeading: 'Where this comes from',
+        sourcesLead:
+            "Every claim above was read in the tool's own repository, documentation or registry "
+            + 'entry. Those are the links, so you can disagree with the source rather than with us.',
+
+        /** §11.7 — the date is data; the sentence around it is this page's. */
+        lastChecked: (on: string, days: number): string =>
+            `Last checked against its sources on ${on}. The build warns once that is more than `
+            + `${figure(days)} days old.`,
+
+        exitLead:
+            'You have read the reasons not to use it. If none of them is yours, it introduces '
+            + 'itself on one run, with nothing removed.',
+        exitExtra: 'Or draw one in your browser first',
+
+        rightOfReply: (href: string, note: string): Sentence => [
+            { link: { href, label: 'If this gets your tool wrong, tell us', note } },
+            ' \u2014 corrections with a source are applied.',
+        ],
+    },
+
+    home: {
+        title: 'slugger — readable names from a vocabulary you own',
+        description:
+            'A .NET command and library that draw adjective-noun names from JSON themes, and '
+            + 'refuse a vocabulary that does not hold up.',
+        slotName: 'Drawn by the engine, at build time',
+        heading: 'You bring the words. slugger never draws a pair you didn\u2019t allow.',
+        promise:
+            'A .NET command and library that draw readable names from a vocabulary you write — '
+            + 'and that refuse one which does not hold up.',
+        ways: (): Sentence => [
+            { link: { href: '/playground/', label: 'Draw one yourself' } },
+            ' \u00b7 ',
+            { link: { href: '/themes/', label: 'Themes already written' } },
+        ],
+        // The seed is NOT run through `figure`. It is an identifier, not a quantity, and a
+        // thousands separator in it would make it unusable for the one thing it exists for:
+        // being typed back in to obtain the same draw.
+        everythingWasDrawn: (seed: number, pinnedTag: string): Sentence => [
+            `Every name on this page was drawn by the engine at build time, seed ${seed}, `
+            + 'from themes the library carries at ',
+            { code: pinnedTag },
+            '. Nothing here was typed by hand.',
+        ],
+    },
+
+    themes: {
+        title: 'Themes — slugger',
+        description:
+            'Every vocabulary slugger ships with or carries, measured by the engine itself.',
+        heading: 'Themes',
+        whatAThemeIs: (): Sentence => [
+            'A theme is a JSON file: a list of nouns, and the adjectives and participles that '
+            + 'may stand in front of them. Each page below shows what the theme draws, and what '
+            + 'the engine measures in it — ',
+            { strong: 'no figure here was typed' },
+            ', every one was counted at build time.',
+        ],
+        embeddedHeading: 'Ready to use',
+        embeddedLead:
+            'Carried inside the engine. Ask for one by name and it works, with nothing installed '
+            + 'beyond the command itself.',
+        mirroredHeading: 'Registered first',
+        mirroredLead:
+            'Ordinary files the library carries without embedding. Measure one, register it, and '
+            + 'it joins the list above for you.',
+        /** §7.5: the snapshot is atomic and pinned, and the page says to what. */
+        mirroredAt: (pinnedTag: string, engine: string): Sentence => [
+            'Mirrored from the library at ',
+            { code: pinnedTag },
+            `, measured by engine ${engine}.`,
+        ],
+    },
+
     exit: {
         /** Names the aside for a reader who meets it out of its place. */
         label: 'Install',
@@ -139,12 +325,6 @@ export const en = {
             { em: 'by how much' },
             ', and it works on a refused file, which is exactly when it is wanted:',
         ],
-        margins: {
-            rule: 'Rule',
-            worstCase: 'Worst case',
-            floor: 'Floor',
-            margin: 'Margin',
-        },
         whatMeasuringTells:
             'Knowing a noun reaches six adjectives rather than ninety-nine is what tells an '
             + 'author what to write next. A refusal would only have said it was short.',

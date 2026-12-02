@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Exit from '../components/Exit.astro';
+import { en } from '../copy/en';
+import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
 import {
     axes,
@@ -16,8 +18,8 @@ const others = options.filter((option) => option.id !== 'slugger');
 ---
 
 <Base
-    title="Why slugger — slugger"
-    description="What slugger does that other name generators do not, what they do that it does not, and how to decide in a minute."
+    title={en.why.title}
+    description={en.why.description}
 >
     <!--
       §11.3 — THE PAGE CONCLUDES, THEN PROVES. A matrix of ten axes does not read in a
@@ -28,40 +30,22 @@ const others = options.filter((option) => option.id !== 'slugger');
       Four depths, and none is a prerequisite of the one before it.
     -->
     <section class="shell depth" id="the-problem">
-        <p class="act-mark">The problem</p>
-        <h1>Why slugger</h1>
+        <p class="act-mark">{en.why.problemMark}</p>
+        <h1>{en.why.heading}</h1>
         <div class="prose">
-            <p>
-                Name generators draw an adjective from a flat list, where anything goes with
-                anything. <strong>slugger lets a noun declare what it is</strong>, so a word only
-                reaches a noun it can actually describe — and the vocabulary is a file you write
-                rather than a list somebody compiled into a program.
-            </p>
+            <p><Sentence parts={en.why.whatItDoes()} /></p>
         </div>
 
         <!-- The three questions of §4, answered in a line each, before any criterion. -->
         <dl class="answers">
-            <div>
-                <dt>Does it replace what I use?</dt>
-                <dd>
-                    No. It answers a case a flat list does not: names where a wrong pair would be
-                    noticed. If yours never are, you do not need this.
-                </dd>
-            </div>
-            <div>
-                <dt>What does mine not do?</dt>
-                <dd>
-                    It cannot stop an adjective reaching a noun it makes no sense on, and it
-                    cannot tell you your word list has a hole in it.
-                </dd>
-            </div>
-            <div>
-                <dt>Can I try it on one thing?</dt>
-                <dd>
-                    Yes. One run, no migration, nothing removed — and you can start from the
-                    vocabulary you already have.
-                </dd>
-            </div>
+            {
+                en.why.answers.map((answer) => (
+                    <div>
+                        <dt>{answer.question}</dt>
+                        <dd>{answer.answer}</dd>
+                    </div>
+                ))
+            }
         </dl>
     </section>
 
@@ -71,12 +55,9 @@ const others = options.filter((option) => option.id !== 'slugger');
       has nothing to object to.
     -->
     <section class="shell depth" id="the-need">
-        <p class="act-mark">The need</p>
-        <h2>Find yourself here first</h2>
-        <p class="prose">
-            Four situations, one per option. Comparing before recognising which one you are in
-            is how a comparison wastes a reader's minute.
-        </p>
+        <p class="act-mark">{en.why.needMark}</p>
+        <h2>{en.why.needHeading}</h2>
+        <p class="prose">{en.why.needLead}</p>
 
         <ul class="situations">
             {
@@ -91,12 +72,7 @@ const others = options.filter((option) => option.id !== 'slugger');
         </ul>
 
         <div class="prose">
-            <p>
-                <strong>Nothing here has to be removed for slugger to be used.</strong> It takes no
-                migration and introduces itself on one run. A project that keeps its current
-                generator can even borrow its vocabulary: two of the themes slugger ships do
-                exactly that, under the original licences, with attribution on the theme's page.
-            </p>
+            <p><Sentence parts={en.why.coexistence()} /></p>
         </div>
     </section>
 
@@ -108,8 +84,8 @@ const others = options.filter((option) => option.id !== 'slugger');
       no hover on a phone, and information put in a tooltip is information absent.
     -->
     <section class="shell depth" id="the-criteria">
-        <p class="act-mark">The criteria</p>
-        <h2>Ten questions, each one explained before it is used</h2>
+        <p class="act-mark">{en.why.criteriaMark}</p>
+        <h2>{en.why.criteriaHeading}</h2>
 
         {
             axes.map((axis) => (
@@ -119,9 +95,7 @@ const others = options.filter((option) => option.id !== 'slugger');
                     <p class="prose">{axis.explanation}</p>
                     {axis.example && <p class="axis-example">{axis.example}</p>}
                     {axis.term && (
-                        <p class="state">
-                            The term for it, if you meet it elsewhere: {axis.term}.
-                        </p>
+                        <p class="state">{en.why.termElsewhere(axis.term)}</p>
                     )}
 
                     <ul class="verdicts">
@@ -151,18 +125,15 @@ const others = options.filter((option) => option.id !== 'slugger');
     </section>
 
     <section class="shell depth" id="the-proof">
-        <p class="act-mark">The proof</p>
-        <h2>Everything at once</h2>
+        <p class="act-mark">{en.why.proofMark}</p>
+        <h2>{en.why.proofHeading}</h2>
 
-        <p class="prose">
-            The same answers as above, in one table. It is last because reading it first means
-            learning ten criteria before knowing whether any of them is yours.
-        </p>
+        <p class="prose">{en.why.proofLead}</p>
 
         <table class="matrix">
             <thead>
                 <tr>
-                    <th scope="col">Question</th>
+                    <th scope="col">{en.why.matrixQuestion}</th>
                     {options.map((option) => <th scope="col">{option.name}</th>)}
                 </tr>
             </thead>
@@ -184,11 +155,8 @@ const others = options.filter((option) => option.id !== 'slugger');
             </tbody>
         </table>
 
-        <h3>Where this comes from</h3>
-        <p class="prose">
-            Every claim above was read in the tool's own repository, documentation or registry
-            entry. Those are the links, so you can disagree with the source rather than with us.
-        </p>
+        <h3>{en.why.sourcesHeading}</h3>
+        <p class="prose">{en.why.sourcesLead}</p>
         <dl class="sources">
             {
                 others
@@ -202,7 +170,7 @@ const others = options.filter((option) => option.id !== 'slugger');
                                         <li>
                                             <a href={source.href} rel="noopener">
                                                 {source.label}
-                                                <span class="visually-hidden"> (opens in a new tab)</span>
+                                                <span class="visually-hidden">{en.landmarks.opensInNewTab}</span>
                                             </a>
                                         </li>
                                     ))}
@@ -219,7 +187,7 @@ const others = options.filter((option) => option.id !== 'slugger');
                             <li>
                                 <a href={source.href} rel="noopener">
                                     {source.label}
-                                    <span class="visually-hidden"> (opens in a new tab)</span>
+                                    <span class="visually-hidden">{en.landmarks.opensInNewTab}</span>
                                 </a>
                             </li>
                         ))}
@@ -233,23 +201,16 @@ const others = options.filter((option) => option.id !== 'slugger');
           the page. A comparison that publicly offers one is read quite differently from one
           that does not.
         -->
-        <p class="state">
-            Last checked against its sources on {verifiedOn}. The build warns once that is more
-            than {freshnessDays} days old.
-        </p>
+        <p class="state">{en.why.lastChecked(verifiedOn, freshnessDays)}</p>
         <Exit
-            lead="You have read the reasons not to use it. If none of them is yours, it introduces itself on one run, with nothing removed."
+            lead={en.why.exitLead}
             offers={['Slugger', 'Slugger.Core']}
             placement={placements.afterTheComparison}
-            extra={{ href: '/playground/', label: 'Or draw one in your browser first' }}
+            extra={{ href: '/playground/', label: en.why.exitExtra }}
         />
 
         <p class="prose">
-            <a href={rightOfReply} rel="noopener">
-                If this gets your tool wrong, tell us
-                <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-            &mdash; corrections with a source are applied.
+            <Sentence parts={en.why.rightOfReply(rightOfReply, en.landmarks.opensInNewTab)} />
         </p>
     </section>
 </Base>

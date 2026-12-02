@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import ActOne from '../components/ActOne.astro';
 import ActTwo from '../components/ActTwo.astro';
 import ActThree from '../components/ActThree.astro';
+import { en } from '../copy/en';
+import Sentence from '../copy/Sentence.astro';
 import { themes } from '../catalogue';
 import { narration } from '../narrative';
 
@@ -13,8 +15,8 @@ const hero = themes.themes[0];
 ---
 
 <Base
-    title="slugger — readable names from a vocabulary you own"
-    description="A .NET command and library that draw adjective-noun names from JSON themes, and refuse a vocabulary that does not hold up."
+    title={en.home.title}
+    description={en.home.description}
     showHeaderInstall={false}
 >
     <!--
@@ -26,17 +28,11 @@ const hero = themes.themes[0];
       precisely what the site exists to show.
     -->
     <section class="hero shell">
-        <p class="slot-name">Drawn by the engine, at build time</p>
+        <p class="slot-name">{en.home.slotName}</p>
         <p class="slug">{hero.samples[0]}</p>
-        <h1>You bring the words. slugger never draws a pair you didn&rsquo;t allow.</h1>
-        <p class="prose">
-            A .NET command and library that draw readable names from a vocabulary you write —
-            and that refuse one which does not hold up.
-        </p>
-        <p class="prose">
-            <a href="/playground/">Draw one yourself</a> &middot;
-            <a href="/themes/">Themes already written</a>
-        </p>
+        <h1>{en.home.heading}</h1>
+        <p class="prose">{en.home.promise}</p>
+        <p class="prose"><Sentence parts={en.home.ways()} /></p>
     </section>
 
     <!--
@@ -51,9 +47,7 @@ const hero = themes.themes[0];
 
     <section class="shell ruled closing">
         <p class="state">
-            Every name on this page was drawn by the engine at build time, seed {narration.seed},
-            from themes the library carries at <code class="mono">{narration.pinnedTag}</code>.
-            Nothing here was typed by hand.
+            <Sentence parts={en.home.everythingWasDrawn(narration.seed, narration.pinnedTag)} />
         </p>
     </section>
 </Base>
