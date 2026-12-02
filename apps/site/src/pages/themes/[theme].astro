@@ -65,8 +65,13 @@ const registered = theme.origin === 'mirrored';
                 <tr>
                     <th scope="col">{en.score.rule}</th>
                     <th scope="col">{en.score.worstCase}</th>
-                    <th scope="col">{en.score.floor}</th>
+                    <th scope="col">{en.score.limit}</th>
                     <th scope="col">{en.score.margin}</th>
+                    {/* One rule in seven measures its worst case ON something — the adjective
+                        the fewest participles can follow. That subject used to be printed
+                        inside the worst-case cell, next to the figure, with no column saying
+                        what it was; the playground's table already had this heading. */}
+                    <th scope="col">{en.score.subject}</th>
                 </tr>
             </thead>
             <tbody>
@@ -74,10 +79,7 @@ const registered = theme.origin === 'mirrored';
                     m.margins.map((margin) => (
                         <tr>
                             <th scope="row">{ruleLabel(margin.rule)}</th>
-                            <td>
-                                {margin.worstCase.toLocaleString('en')}
-                                {margin.beside ? <span class="beside"> {margin.beside}</span> : null}
-                            </td>
+                            <td>{margin.worstCase.toLocaleString('en')}</td>
                             <td>{margin.limit.toLocaleString('en')}</td>
                             {/* The sign carries meaning, so it is written out: §13.4 forbids
                                 colour being the only thing that says it. Composed in one
@@ -86,11 +88,16 @@ const registered = theme.origin === 'mirrored';
                             <td class={margin.marginValue < 0 ? 'refused' : 'passes'}>
                                 {`${margin.marginValue >= 0 ? '+' : ''}${margin.marginValue.toLocaleString('en')}`}
                             </td>
+                            <td class="beside">{margin.beside ?? ''}</td>
                         </tr>
                     ))
                 }
             </tbody>
         </table>
+
+        <!-- Exposure is the library's word (`WordExposure`) and the page printed its two
+             figures without ever saying what was being counted. -->
+        <p class="state">{en.theme.exposureIs}</p>
 
         <dl class="facts">
             <div>

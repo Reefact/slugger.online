@@ -170,21 +170,24 @@ export const comparison: ComparisonCopy = {
             },
         },
         uniqueness: {
-            label: 'Two runs giving the same name',
+            label: 'Two runs giving the same slug',
             question: 'Is the result guaranteed to be unique?',
+            // One notion, one word: this criterion called the same thing a suffix in its
+            // explanation and a token in two of its cells (§6.7). The library's word is token.
             explanation:
-                'A vocabulary is finite, so a name drawn from one can repeat. A suffix makes a '
-                + 'collision rarer; it does not abolish it.',
+                'A vocabulary is finite, so a slug drawn from one can repeat. A token — a few '
+                + 'random characters behind the noun — makes a collision rarer; it does not '
+                + 'abolish it.',
             term: 'Collision',
             notes: {
                 'hand-written': 'A short list collides quickly.',
                 'opaque-id':
                     'This is what an opaque identifier is for, and no word generator competes '
                     + 'with it here.',
-                docker: 'Callers add their own suffix when they need one.',
+                docker: 'Callers add their own token when they need one.',
                 haikunator: 'A numeric token makes a repeat less likely.',
                 slugger:
-                    'A token is offered and reduces collisions. If a name must be unique, use '
+                    'A token is offered and reduces collisions. If a slug must be unique, use '
                     + 'something that guarantees it.',
             },
         },

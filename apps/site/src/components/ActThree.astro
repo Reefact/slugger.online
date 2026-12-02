@@ -44,6 +44,12 @@ for (const reason of act.refusals) {
 
         <div class="prose">
             <p><Sentence parts={copy.actThree.everyReasonAtOnce()} /></p>
+            <!--
+              §6.4 and §6.7 — said BEFORE the block, not after it. The reasons and the table
+              below are the engine's output word for word, and the French page wrapped them in
+              a French frame with no way for a reader to tell what was being cited.
+            -->
+            <p>{copy.actThree.quotedFromTheEngine}</p>
         </div>
 
         <div class="card refusal">
@@ -62,6 +68,7 @@ for (const reason of act.refusals) {
 
         <div class="prose">
             <p>{copy.actThree.everyReasonNamesItsSubject}</p>
+            <p><Sentence parts={copy.actThree.whatBothIs()} /></p>
             <p><Sentence parts={copy.actThree.yesOrNo()} /></p>
         </div>
 
@@ -70,7 +77,7 @@ for (const reason of act.refusals) {
                 <tr>
                     <th scope="col">{copy.score.rule}</th>
                     <th scope="col">{copy.score.worstCase}</th>
-                    <th scope="col">{copy.score.floor}</th>
+                    <th scope="col">{copy.score.limit}</th>
                     <th scope="col">{copy.score.margin}</th>
                 </tr>
             </thead>

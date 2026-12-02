@@ -580,6 +580,36 @@ Le paramètre n'est pas le fragment. §10.7 a déjà donné le fragment à l'ét
 une langue n'en fait pas partie : un tirage partagé reste le même tirage quelle que soit la
 langue de celui qui l'ouvre.
 
+### 6.7 Le vocabulaire est celui de la bibliothèque
+
+§10.4 tient les phrases que le site **cite** : un refus, une mesure, affichés mot pour mot.
+Elle ne dit rien des mots que le site emploie **de lui-même**, et c'est par là que le site a
+pris du retard sur la bibliothèque sans que rien le signale.
+
+**Le site n'invente pas de synonyme pour une notion que la bibliothèque a déjà nommée.** Elle
+en tient la liste — `docs/ubiquitous-language.md`, une page écrite pour avoir un mot par
+niveau et un seul : **slug**, **nom**, **terme**, **mot**, **épithète**, **jeton**,
+**thème**, **catégorie**, **vivier**, **plancher**, **intégré**, **enregistré**. Un second
+vocabulaire par-dessus celui-là coûte deux fois : le lecteur qui passe du site au terminal
+doit traduire, et celui qui lit une page ne sait pas si deux mots désignent deux choses.
+
+**Ce que le site a le droit d'ajouter : une entrée en matière, jamais un terme.** Un visiteur
+qui arrive ne connaît aucun de ces mots, donc la première phrase du site parle de *noms
+lisibles* et non de slugs — c'est un bénéfice, pas une notion. Mais le terme suit dès que la
+chose est montrée, et le mot d'accueil ne revient plus ensuite comme s'il était le terme.
+Une page qui dit « nom » pour le résultat après avoir dit « nom » pour un `noun` a deux
+notions sous un mot, ce que cette page existe pour empêcher.
+
+**Ce qu'une langue ne traduit pas.** Un terme de la bibliothèque qui apparaît dans sa sortie
+reste tel quel (§6.4) : la formule « le terme, si vous le croisez ailleurs » promet au lecteur
+ce qu'il **rencontrera**, et ce qu'il rencontrera est anglais. Lui donner une expression
+française sous cette promesse l'empêche de chercher — c'est le seul endroit du site français
+où le mot anglais est le service rendu.
+
+Le contrôle est à la portée d'un script : les mots retirés sont une liste courte, et §16 la
+porte. Ce qu'il ne peut pas voir — qu'un mot gardé soit employé dans deux sens — reste à la
+lecture, et c'est elle qui l'a trouvé.
+
 ---
 
 ## 7. Architecture de l'information
@@ -1687,6 +1717,7 @@ transformés en contrôles ; il est aussi la liste de ce qu'on saura *ne pas* av
 | Le vert employé ailleurs que pour ce qui passe une règle | 8.2 | Échec de build : le token est lié à ce seul rôle |
 | Un composant présenté comme disponible sans version résoluble | 5.7 | Échec de build |
 | Une chaîne affichée écrite en dur dans un composant | 6.2 | Échec de build |
+| Un synonyme du site pour une notion que la bibliothèque a nommée | 6.7 | Échec de build |
 | Une clé de texte présente dans une langue et absente de l'autre | 6.2 | Erreur de compilation : une langue déclare, l'autre implémente |
 | Une route française qui mène à une route anglaise sans le dire | 6.5, 5.7 | Vérification de l'artefact |
 | Une adresse introuvable sous `/fr/` répondue en anglais | 6.5 | Vérification de l'artefact |

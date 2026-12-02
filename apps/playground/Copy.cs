@@ -55,6 +55,7 @@ internal sealed record PlaygroundCopy {
 
     internal required string Combinations { get; init; }
     internal required string LongestSlug { get; init; }
+    internal required string ExposureIs { get; init; }
     internal required string LeastExposed { get; init; }
     internal required string MostExposed { get; init; }
     internal required string DuplicatedNouns { get; init; }
@@ -103,9 +104,9 @@ internal sealed record PlaygroundCopy {
                          + "than one and the engine draws from all of them at once, exactly as ",
         ThemesLeadAfter = " repeated does.",
         OptionsHeading = "Options",
-        OptionsLead = "The options the command line offers, and the same list. An option is off "
-                    + "until you turn it on, as a flag is until you type it; what it does is the "
-                    + "command's own description of it.",
+        OptionsLead = "The options the command line offers, read from the command itself rather "
+                    + "than retyped here. An option is off until you turn it on, as a flag is "
+                    + "until you type it, and the words describing each one are the command's own.",
         YourThemeHeading = "Your theme",
         YourThemeLead = "Open a theme file, or paste one. It is read here, in this page: it is "
                       + "sent nowhere, saved nowhere, and known to nobody. There is no server to "
@@ -115,13 +116,15 @@ internal sealed record PlaygroundCopy {
         Measure = "Measure this theme",
         Measuring = "Measuring…",
         AcceptedAsItIs = "is accepted as it is.",
-        AcceptedWaived = "is accepted with the size floors waived.",
+        AcceptedWaived = "is accepted once the size floors are set aside \u2014 it is too small "
+                       + "to be offered, and everything else about it holds.",
         WouldBeRefused = "would be refused.",
         NothingToMeasure = "There is nothing to measure yet.",
         Combinations = "Combinations",
         LongestSlug = "Longest slug",
-        LeastExposed = "Least exposed",
-        MostExposed = "Most exposed",
+        ExposureIs = "An adjective is exposed as widely as the nouns that can draw it.",
+        LeastExposed = "Least exposed adjective",
+        MostExposed = "Most exposed adjective",
         DuplicatedNouns = "Duplicated nouns",
         UnreachableCategories = "Unreachable categories",
         Nouns = " nouns",
@@ -136,7 +139,7 @@ internal sealed record PlaygroundCopy {
         DrawnAndTakenApart = " slugs drawn and taken apart.",
         EveryTermStood = "Every term stood where the file allows it.",
         HoldATermNotAllowed = "of them hold a term the file does not allow there.",
-        ReachableAfter = " distinct names are reachable with these options.",
+        ReachableAfter = " distinct slugs are possible with these options.",
         Everything = "Nothing you choose here leaves your browser, and there is no second "
                    + "generator: the engine on this page is the one the command runs.",
         WhatThisSays = "This says whether the file holds together with what it declares. It does "
@@ -160,10 +163,10 @@ internal sealed record PlaygroundCopy {
                          + "exactement comme ",
         ThemesLeadAfter = " répété le fait.",
         OptionsHeading = "Options",
-        OptionsLead = "Les options qu’offre la ligne de commande, et la même liste. Une option "
-                    + "est éteinte tant que vous ne l’allumez pas, comme un drapeau tant que "
-                    + "vous ne le tapez pas ; ce qu’elle fait est la description qu’en donne la "
-                    + "commande elle-même.",
+        OptionsLead = "Les options qu’offre la ligne de commande, lues depuis la commande "
+                    + "elle-même plutôt que recopiées ici. Une option est éteinte tant que vous "
+                    + "ne l’allumez pas, comme un drapeau tant que vous ne le tapez pas, et les "
+                    + "mots qui décrivent chacune sont ceux de la commande.",
         YourThemeHeading = "Votre thème",
         YourThemeLead = "Ouvrez un fichier de thème, ou collez-en un. Il est lu ici, dans cette "
                       + "page : il n’est envoyé nulle part, enregistré nulle part, connu de "
@@ -174,13 +177,15 @@ internal sealed record PlaygroundCopy {
         Measure = "Mesurer ce thème",
         Measuring = "Mesure en cours…",
         AcceptedAsItIs = "est accepté tel quel.",
-        AcceptedWaived = "est accepté, planchers de taille levés.",
+        AcceptedWaived = "est accepté dès que les planchers de taille sont écartés \u2014 il "
+                       + "est trop petit pour être proposé, et tout le reste tient.",
         WouldBeRefused = "serait refusé.",
         NothingToMeasure = "Il n’y a rien à mesurer pour l’instant.",
         Combinations = "Combinaisons",
         LongestSlug = "Le plus long slug",
-        LeastExposed = "Le moins exposé",
-        MostExposed = "Le plus exposé",
+        ExposureIs = "Un adjectif est exposé à la mesure des noms qui peuvent le tirer.",
+        LeastExposed = "Adjectif le moins exposé",
+        MostExposed = "Adjectif le plus exposé",
         DuplicatedNouns = "Noms en double",
         UnreachableCategories = "Catégories inatteignables",
         Nouns = " noms",
@@ -195,7 +200,7 @@ internal sealed record PlaygroundCopy {
         DrawnAndTakenApart = " slugs tirés et décomposés.",
         EveryTermStood = "Chaque terme était à une place que le fichier autorise.",
         HoldATermNotAllowed = "d’entre eux portent un terme que le fichier n’autorise pas là.",
-        ReachableAfter = " noms distincts sont atteignables avec ces options.",
+        ReachableAfter = " slugs distincts sont possibles avec ces options.",
         Everything = "Rien de ce que vous choisissez ici ne quitte votre navigateur, et il n’y "
                    + "a pas de second générateur : le moteur de cette page est celui que la "
                    + "commande exécute.",

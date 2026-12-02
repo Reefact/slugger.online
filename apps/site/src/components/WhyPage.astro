@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Exit from '../components/Exit.astro';
 import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
-import { axes, freshnessDays, options, rightOfReply, verifiedOn } from '../comparison';
+import { axes, options, rightOfReply, verifiedOn } from '../comparison';
 
 import { playgroundIn, tables } from '../copy';
 import type { Locale } from '../copy';
@@ -214,7 +214,7 @@ const others = options.filter((option) => option.id !== 'slugger');
           the page. A comparison that publicly offers one is read quite differently from one
           that does not.
         -->
-        <p class="state">{copy.why.lastChecked(verifiedOn, freshnessDays)}</p>
+        <p class="state">{copy.why.lastChecked(verifiedOn)}</p>
         <Exit
             locale={locale}
             lead={copy.why.exitLead}
