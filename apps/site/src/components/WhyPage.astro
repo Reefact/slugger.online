@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import Exit from '../components/Exit.astro';
+import Sentence from '../copy/Sentence.astro';
+import { placements } from '../measurement';
+import { axes, freshnessDays, options, rightOfReply, verifiedOn } from '../comparison';
+
+import { tables } from '../copy';
+import type { Locale } from '../copy';
+
+interface Props {
+    locale: Locale;
+    alternate: { readonly locale: Locale; readonly href: string } | null;
+}
+
+const { locale, alternate } = Astro.props;
+const copy = tables[locale];
+
+// The words of each option and axis, in the reader's language; `comparison.ts` holds which
+// exist and what each verdict is (§6.2, §11.4).
+const words = copy.comparison;
+
+const slugger = options.find((option) => option.id === 'slugger')!;
+const others = options.filter((option) => option.id !== 'slugger');
+---
+
+<Base
+    locale={locale}
+    alternate={alternate}
+    title={copy.why.title}
+    description={copy.why.description}
+>
+    <!--
+      §11.3 — THE PAGE CONCLUDES, THEN PROVES. A matrix of ten axes does not read in a
+      minute: it asks a reader to learn ten criteria and then apply them themselves. So the
+      three questions §4 gives a reader who is already equipped are answered before the first
+      criterion, and the apparatus comes after.
+
+      Four depths, and none is a prerequisite of the one before it.
+    -->
+    <section class="shell depth" id="the-problem">
+        <p class="act-mark">{copy.why.problemMark}</p>
+        <h1>{copy.why.heading}</h1>
+        <div class="prose">
+            <p><Sentence parts={copy.why.whatItDoes()} /></p>
+        </div>
+
+        <!-- The three questions of §4, answered in a line each, before any criterion. -->
+        <dl class="answers">
+            {
+                copy.why.answers.map((answer) => (
+                    <div>
+                        <dt>{answer.question}</dt>
+                        <dd>{answer.answer}</dd>
+                    </div>
+                ))
+            }
+        </dl>
+    </section>
+
+    <!--
+      §11.6 — COEXISTENCE, EARLY BUT NOT FIRST. It answers an objection, and an objection
+      without desire does not exist yet: a reader who has not learnt what is being discussed
+      has nothing to object to.
+    -->
+    <section class="shell depth" id="the-need">
+        <p class="act-mark">{copy.why.needMark}</p>
+        <h2>{copy.why.needHeading}</h2>
+        <p class="prose">{copy.why.needLead}</p>
+
+        <ul class="situations">
+            {
+                options.map((option) => (
+                    <li class={option.id === 'slugger' ? 'card situation situation--ours' : 'card situation'}>
+                        <p class="slot-name">{words.options[option.id].name}</p>
+                        <p class="prose situation-line">{words.options[option.id].situation}</p>
+                        <p class="state">{words.options[option.id].what}</p>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <div class="prose">
+            <p><Sentence parts={copy.why.coexistence()} /></p>
+        </div>
+    </section>
+
+    <!--
+      §11.4 — NO CRITERION IS SHOWN WITHOUT BEING TAUGHT. Each axis carries, in the data and
+      not in this template, a plain-language label, the question it settles, and a short
+      explanation. The verdicts are visible; the sentence behind each one folds, through a
+      native mechanism that opens from the keyboard and is seen without hovering — there is
+      no hover on a phone, and information put in a tooltip is information absent.
+    -->
+    <section class="shell depth" id="the-criteria">
+        <p class="act-mark">{copy.why.criteriaMark}</p>
+        <h2>{copy.why.criteriaHeading}</h2>
+
+        {
+            axes.map((axis) => (
+                <article class="axis" id={`axis-${axis.id}`}>
+                    <h3>{words.axes[axis.id].label}</h3>
+                    <p class="axis-question">{words.axes[axis.id].question}</p>
+                    <p class="prose">{words.axes[axis.id].explanation}</p>
+                    {words.axes[axis.id].example && (
+                        <p class="axis-example">{words.axes[axis.id].example}</p>
+                    )}
+                    {words.axes[axis.id].term && (
+                        <p class="state">{copy.why.termElsewhere(words.axes[axis.id].term!)}</p>
+                    )}
+
+                    <ul class="verdicts">
+                        {options.map((option) => {
+                            const verdict = axis.cells[option.id];
+
+                            return (
+                                <li>
+                                    <details>
+                                        <summary>
+                                            <span class="verdict-option">
+                                                {words.options[option.id].name}
+                                            </span>
+                                            {/* The wording carries it; §13.4 forbids the
+                                                treatment being the only thing that says it. */}
+                                            <span class={`verdict verdict--${verdict}`}>
+                                                {words.verdicts[verdict]}
+                                            </span>
+                                        </summary>
+                                        <p class="prose">{words.axes[axis.id].notes[option.id]}</p>
+                                    </details>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </article>
+            ))
+        }
+    </section>
+
+    <section class="shell depth" id="the-proof">
+        <p class="act-mark">{copy.why.proofMark}</p>
+        <h2>{copy.why.proofHeading}</h2>
+
+        <p class="prose">{copy.why.proofLead}</p>
+
+        <table class="matrix">
+            <thead>
+                <tr>
+                    <th scope="col">{copy.why.matrixQuestion}</th>
+                    {options.map((option) => <th scope="col">{words.options[option.id].name}</th>)}
+                </tr>
+            </thead>
+            <tbody>
+                {
+                    axes.map((axis) => (
+                        <tr>
+                            <th scope="row">
+                                <a href={`#axis-${axis.id}`}>{words.axes[axis.id].label}</a>
+                            </th>
+                            {options.map((option) => (
+                                <td class={`verdict--${axis.cells[option.id]}`}>
+                                    {words.verdicts[axis.cells[option.id]]}
+                                </td>
+                            ))}
+                        </tr>
+                    ))
+                }
+            </tbody>
+        </table>
+
+        <h3>{copy.why.sourcesHeading}</h3>
+        <p class="prose">{copy.why.sourcesLead}</p>
+        <dl class="sources">
+            {
+                others
+                    .filter((option) => option.sources.length > 0)
+                    .map((option) => (
+                        <div>
+                            <dt>{words.options[option.id].name}</dt>
+                            <dd>
+                                <ul class="marks marks--open">
+                                    {option.sources.map((source) => (
+                                        <li>
+                                            <a href={source.href} rel="noopener">
+                                                {source.label}
+                                                <span class="visually-hidden">{copy.landmarks.opensInNewTab}</span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </dd>
+                        </div>
+                    ))
+            }
+            <div>
+                <dt>{words.options[slugger.id].name}</dt>
+                <dd>
+                    <ul class="marks marks--open">
+                        {slugger.sources.map((source) => (
+                            <li>
+                                <a href={source.href} rel="noopener">
+                                    {source.label}
+                                    <span class="visually-hidden">{copy.landmarks.opensInNewTab}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </dd>
+            </div>
+        </dl>
+
+        <!--
+          §11.7 — the last-checked date is content data, and the right of reply is VISIBLE on
+          the page. A comparison that publicly offers one is read quite differently from one
+          that does not.
+        -->
+        <p class="state">{copy.why.lastChecked(verifiedOn, freshnessDays)}</p>
+        <Exit
+            locale={locale}
+            lead={copy.why.exitLead}
+            offers={['Slugger', 'Slugger.Core']}
+            placement={placements.afterTheComparison}
+            extra={{ href: '/playground/', label: copy.why.exitExtra }}
+        />
+
+        <p class="prose">
+            <Sentence parts={copy.why.rightOfReply(rightOfReply, copy.landmarks.opensInNewTab)} />
+        </p>
+    </section>
+</Base>

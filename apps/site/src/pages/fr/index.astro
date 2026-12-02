@@ -1,0 +1,6 @@
+---
+// The route. Its markup is in the component, so the two languages cannot drift apart — §6.2.
+import HomePage from '../../components/HomePage.astro';
+---
+
+<HomePage locale="fr" alternate={{ locale: 'en', href: '/' }} />

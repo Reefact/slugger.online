@@ -4,9 +4,17 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
     site: 'https://slugger.online',
 
-    // English only, no locale prefix — specification §6.1. The root serves English, which
-    // is exactly the shape a default locale would have, so §6.2's "do not make a second
-    // locale impossible" costs nothing here.
+    // §6.1 — English and French. The root keeps English with no prefix, which is the shape a
+    // default locale has anyway, so no published address changed when French arrived. No
+    // negotiation: Astro is told not to redirect on a browser's language.
+    i18n: {
+        defaultLocale: 'en',
+        locales: ['en', 'fr'],
+        routing: {
+            prefixDefaultLocale: false,
+            redirectToDefaultLocale: false,
+        },
+    },
 
     // The whole deployment is one static directory at the repository root, and the
     // published playground is copied into it under /playground/ afterwards

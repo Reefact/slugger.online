@@ -1,9 +1,17 @@
 ---
 import Exit from './Exit.astro';
-import { en } from '../copy/en';
+import { tables } from '../copy';
+import type { Locale } from '../copy';
 import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
 import { narration } from '../narrative';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = tables[locale];
 
 const act = narration.actOne;
 
@@ -22,12 +30,12 @@ const times = Math.round(act.combinationsWithout / act.combinationsWithCategorie
 -->
 <section class="act" id="act-one" aria-labelledby="act-one-heading">
     <div class="shell">
-        <p class="act-mark">{en.actOne.mark}</p>
-        <h2 id="act-one-heading">{en.actOne.heading}</h2>
+        <p class="act-mark">{copy.actOne.mark}</p>
+        <h2 id="act-one-heading">{copy.actOne.heading}</h2>
 
         <div class="prose">
-            <p><Sentence parts={en.actOne.theProblem()} /></p>
-            <p>{en.actOne.whatFollows}</p>
+            <p><Sentence parts={copy.actOne.theProblem()} /></p>
+            <p>{copy.actOne.whatFollows}</p>
         </div>
     </div>
 
@@ -36,11 +44,11 @@ const times = Math.round(act.combinationsWithout / act.combinationsWithCategorie
             <div class="duel-head">
                 <p class="duel-label duel-label--sorted">
                     <span aria-hidden="true" class="duel-key duel-key--sorted"></span>
-                    {en.actOne.sortedLabel}
+                    {copy.actOne.sortedLabel}
                 </p>
                 <p class="duel-label duel-label--flat">
                     <span aria-hidden="true" class="duel-key duel-key--flat"></span>
-                    {en.actOne.flatLabel}
+                    {copy.actOne.flatLabel}
                 </p>
             </div>
 
@@ -66,7 +74,7 @@ const times = Math.round(act.combinationsWithout / act.combinationsWithCategorie
         <div class="prose">
             <p>
                 <Sentence
-                    parts={en.actOne.theFigures(
+                    parts={copy.actOne.theFigures(
                         act.title,
                         act.combinationsWithCategories,
                         act.combinationsWithout,
@@ -74,11 +82,12 @@ const times = Math.round(act.combinationsWithout / act.combinationsWithCategorie
                     )}
                 />
             </p>
-            <p><Sentence parts={en.actOne.aLimitNotAMistake()} /></p>
+            <p><Sentence parts={copy.actOne.aLimitNotAMistake()} /></p>
         </div>
 
         <Exit
-            lead={en.actOne.exitLead}
+            locale={locale}
+            lead={copy.actOne.exitLead}
             offers={['Slugger.Core']}
             placement={placements.afterTheAbsurdDraw}
         />

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import ActOne from '../components/ActOne.astro';
+import ActTwo from '../components/ActTwo.astro';
+import ActThree from '../components/ActThree.astro';
+import Sentence from '../copy/Sentence.astro';
+import { themes } from '../catalogue';
+import { narration } from '../narrative';
+
+import { tables } from '../copy';
+import type { Locale } from '../copy';
+
+interface Props {
+    locale: Locale;
+    alternate: { readonly locale: Locale; readonly href: string } | null;
+}
+
+const { locale, alternate } = Astro.props;
+const copy = tables[locale];
+
+// Every slug on this page was drawn at build time by the real engine, from a fixed seed —
+// §14.3. None is typed. If a theme stopped producing one, the build would fail rather than
+// the page showing something the tool does not produce.
+const hero = themes.themes[0];
+---
+
+<Base
+    locale={locale}
+    alternate={alternate}
+    title={copy.home.title}
+    description={copy.home.description}
+    showHeaderInstall={false}
+>
+    <!--
+      §9.8 — the hero. The main content is available without the .NET runtime, and the
+      runtime is never loaded without an explicit act of the visitor's: this slug was drawn
+      at build time by the same engine the playground runs, so there is only ever ONE
+      producer of slugs (§9.8). Writing a generator in JavaScript would take a few lines and
+      would respect neither categories, nor exclusions, nor a theme's style — which is
+      precisely what the site exists to show.
+    -->
+    <section class="hero shell">
+        <p class="slot-name">{copy.home.slotName}</p>
+        <p class="slug">{hero.samples[0]}</p>
+        <h1>{copy.home.heading}</h1>
+        <p class="prose">{copy.home.promise}</p>
+        <p class="prose"><Sentence parts={copy.home.ways()} /></p>
+    </section>
+
+    <!--
+      §9.2 — ONE transformation in three acts, not a succession of independent slides. The
+      visitor meets a limit, is handed the vocabulary, and is then shown what answers for it.
+    -->
+    <!-- Each act carries its own exit, so "every act ends with one" holds by
+         construction rather than by how this page happens to be assembled (§9.3). -->
+    <ActOne locale={locale} />
+    <ActTwo locale={locale} />
+    <ActThree locale={locale} />
+
+    <section class="shell ruled closing">
+        <p class="state">
+            <Sentence parts={copy.home.everythingWasDrawn(narration.seed, narration.pinnedTag)} />
+        </p>
+    </section>
+</Base>

@@ -4,7 +4,7 @@ import { en } from '../copy/en';
 import Sentence from '../copy/Sentence.astro';
 ---
 
-<Base title={en.notFound.title} description={en.notFound.description}>
+<Base locale="en" title={en.notFound.title} description={en.notFound.description}>
     <section class="shell">
         <h1>{en.notFound.heading}</h1>
         <p class="prose"><Sentence parts={en.notFound.body()} /></p>

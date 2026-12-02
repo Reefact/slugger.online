@@ -1,9 +1,17 @@
 ---
 import Exit from './Exit.astro';
-import { en } from '../copy/en';
+import { tables } from '../copy';
+import type { Locale } from '../copy';
 import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
 import { narration } from '../narrative';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = tables[locale];
 
 const act = narration.actOne;
 ---
@@ -19,21 +27,22 @@ const act = narration.actOne;
 -->
 <section class="act" id="act-two" aria-labelledby="act-two-heading">
     <div class="shell">
-        <p class="act-mark">{en.actTwo.mark}</p>
-        <h2 id="act-two-heading">{en.actTwo.heading}</h2>
+        <p class="act-mark">{copy.actTwo.mark}</p>
+        <h2 id="act-two-heading">{copy.actTwo.heading}</h2>
 
         <div class="prose">
-            <p>{en.actTwo.whatAThemeIs}</p>
-            <p><Sentence parts={en.actTwo.knownByItsFileName(act.theme)} /></p>
-            <p>{en.actTwo.severalAtOnce}</p>
-            <p><Sentence parts={en.actTwo.styleTravels()} /></p>
+            <p>{copy.actTwo.whatAThemeIs}</p>
+            <p><Sentence parts={copy.actTwo.knownByItsFileName(act.theme)} /></p>
+            <p>{copy.actTwo.severalAtOnce}</p>
+            <p><Sentence parts={copy.actTwo.styleTravels()} /></p>
         </div>
 
         <Exit
-            lead={en.actTwo.exitLead}
+            locale={locale}
+            lead={copy.actTwo.exitLead}
             offers={['Slugger', 'Slugger.Core']}
             placement={placements.afterTheWordsAreYours}
-            extra={{ href: '/themes/', label: en.actTwo.exitExtra }}
+            extra={{ href: '/themes/', label: copy.actTwo.exitExtra }}
         />
     </div>
 </section>
