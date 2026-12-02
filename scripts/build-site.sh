@@ -9,6 +9,10 @@ cd "$root"
 
 ./scripts/generate-content.sh
 
+# §6.2 — every displayed sentence lives in the string table, not in a component. A sentence
+# written into a template is one the other language never gets, and nothing would compare them.
+node ./scripts/check-copy.mjs
+
 # §11.7 — the comparison's editorial rules, and its freshness warning.
 node ./scripts/check-comparison.mjs
 
