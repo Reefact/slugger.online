@@ -1,5 +1,6 @@
 ---
 import type { Theme } from '../catalogue';
+import { en } from '../copy/en';
 
 interface Props {
     theme: Theme;
@@ -25,7 +26,7 @@ const heading = theme.meta.title ?? theme.name;
             /* §5.7 and §7.6: a theme that says nothing about itself gets a page that says
                nothing about it — not an invented description, and not a blank that reads as
                a display fault. */
-            <p class="state">This theme declares no description.</p>
+            <p class="state">{en.themeCard.noDescription}</p>
         )
     }
 

@@ -1,5 +1,7 @@
 ---
 import Exit from './Exit.astro';
+import { en } from '../copy/en';
+import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
 import { narration } from '../narrative';
 
@@ -20,20 +22,12 @@ const times = Math.round(act.combinationsWithout / act.combinationsWithCategorie
 -->
 <section class="act" id="act-one" aria-labelledby="act-one-heading">
     <div class="shell">
-        <p class="act-mark">Act one</p>
-        <h2 id="act-one-heading">Any word with any other</h2>
+        <p class="act-mark">{en.actOne.mark}</p>
+        <h2 id="act-one-heading">{en.actOne.heading}</h2>
 
         <div class="prose">
-            <p>
-                Every name generator draws its adjective from a flat list, where anything goes
-                with anything. Most draws come out fine. That is exactly the problem:
-                <strong>the bad pair is rare, and you cannot tell which draw it will be.</strong>
-            </p>
-            <p>
-                Below is one vocabulary, drawn twice. Same words, same nouns, same number of
-                draws. On the left the theme says which words may meet which; on the right that
-                is the only thing removed.
-            </p>
+            <p><Sentence parts={en.actOne.theProblem()} /></p>
+            <p>{en.actOne.whatFollows}</p>
         </div>
     </div>
 
@@ -42,11 +36,11 @@ const times = Math.round(act.combinationsWithout / act.combinationsWithCategorie
             <div class="duel-head">
                 <p class="duel-label duel-label--sorted">
                     <span aria-hidden="true" class="duel-key duel-key--sorted"></span>
-                    The words know what they can describe
+                    {en.actOne.sortedLabel}
                 </p>
                 <p class="duel-label duel-label--flat">
                     <span aria-hidden="true" class="duel-key duel-key--flat"></span>
-                    Nothing says which go together
+                    {en.actOne.flatLabel}
                 </p>
             </div>
 
@@ -71,23 +65,20 @@ const times = Math.round(act.combinationsWithout / act.combinationsWithCategorie
     <div class="shell">
         <div class="prose">
             <p>
-                A noun that declares what it is can only meet an adjective that fits.
-                <code class="mono">{act.title}</code> reaches
-                <strong>{act.combinationsWithCategories.toLocaleString('en')}</strong> names that
-                way. Flattened, it reaches
-                <strong>{act.combinationsWithout.toLocaleString('en')}</strong> —
-                {times.toLocaleString('en')} times as many, and almost all of the difference is
-                pairs nobody would want to read.
+                <Sentence
+                    parts={en.actOne.theFigures(
+                        act.title,
+                        act.combinationsWithCategories,
+                        act.combinationsWithout,
+                        times,
+                    )}
+                />
             </p>
-            <p>
-                <strong>This is a limit, not a mistake.</strong> A flat list is a reasonable
-                choice for anyone who does not need better, and the generators built on one have
-                served for years. slugger exists for the case where it is not enough.
-            </p>
+            <p><Sentence parts={en.actOne.aLimitNotAMistake()} /></p>
         </div>
 
         <Exit
-            lead="If that is the whole of what you needed, this is where you can stop reading. The engine draws from a vocabulary of your own, from C# or from a terminal."
+            lead={en.actOne.exitLead}
             offers={['Slugger.Core']}
             placement={placements.afterTheAbsurdDraw}
         />

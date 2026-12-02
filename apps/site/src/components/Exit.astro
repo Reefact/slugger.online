@@ -1,4 +1,5 @@
 ---
+import { en } from '../copy/en';
 import { packages, stateWording } from '../metadata';
 import type { Placement } from '../measurement';
 
@@ -21,7 +22,7 @@ const shown = packages.filter((pkg) => offers.includes(pkg.id));
   end of act one has no reason to read on, and the page has to let them leave with the
   command in hand. An exit that offers what they have not been shown yet is noise.
 -->
-<aside class="exit" aria-label="Install">
+<aside class="exit" aria-label={en.exit.label}>
     <p class="prose">{lead}</p>
     <dl class="install">
         {

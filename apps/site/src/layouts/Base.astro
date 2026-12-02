@@ -1,5 +1,7 @@
 ---
 import '../styles/base.css';
+import { en } from '../copy/en';
+import Sentence from '../copy/Sentence.astro';
 import { packages, repository } from '../metadata';
 import { placements } from '../measurement';
 
@@ -38,22 +40,24 @@ const canCopy = command.state === 'published';
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to content</a>
+        <a class="skip-link" href="#main">{en.landmarks.skipToContent}</a>
 
         <header class="site-header">
             <div class="shell">
                 <a class="wordmark" href="/">slugger</a>
-                <nav class="nav" aria-label="Sections">
+                <nav class="nav" aria-label={en.landmarks.sections}>
                     <!--
                       Short, and it carries only what is publishable (§7.3). A route appears
                       here when its content is useful to somebody and not a waiting page, so
                       the playground and the positioning page are absent until they are
                       built — their absence is the rule working, not an oversight.
                     -->
-                    <a href="/why-slugger/">Why slugger</a>
-                    <a href="/themes/">Themes</a>
+                    <a href="/why-slugger/">{en.nav.why}</a>
+                    <a href="/themes/">{en.nav.themes}</a>
                     <a href={repository} rel="noopener">
-                        Repository<span class="visually-hidden"> (opens in a new tab)</span>
+                        {en.nav.repository}<span class="visually-hidden"
+                            >{en.landmarks.opensInNewTab}</span
+                        >
                     </a>
                 </nav>
                 {
@@ -75,12 +79,7 @@ const canCopy = command.state === 'published';
 
         <footer class="site-footer">
             <div class="shell">
-                <p>
-                    slugger is Apache 2.0. This site is built from
-                    <a href={repository} rel="noopener">
-                        the repository<span class="visually-hidden"> (opens in a new tab)</span></a
-                    >.
-                </p>
+                <p><Sentence parts={en.footer.licence(repository)} /></p>
             </div>
         </footer>
 
