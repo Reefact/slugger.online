@@ -76,6 +76,22 @@ export const en = {
     },
 
     /** The engine's report, printed in two places and translated once. */
+    /**
+     * What each half IS, in the reader's terms — never the package id, which is a fact
+     * metadata.ts owns (§14.1). Keyed on that id so the two cannot drift apart.
+     */
+    packages: {
+        Slugger: { label: 'The command' },
+        'Slugger.Core': { label: 'The engine' },
+    } as Record<string, { readonly label: string }>,
+
+    /** The words §5.7 renders for a state that is not `published`. Never a colour alone (§13.4). */
+    publication: {
+        published: null,
+        prerelease: 'Pre-release — the command needs a prerelease flag.',
+        unpublished: 'Not published yet — nothing to install.',
+    } as Record<string, string | null>,
+
     score: {
         rule: 'Rule',
         worstCase: 'Worst case',
