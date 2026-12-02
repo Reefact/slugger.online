@@ -5,8 +5,8 @@ document ne sera plus renuméroté : son historique est celui du dépôt, et
 `git log docs/design/specification.md` répond mieux qu'un journal des modifications
 recopié à la main, qui est lui-même une chose qui se périme.
 
-**Langue :** français, par décision (§1.3). Ce que lit le visiteur est en anglais, par
-une autre décision (§6).
+**Langue :** français, par décision (§1.3). Ce que lit le visiteur est en anglais et en
+français, par une autre décision (§6).
 
 ---
 
@@ -87,7 +87,7 @@ le site va chercher la vérité, et par quel mécanisme.
 | Contenu des pages de documentation | La documentation utilisateur de la bibliothèque, à un tag de release publié | Instantané atomique, jamais réécrit (§7.5) |
 | Ce qu'un thème dit de lui-même — intitulé, description, auteur, origine, dates | Le bloc descriptif que le thème porte et que le moteur ne consulte jamais, et la commande qui l'affiche | Lu au build ; une clé absente n'est jamais suppléée (§5.7, §7.6) |
 | Le nom de chaque chose — slug, terme, mot, nom, épithète, jeton, segment | Le vocabulaire que la bibliothèque fixe, et les types de sa surface publique qui le portent en anglais | Employé tel quel (§5.9) |
-| Le protocole qui valide le sens d'un thème, et ce qu'un thème livré lui doit | Le guide d'auteur de thème de la bibliothèque | Repris ou renvoyé selon §6.3, jamais réécrit (§3.7) |
+| Le protocole qui valide le sens d'un thème, et ce qu'un thème livré lui doit | Le guide d'auteur de thème de la bibliothèque | Repris ou renvoyé selon §6.4, jamais réécrit (§3.7) |
 | Données du comparatif | Un fichier de contenu validé par schéma, daté | Rendu depuis ce fichier (§11) |
 
 **Règle générale.** Si le site affiche une information dont la bibliothèque, un paquet ou
@@ -231,7 +231,7 @@ Trois conséquences ailleurs dans ce document :
 
 - le catalogue dit d'un thème qu'il est passé par là, quand il l'est (§7.6) ;
 - le playground porte la seule phase qui soit mécanique, et **jamais les autres** (§10.2) ;
-- la prose du protocole appartient à la bibliothèque, pas au site (§2, §6.3).
+- la prose du protocole appartient à la bibliothèque, pas au site (§2, §6.4).
 
 Et une contrainte éditoriale qui vaut plus que les trois : **le site ne présente jamais le
 protocole comme quelque chose que l'outil fait.** C'est un travail, qui se compte en passes
@@ -396,7 +396,7 @@ seul, parce qu'un même mot en désignait deux. Ce que le site appelle les chose
 et de nulle part ailleurs.
 
 Ce document est en français ; les mots, eux, existent en anglais sur la surface publique du
-moteur, qui les porte en types. Le site n'a donc rien à traduire (§6.3) : il lit les noms
+moteur, qui les porte en types. Le site n'a donc rien à traduire (§6.4) : il lit les noms
 que le code expose, et le document reste le raisonnement qui les a choisis.
 
 L'enjeu n'est pas la cohérence pour elle-même. Un visiteur qui lit un mot sur le site, un
@@ -451,44 +451,71 @@ supprimées par application zélée :
 
 ## 6. Langue
 
-### 6.1 Une seule langue pour le visiteur
+### 6.1 Deux langues pour le visiteur
 
-**L'anglais, et lui seul.** Aucun préfixe de locale, aucune négociation, aucun sélecteur.
+**L'anglais et le français.** L'anglais est la langue par défaut et reste servi à la racine,
+sans préfixe ; le français est servi sous `/fr/`.
 
-Le motif est le public : la bibliothèque est un paquet .NET dont le lecteur arrive par
-NuGet, par GitHub ou par une recherche, et dont le README est déjà en anglais. Une seconde
-locale ajouterait une synchronisation permanente pour un lectorat que rien ne mesure.
+Ce document a d'abord décidé l'anglais seul, et le motif était le public : la bibliothèque
+est un paquet .NET dont le lecteur arrive par NuGet, par GitHub ou par une recherche, et dont
+le README est déjà en anglais. Ce motif n'a pas disparu — il ne suffisait pas. Le dépôt
+voisin, justdummies.io, est bilingue, et la décision précédente exigeait que diverger de lui
+soit un acte plutôt qu'un oubli ; y revenir en est un aussi, et il s'écrit ici pour la même
+raison.
 
-C'est une divergence assumée d'avec justdummies.io, qui est bilingue. La divergence est
-écrite ici parce que le dépôt voisin sert de modèle technique (§12) et que reprendre son
-montage sans reprendre ce choix-là doit être un acte, pas un oubli.
+Ce que la décision **n'est pas** : une négociation. Aucun `Accept-Language` n'est lu, aucune
+redirection n'est faite sur la langue du navigateur. Un lecteur arrive où son lien le mène,
+et change de langue parce qu'il l'a demandé.
 
-### 6.2 Ce que la décision coûte, et ce qu'elle n'interdit pas
+### 6.2 La table de chaînes, et la dette qu'elle solde
 
-Elle coûte le lecteur francophone qui aurait préféré sa langue, et le dépôt l'assume.
+En décidant l'anglais seul, ce document promettait qu'aucune chaîne affichée ne serait
+écrite en dur dans un composant, afin que le coût d'une seconde langue reste **borné à
+l'écriture des traductions**. La promesse
+n'a pas été tenue : les phrases vivent dans les pages et dans les composants, le playground
+en a ajouté trois cent quarante-sept, et le contrôle que §16 enregistrait pour l'empêcher
+n'a jamais existé.
 
-Elle **n'interdit pas** d'y revenir, et l'architecture ne doit pas rendre le retour
-impossible :
+La dette se solde avant la traduction, pas après : **extraire d'abord, traduire ensuite.**
+Traduire depuis des composants reviendrait à créer une seconde copie de chaque phrase à
+côté de la première, ce qui est exactement la divergence silencieuse que §2 et §10.4
+décrivent — deux textes plausibles que rien ne compare.
 
-- aucune chaîne affichée n'est écrite en dur dans un composant ; toutes vivent dans une
-  table de chaînes, comme si une seconde locale existait ;
-- le schéma d'URL ne réserve rien, mais ne s'interdit rien non plus : la racine sert
-  l'anglais sans préfixe, ce qui est exactement la forme qu'aurait une locale par défaut.
+La forme de la table porte le contrôle plutôt que de s'en remettre à lui : **une langue
+déclare les clés, l'autre les implémente**, et une clé manquante ou en trop est une erreur
+de compilation. Un contrôle de §16 qui comparerait deux fichiers après coup trouverait la
+même chose plus tard et moins sûrement.
 
-Le coût de revenir est ainsi borné à l'écriture des traductions, ce qui est le coût
-irréductible, plutôt qu'à une réécriture des composants.
+### 6.3 Ce que la seconde langue ne promet pas
 
-### 6.3 Quand la source ne publie pas dans la langue du site
+Elle ne promet pas que **tout** ce que le visiteur lit soit dans sa langue, et §6.4 dit
+pourquoi : ce que la bibliothèque écrit n'est jamais traduit. Un lecteur francophone lit donc
+un site français dont le catalogue de thèmes, les descriptions d'options et les refus du
+moteur restent dans la langue de la source.
 
-§6.1 veut que le site publie en anglais. §7.5 veut qu'il reprenne la documentation de la
+Ce n'est pas une limite à lever plus tard. C'est la même règle que §6.4, et la page le dit
+plutôt que de le laisser découvrir — §5.7 appliqué à une langue.
+
+Elle ne promet pas non plus la parité permanente. Une phrase ajoutée en anglais et non
+traduite est une erreur de compilation, donc elle ne peut pas être publiée à moitié ; mais
+cela veut dire qu'**écrire en anglais coûte désormais d'écrire en français**, et c'est le
+prix réel de cette décision, pas l'écriture initiale des trois mille neuf cents mots.
+
+### 6.4 Quand la source ne publie pas dans la langue du site
+
+§6.1 veut que le site publie en deux langues. §7.5 veut qu'il reprenne la documentation de la
 bibliothèque sans l'écrire. Les deux se contredisent dès qu'un document de la source n'existe
-pas en anglais, et ce cas se présentera — une bibliothèque dont les décisions sont rédigées en
-français n'a aucune obligation d'apparier tout ce qu'elle écrit.
+pas dans l'une d'elles, et ce cas se présente des deux côtés désormais : une bibliothèque dont
+les décisions sont rédigées en français n'a aucune obligation d'apparier tout ce qu'elle
+écrit, et une bibliothèque qui écrit en anglais n'en a pas davantage d'écrire en français.
+
+La seconde langue **élargit** donc ce problème au lieu de le réduire, et c'est le coût que
+§6.3 refuse de taire.
 
 **La règle qui tranche : le site ne traduit jamais ce que la bibliothèque a écrit.** Traduire
 serait créer une seconde source de vérité, qui dériverait de la première au premier
 correctif, et §2 existe pour empêcher exactement cela. Cette règle ne connaît pas
-d'exception, et c'est elle qui fait de §6.3 une décision plutôt qu'un embarras.
+d'exception, et c'est elle qui fait de §6.4 une décision plutôt qu'un embarras.
 
 Le **critère** porte donc sur ce que la source publie, jamais sur la nature du document, et
 il n'a que deux issues :
@@ -510,6 +537,38 @@ renvoi vers ce qui explique comment valider le sens d'un thème (§3.7) prive un
 anglophone de ce que la bibliothèque a de plus précieux à lui dire. La seconde issue n'est
 donc pas neutre, et §7.3 est l'endroit où ce coût se paie : une route qui ne peut que renvoyer
 a le droit d'attendre.
+
+### 6.5 Le schéma des routes
+
+**La racine sert l'anglais, `/fr/` sert le français.** Aucun préfixe pour la langue par
+défaut : c'est la forme qu'une locale par défaut aurait de toute façon, et c'est celle que le
+site a déjà, donc aucune adresse publiée ne change. Une adresse qui change est un lien mort
+chez quelqu'un d'autre, et le site n'en a pas encore assez pour se le permettre.
+
+Chaque page déclare sa langue (`lang`) et nomme son équivalent dans l'autre (`hreflang`), et
+chaque `canonical` pointe sa propre langue, jamais l'autre.
+
+**Ce qui n'a pas de version française, et pourquoi ce n'est pas un trou.** Les pages de
+thème (§7.6) n'ont pas d'équivalent sous `/fr/` : leur contenu est celui de la bibliothèque,
+que §6.4 interdit de traduire. Une route française qui ne ferait que présenter de l'anglais
+dans une enveloppe française mentirait sur ce qu'elle apporte, et §7.3 lui laisse le droit
+d'attendre. La navigation française mène donc à la route anglaise **en disant qu'elle l'est**,
+plutôt que de conduire ailleurs sans le dire (§5.7).
+
+### 6.6 Le playground, qui ne peut pas prendre le préfixe
+
+Le playground est servi sous un seul préfixe et ne peut pas en prendre un second. Son
+`<base href>` doit s'accorder avec le chemin que sa compilation grave dans ses propres
+ressources (§12.2), et §10.1 veut **un seul artefact** : le publier deux fois doublerait la
+charge utile pour une différence qui tient dans une table de chaînes.
+
+**Il reste donc à `/playground/`, et reçoit sa langue en paramètre** — le site la lui passe
+depuis la page qui l'ouvre. Ce n'est pas une négociation : le lecteur a choisi sa langue en
+étant sur `/fr/`, et lire celle de son navigateur serait exactement ce que §6.1 refuse.
+
+Le paramètre n'est pas le fragment. §10.7 a déjà donné le fragment à l'état d'un tirage, et
+une langue n'en fait pas partie : un tirage partagé reste le même tirage quelle que soit la
+langue de celui qui l'ouvre.
 
 ---
 
@@ -593,8 +652,8 @@ deux affirmations sur le même artefact.
 
 Trois conséquences, qui sont des règles et non des commodités :
 
-- **§6.3 s'applique** : ce qui n'est pas publié en anglais par la source n'est pas traduit
-  ici ;
+- **§6.4 s'applique** : ce que la source ne publie pas dans la langue d'une route n'y est
+  pas traduit ;
 - **rien de ce qui est repris n'est corrigé ici.** Un défaut trouvé dans une page reprise
   se corrige à la source, sans quoi la correction disparaît au prochain instantané ;
 - **la péremption avertit, elle ne bloque pas.** Une documentation qui décrit une version
@@ -1618,6 +1677,8 @@ transformés en contrôles ; il est aussi la liste de ce qu'on saura *ne pas* av
 | Le vert employé ailleurs que pour ce qui passe une règle | 8.2 | Échec de build : le token est lié à ce seul rôle |
 | Un composant présenté comme disponible sans version résoluble | 5.7 | Échec de build |
 | Une chaîne affichée écrite en dur dans un composant | 6.2 | Échec de build |
+| Une clé de texte présente dans une langue et absente de l'autre | 6.2 | Erreur de compilation : une langue déclare, l'autre implémente |
+| Une route française qui mène à une route anglaise sans le dire | 6.5, 5.7 | Vérification de l'artefact |
 | Un second dessin sur une page, ou un dessin qu'un texte touche | 5.8 | Test de navigateur, sur les pixels peints |
 | Budgets de taille et de délai, playground compris | 13.3 | Mesuré à chaque build |
 | Accessibilité | 13.4 | Audit automatisé |
