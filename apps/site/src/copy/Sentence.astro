@@ -1,0 +1,29 @@
+---
+import type { Segment } from './types';
+
+interface Props {
+    /** The sentence, segment by segment, in the order its language reads (§6.2). */
+    parts: readonly Segment[];
+}
+
+const { parts } = Astro.props;
+---
+
+{
+    parts.map((part) =>
+        typeof part === 'string' ? (
+            part
+        ) : 'code' in part ? (
+            <code class="mono">{part.code}</code>
+        ) : 'strong' in part ? (
+            <strong>{part.strong}</strong>
+        ) : 'em' in part ? (
+            <em>{part.em}</em>
+        ) : (
+            <a href={part.link.href} rel={part.link.note ? 'noopener' : undefined}>
+                {part.link.label}
+                {part.link.note && <span class="visually-hidden">{part.link.note}</span>}
+            </a>
+        ),
+    )
+}

@@ -1,5 +1,7 @@
 ---
 import Exit from './Exit.astro';
+import { en } from '../copy/en';
+import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
 import { narration } from '../narrative';
 
@@ -17,39 +19,21 @@ const act = narration.actOne;
 -->
 <section class="act" id="act-two" aria-labelledby="act-two-heading">
     <div class="shell">
-        <p class="act-mark">Act two</p>
-        <h2 id="act-two-heading">The words are yours</h2>
+        <p class="act-mark">{en.actTwo.mark}</p>
+        <h2 id="act-two-heading">{en.actTwo.heading}</h2>
 
         <div class="prose">
-            <p>
-                A theme is a JSON file. No code, no recompiling, no plugin: a list of nouns, the
-                adjectives and participles that may stand in front of them, and the categories
-                that say which meets which.
-            </p>
-            <p>
-                <strong>It is known by its file name.</strong> Drop
-                <code class="mono">{act.theme}.json</code> in the theme directory and ask for
-                <code class="mono">{act.theme}</code>. A file named after a theme the engine
-                carries shadows it — allowed, and announced.
-            </p>
-            <p>
-                Ask for several at once and the draw is weighted across them, each theme staying
-                a sealed vocabulary: two files may use the same category name without the
-                slightest relation, because a draw never leaves one file.
-            </p>
-            <p>
-                <strong>A theme's style travels with its words.</strong> Its separator, its
-                casing, whether a suffix appears: asking for a theme asks for its format as much
-                as its vocabulary. Every name on this site is drawn in the style its own theme
-                declares.
-            </p>
+            <p>{en.actTwo.whatAThemeIs}</p>
+            <p><Sentence parts={en.actTwo.knownByItsFileName(act.theme)} /></p>
+            <p>{en.actTwo.severalAtOnce}</p>
+            <p><Sentence parts={en.actTwo.styleTravels()} /></p>
         </div>
 
         <Exit
-            lead="You have seen the engine and the command that drives it. Both install on their own."
+            lead={en.actTwo.exitLead}
             offers={['Slugger', 'Slugger.Core']}
             placement={placements.afterTheWordsAreYours}
-            extra={{ href: '/themes/', label: 'Every theme slugger ships or carries' }}
+            extra={{ href: '/themes/', label: en.actTwo.exitExtra }}
         />
     </div>
 </section>

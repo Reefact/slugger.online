@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { en } from '../copy/en';
+import Sentence from '../copy/Sentence.astro';
 ---
 
-<Base title="Not found — slugger" description="That page does not exist.">
+<Base title={en.notFound.title} description={en.notFound.description}>
     <section class="shell">
-        <h1>Nothing here</h1>
-        <p class="prose">
-            That address does not match a page on this site. The
-            <a href="/">home page</a> is a good place to start.
-        </p>
+        <h1>{en.notFound.heading}</h1>
+        <p class="prose"><Sentence parts={en.notFound.body()} /></p>
     </section>
 </Base>
