@@ -244,6 +244,57 @@ test('a draw left behind by a newer one publishes nothing', async ({ page }) => 
 });
 
 /**
+ * The same race, with the file failing to arrive instead of arriving late. A superseded
+ * draw's FAILURE has to be discarded exactly as its success is: an exception that escapes
+ * here reaches the event handler that awaited it, and the visitor gets an unhandled error
+ * rather than a page that simply carried on.
+ */
+test('a draw left behind by a newer one swallows its own failure', async ({ page }) => {
+    const errors: string[] = [];
+
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {
+        if (message.type() === 'error') { errors.push(message.text()); }
+    });
+
+    await page.route(/\/playground\/themes\/(?!index\.json)[^/]+\.json$/, async route => {
+        await new Promise(resolve => { setTimeout(resolve, 1_500); });
+        await route.fulfill({ status: 503, body: 'no' });
+    });
+
+    await page.goto('/playground/');
+    await expect(page.locator('[data-slug]')).not.toBeEmpty({ timeout: 90_000 });
+
+    const themes = page.getByRole('region', { name: 'Themes' });
+    const manifest: { name: string; origin: string }[] = await page.evaluate(() =>
+        fetch('themes/index.json').then(response => response.json()),
+    );
+
+    const fetched = manifest.find(theme => theme.origin !== 'embedded')!;
+
+    await themes.getByRole('checkbox', { name: fetched.name, exact: true }).check();
+
+    for (const box of await themes.getByRole('checkbox').all()) {
+        await box.uncheck();
+    }
+
+    await expect(page.locator('[data-refusal]')).toContainText('Choose at least one theme');
+
+    // Long enough for the failing request to have come back and the older draw to have
+    // resumed into its catch.
+    await page.waitForTimeout(3_000);
+
+    await expect(page.locator('[data-refusal]')).toContainText('Choose at least one theme');
+    expect(errors, `the superseded draw reported: ${errors.join(' | ')}`).toHaveLength(0);
+
+    // And the page still draws, which an unhandled error would not have left it able to do.
+    const embedded = manifest.find(theme => theme.origin === 'embedded')!;
+
+    await themes.getByRole('checkbox', { name: embedded.name, exact: true }).check();
+    await expect(page.locator('[data-slug]')).not.toBeEmpty();
+});
+
+/**
  * The file picker, which the tests above never touch: they paste. A file past the cap throws
  * before the theme can be measured, and an exception leaving a Blazor event handler is an
  * unhandled error and a page the visitor can do nothing more with.

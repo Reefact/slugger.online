@@ -575,7 +575,13 @@
 
             _combinations = generator.Combinations;
             _slug = generator.Next();
-        } catch (Exception refused) when (revision == _revision) {
+        } catch (Exception refused) {
+            // NOT a `when` filter. A filter that is false does not skip the handler, it declines
+            // to handle at all — so an older draw whose theme file failed to arrive would throw
+            // out of here, into the event handler that awaited it, and reach the visitor as an
+            // unhandled error. A superseded draw's failure is discarded exactly as its success is.
+            if (revision != _revision) { return; }
+
             // The engine refuses a combination the controls can express — a segment mode a theme
             // cannot serve, a length no word fits under. Its own sentence says which, and it is
             // the sentence a reader would have got from the command (§10.4).
