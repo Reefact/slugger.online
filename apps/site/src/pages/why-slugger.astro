@@ -4,14 +4,11 @@ import Exit from '../components/Exit.astro';
 import { en } from '../copy/en';
 import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
-import {
-    axes,
-    freshnessDays,
-    options,
-    rightOfReply,
-    verdictWording,
-    verifiedOn,
-} from '../comparison';
+import { axes, freshnessDays, options, rightOfReply, verifiedOn } from '../comparison';
+
+// The words of each option and axis, in the reader's language; `comparison.ts` holds which
+// exist and what each verdict is (§6.2, §11.4).
+const words = en.comparison;
 
 const slugger = options.find((option) => option.id === 'slugger')!;
 const others = options.filter((option) => option.id !== 'slugger');
@@ -63,9 +60,9 @@ const others = options.filter((option) => option.id !== 'slugger');
             {
                 options.map((option) => (
                     <li class={option.id === 'slugger' ? 'card situation situation--ours' : 'card situation'}>
-                        <p class="slot-name">{option.name}</p>
-                        <p class="prose situation-line">{option.situation}</p>
-                        <p class="state">{option.what}</p>
+                        <p class="slot-name">{words.options[option.id].name}</p>
+                        <p class="prose situation-line">{words.options[option.id].situation}</p>
+                        <p class="state">{words.options[option.id].what}</p>
                     </li>
                 ))
             }
@@ -90,30 +87,34 @@ const others = options.filter((option) => option.id !== 'slugger');
         {
             axes.map((axis) => (
                 <article class="axis" id={`axis-${axis.id}`}>
-                    <h3>{axis.label}</h3>
-                    <p class="axis-question">{axis.question}</p>
-                    <p class="prose">{axis.explanation}</p>
-                    {axis.example && <p class="axis-example">{axis.example}</p>}
-                    {axis.term && (
-                        <p class="state">{en.why.termElsewhere(axis.term)}</p>
+                    <h3>{words.axes[axis.id].label}</h3>
+                    <p class="axis-question">{words.axes[axis.id].question}</p>
+                    <p class="prose">{words.axes[axis.id].explanation}</p>
+                    {words.axes[axis.id].example && (
+                        <p class="axis-example">{words.axes[axis.id].example}</p>
+                    )}
+                    {words.axes[axis.id].term && (
+                        <p class="state">{en.why.termElsewhere(words.axes[axis.id].term!)}</p>
                     )}
 
                     <ul class="verdicts">
                         {options.map((option) => {
-                            const cell = axis.cells[option.id];
+                            const verdict = axis.cells[option.id];
 
                             return (
                                 <li>
                                     <details>
                                         <summary>
-                                            <span class="verdict-option">{option.name}</span>
+                                            <span class="verdict-option">
+                                                {words.options[option.id].name}
+                                            </span>
                                             {/* The wording carries it; §13.4 forbids the
                                                 treatment being the only thing that says it. */}
-                                            <span class={`verdict verdict--${cell.verdict}`}>
-                                                {verdictWording[cell.verdict]}
+                                            <span class={`verdict verdict--${verdict}`}>
+                                                {words.verdicts[verdict]}
                                             </span>
                                         </summary>
-                                        <p class="prose">{cell.note}</p>
+                                        <p class="prose">{words.axes[axis.id].notes[option.id]}</p>
                                     </details>
                                 </li>
                             );
@@ -134,7 +135,7 @@ const others = options.filter((option) => option.id !== 'slugger');
             <thead>
                 <tr>
                     <th scope="col">{en.why.matrixQuestion}</th>
-                    {options.map((option) => <th scope="col">{option.name}</th>)}
+                    {options.map((option) => <th scope="col">{words.options[option.id].name}</th>)}
                 </tr>
             </thead>
             <tbody>
@@ -142,11 +143,11 @@ const others = options.filter((option) => option.id !== 'slugger');
                     axes.map((axis) => (
                         <tr>
                             <th scope="row">
-                                <a href={`#axis-${axis.id}`}>{axis.label}</a>
+                                <a href={`#axis-${axis.id}`}>{words.axes[axis.id].label}</a>
                             </th>
                             {options.map((option) => (
-                                <td class={`verdict--${axis.cells[option.id].verdict}`}>
-                                    {verdictWording[axis.cells[option.id].verdict]}
+                                <td class={`verdict--${axis.cells[option.id]}`}>
+                                    {words.verdicts[axis.cells[option.id]]}
                                 </td>
                             ))}
                         </tr>
@@ -163,7 +164,7 @@ const others = options.filter((option) => option.id !== 'slugger');
                     .filter((option) => option.sources.length > 0)
                     .map((option) => (
                         <div>
-                            <dt>{option.name}</dt>
+                            <dt>{words.options[option.id].name}</dt>
                             <dd>
                                 <ul class="marks marks--open">
                                     {option.sources.map((source) => (
@@ -180,7 +181,7 @@ const others = options.filter((option) => option.id !== 'slugger');
                     ))
             }
             <div>
-                <dt>{slugger.name}</dt>
+                <dt>{words.options[slugger.id].name}</dt>
                 <dd>
                     <ul class="marks marks--open">
                         {slugger.sources.map((source) => (
