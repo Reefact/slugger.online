@@ -1,10 +1,18 @@
 ---
 import Exit from './Exit.astro';
-import { en } from '../copy/en';
+import { tables } from '../copy';
+import type { Locale } from '../copy';
 import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
 import { narration } from '../narrative';
 import { ruleLabel } from '../catalogue';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = tables[locale];
 
 const act = narration.actThree;
 
@@ -23,23 +31,23 @@ for (const reason of act.refusals) {
 -->
 <section class="act" id="act-three" aria-labelledby="act-three-heading">
     <div class="shell">
-        <p class="act-mark">{en.actThree.mark}</p>
+        <p class="act-mark">{copy.actThree.mark}</p>
 
         <!--
           §9.4 — THE HINGE IS MANDATORY, and its content is constrained. The visitor has just
           been told the vocabulary is theirs; the next thing they see is a file being refused.
           Without this sentence they read a bad news where they are being offered a guarantee.
         -->
-        <p class="hinge">{en.actThree.hinge}</p>
+        <p class="hinge">{copy.actThree.hinge}</p>
 
-        <h2 id="act-three-heading">{en.actThree.heading}</h2>
+        <h2 id="act-three-heading">{copy.actThree.heading}</h2>
 
         <div class="prose">
-            <p><Sentence parts={en.actThree.everyReasonAtOnce()} /></p>
+            <p><Sentence parts={copy.actThree.everyReasonAtOnce()} /></p>
         </div>
 
         <div class="card refusal">
-            <p class="refused">{en.actThree.refused(act.theme, act.refusals.length)}</p>
+            <p class="refused">{copy.actThree.refused(act.theme, act.refusals.length)}</p>
             {
                 [...byCode].map(([code, sentences]) => (
                     <section class="refusal-group">
@@ -53,17 +61,17 @@ for (const reason of act.refusals) {
         </div>
 
         <div class="prose">
-            <p>{en.actThree.everyReasonNamesItsSubject}</p>
-            <p><Sentence parts={en.actThree.yesOrNo()} /></p>
+            <p>{copy.actThree.everyReasonNamesItsSubject}</p>
+            <p><Sentence parts={copy.actThree.yesOrNo()} /></p>
         </div>
 
         <table class="score">
             <thead>
                 <tr>
-                    <th scope="col">{en.score.rule}</th>
-                    <th scope="col">{en.score.worstCase}</th>
-                    <th scope="col">{en.score.floor}</th>
-                    <th scope="col">{en.score.margin}</th>
+                    <th scope="col">{copy.score.rule}</th>
+                    <th scope="col">{copy.score.worstCase}</th>
+                    <th scope="col">{copy.score.floor}</th>
+                    <th scope="col">{copy.score.margin}</th>
                 </tr>
             </thead>
             <tbody>
@@ -71,11 +79,11 @@ for (const reason of act.refusals) {
                     act.margins.map((margin) => (
                         <tr>
                             <th scope="row">{ruleLabel(margin.rule)}</th>
-                            <td>{en.figure(margin.worstCase)}</td>
-                            <td>{en.figure(margin.limit)}</td>
+                            <td>{copy.figure(margin.worstCase)}</td>
+                            <td>{copy.figure(margin.limit)}</td>
                             {/* On one line: a line break here would put whitespace between
                                 the sign and its number in the output. */}
-                            <td class={margin.marginValue < 0 ? 'refused' : 'passes'}>{en.signed(margin.marginValue)}</td>
+                            <td class={margin.marginValue < 0 ? 'refused' : 'passes'}>{copy.signed(margin.marginValue)}</td>
                         </tr>
                     ))
                 }
@@ -83,16 +91,17 @@ for (const reason of act.refusals) {
         </table>
 
         <div class="prose">
-            <p>{en.actThree.whatMeasuringTells}</p>
+            <p>{copy.actThree.whatMeasuringTells}</p>
             <!-- §9.6 — the page never promises more than the library does. -->
-            <p>{en.actThree.whatNoneOfThisJudges}</p>
+            <p>{copy.actThree.whatNoneOfThisJudges}</p>
         </div>
 
         <Exit
-            lead={en.actThree.exitLead}
+            locale={locale}
+            lead={copy.actThree.exitLead}
             offers={['Slugger']}
             placement={placements.afterTheRefusal}
-            extra={{ href: '/themes/', label: en.actThree.exitExtra }}
+            extra={{ href: '/themes/', label: copy.actThree.exitExtra }}
         />
     </div>
 </section>

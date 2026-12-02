@@ -208,7 +208,7 @@ export const comparison: ComparisonCopy = {
             question: 'Is the result meant to be read, said out loud, typed from memory?',
             explanation:
                 'This is the question that separates the whole family from an identifier. If '
-                + 'nobody reads the name, none of the rows above matter.',
+                + 'nobody reads the name, none of the other criteria matter.',
             notes: {
                 'hand-written': 'That is why you wrote the list.',
                 'opaque-id': 'Deliberately so, and that is a reason to choose one.',

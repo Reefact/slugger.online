@@ -269,6 +269,13 @@ export const en = {
         embeddedLead:
             'Carried inside the engine. Ask for one by name and it works, with nothing installed '
             + 'beyond the command itself.',
+        /**
+          * §6.5 — a theme's page has no French route: its content is the library's, which
+          * §6.4 forbids translating. The listing says so rather than leading a reader
+          * somewhere else without a word (§5.7). English has nothing to say here, which is
+          * what a language reading its own pages looks like.
+          */
+        detailInEnglish: null as string | null,
         mirroredHeading: 'Registered first',
         mirroredLead:
             'Ordinary files the library carries without embedding. Measure one, register it, and '

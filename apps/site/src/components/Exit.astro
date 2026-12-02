@@ -1,9 +1,11 @@
 ---
-import { en } from '../copy/en';
+import { tables } from '../copy';
+import type { Locale } from '../copy';
 import { packages } from '../metadata';
 import type { Placement } from '../measurement';
 
 interface Props {
+    locale: Locale;
     /** What the visitor has just understood — never more (§9.3). */
     lead: string;
     /** Which package ids this exit offers, in order. A graded exit offers what was shown. */
@@ -13,7 +15,8 @@ interface Props {
     extra?: { readonly href: string; readonly label: string };
 }
 
-const { lead, offers, placement, extra } = Astro.props;
+const { locale, lead, offers, placement, extra } = Astro.props;
+const copy = tables[locale];
 const shown = packages.filter((pkg) => offers.includes(pkg.id));
 ---
 
@@ -22,14 +25,14 @@ const shown = packages.filter((pkg) => offers.includes(pkg.id));
   end of act one has no reason to read on, and the page has to let them leave with the
   command in hand. An exit that offers what they have not been shown yet is noise.
 -->
-<aside class="exit" aria-label={en.exit.label}>
+<aside class="exit" aria-label={copy.exit.label}>
     <p class="prose">{lead}</p>
     <dl class="install">
         {
             shown.map((pkg) => (
                 <div>
                     <dt>
-                        {en.packages[pkg.id].label} &middot; {pkg.id} {pkg.version}
+                        {copy.packages[pkg.id].label} &middot; {pkg.id} {pkg.version}
                     </dt>
                     <dd>
                         {pkg.state === 'published' ? (
@@ -53,7 +56,7 @@ const shown = packages.filter((pkg) => offers.includes(pkg.id));
                                 </code>
                             </div>
                         ) : (
-                            <p class="state">{en.publication[pkg.state]}</p>
+                            <p class="state">{copy.publication[pkg.state]}</p>
                         )}
                     </dd>
                 </div>

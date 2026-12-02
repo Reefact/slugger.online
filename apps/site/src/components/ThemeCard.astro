@@ -1,12 +1,15 @@
 ---
 import type { Theme } from '../catalogue';
-import { en } from '../copy/en';
+import { tables } from '../copy';
+import type { Locale } from '../copy';
 
 interface Props {
     theme: Theme;
+    locale: Locale;
 }
 
-const { theme } = Astro.props;
+const { theme, locale } = Astro.props;
+const copy = tables[locale];
 
 // The display title when the theme declares one, the file name otherwise — and the file name
 // is what the link uses either way (§7.6).
@@ -26,7 +29,7 @@ const heading = theme.meta.title ?? theme.name;
             /* §5.7 and §7.6: a theme that says nothing about itself gets a page that says
                nothing about it — not an invented description, and not a blank that reads as
                a display fault. */
-            <p class="state">{en.themeCard.noDescription}</p>
+            <p class="state">{copy.themeCard.noDescription}</p>
         )
     }
 

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import ThemeCard from '../components/ThemeCard.astro';
+import Sentence from '../copy/Sentence.astro';
+import { byOrigin, themes } from '../catalogue';
+
+import { tables } from '../copy';
+import type { Locale } from '../copy';
+
+interface Props {
+    locale: Locale;
+    alternate: { readonly locale: Locale; readonly href: string } | null;
+}
+
+const { locale, alternate } = Astro.props;
+const copy = tables[locale];
+
+const embedded = byOrigin('embedded');
+const mirrored = byOrigin('mirrored');
+---
+
+<Base
+    locale={locale}
+    alternate={alternate}
+    title={copy.themes.title}
+    description={copy.themes.description}
+>
+    <section class="shell">
+        <h1>{copy.themes.heading}</h1>
+        <div class="prose">
+            <p><Sentence parts={copy.themes.whatAThemeIs()} /></p>
+        </div>
+        {copy.themes.detailInEnglish && <p class="state">{copy.themes.detailInEnglish}</p>}
+    </section>
+
+    <!--
+      Grouped by what a theme asks of its reader, never by where its file lives (§7.6). The
+      first group needs nothing done; the second is registered.
+    -->
+    <section class="shell">
+        <h2>{copy.themes.embeddedHeading}</h2>
+        <p class="prose">{copy.themes.embeddedLead}</p>
+        <div class="grid">
+            {embedded.map((theme) => <ThemeCard theme={theme} locale={locale} />)}
+        </div>
+    </section>
+
+    <section class="shell">
+        <h2>{copy.themes.mirroredHeading}</h2>
+        <p class="prose">{copy.themes.mirroredLead}</p>
+        <div class="grid">
+            {mirrored.map((theme) => <ThemeCard theme={theme} locale={locale} />)}
+        </div>
+    </section>
+
+    <section class="shell ruled">
+        <!-- §7.5: the snapshot is atomic and pinned, and the page says to what. -->
+        <p class="state">
+            <Sentence parts={copy.themes.mirroredAt(themes.pinnedTag, themes.engine)} />
+        </p>
+    </section>
+</Base>

@@ -1,18 +1,27 @@
 ---
 import '../styles/base.css';
-import { en } from '../copy/en';
+import { languageNames, pathIn, tables } from '../copy';
+import type { Locale } from '../copy';
 import Sentence from '../copy/Sentence.astro';
 import { packages, repository } from '../metadata';
 import { placements } from '../measurement';
 
 interface Props {
+    locale: Locale;
     title: string;
     description: string;
+    /**
+     * The same page in the other language, when it has one. A route with no counterpart
+     * shows no switch rather than sending a reader somewhere else without saying so (§5.7);
+     * the page that led them there is where that is said (§6.5).
+     */
+    alternate?: { readonly locale: Locale; readonly href: string } | null;
     /** The header carries a compact install command once the hero is passed — §7.1. */
     showHeaderInstall?: boolean;
 }
 
-const { title, description, showHeaderInstall = true } = Astro.props;
+const { locale, title, description, showHeaderInstall = true, alternate = null } = Astro.props;
+const copy = tables[locale];
 
 // The command, not the library: the header has room for one, and a visitor arriving at
 // the top of this site is being shown the tool (§9.3's graded exits).
@@ -21,13 +30,18 @@ const canCopy = command.state === 'published';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+        {
+            alternate && (
+                <link rel="alternate" hreflang={alternate.locale} href={new URL(alternate.href, Astro.site)} />
+            )
+        }
         <!--
           The mark is the library's, mirrored at the pin by scripts/fetch-icon.sh (§8.5) —
           two drawings, not one. The .svg and the small sizes inside the .ico carry the
@@ -40,25 +54,32 @@ const canCopy = command.state === 'published';
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     </head>
     <body>
-        <a class="skip-link" href="#main">{en.landmarks.skipToContent}</a>
+        <a class="skip-link" href="#main">{copy.landmarks.skipToContent}</a>
 
         <header class="site-header">
             <div class="shell">
-                <a class="wordmark" href="/">slugger</a>
-                <nav class="nav" aria-label={en.landmarks.sections}>
+                <a class="wordmark" href={pathIn(locale, '/')}>slugger</a>
+                <nav class="nav" aria-label={copy.landmarks.sections}>
                     <!--
                       Short, and it carries only what is publishable (§7.3). A route appears
                       here when its content is useful to somebody and not a waiting page, so
                       the playground and the positioning page are absent until they are
                       built — their absence is the rule working, not an oversight.
                     -->
-                    <a href="/why-slugger/">{en.nav.why}</a>
-                    <a href="/themes/">{en.nav.themes}</a>
+                    <a href={pathIn(locale, '/why-slugger/')}>{copy.nav.why}</a>
+                    <a href={pathIn(locale, '/themes/')}>{copy.nav.themes}</a>
                     <a href={repository} rel="noopener">
-                        {en.nav.repository}<span class="visually-hidden"
-                            >{en.landmarks.opensInNewTab}</span
+                        {copy.nav.repository}<span class="visually-hidden"
+                            >{copy.landmarks.opensInNewTab}</span
                         >
                     </a>
+                    {
+                        alternate && (
+                            <a class="language" href={alternate.href} lang={alternate.locale} hreflang={alternate.locale}>
+                                {languageNames[alternate.locale]}
+                            </a>
+                        )
+                    }
                 </nav>
                 {
                     showHeaderInstall && canCopy && (
@@ -79,7 +100,7 @@ const canCopy = command.state === 'published';
 
         <footer class="site-footer">
             <div class="shell">
-                <p><Sentence parts={en.footer.licence(repository)} /></p>
+                <p><Sentence parts={copy.footer.licence(repository)} /></p>
             </div>
         </footer>
 

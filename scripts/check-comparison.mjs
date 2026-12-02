@@ -78,7 +78,13 @@ if (languages.length === 0) {
     process.exit(1);
 }
 
-const positional = notes.filter((note) => /\b(above|below|the row before|previous row|next row)\b/i.test(note));
+// In both languages. A check that reads every language's file still only sees what its
+// patterns describe, and English patterns over French prose is a check that only looks like
+// one.
+const POSITIONAL =
+    /\b(above|below|the row before|previous row|next row)\b|\b(ci-dessus|ci-dessous|plus haut|plus bas|la ligne précédente|la ligne suivante|la colonne précédente)\b/i;
+
+const positional = notes.filter((note) => POSITIONAL.test(note));
 
 if (positional.length > 0) {
     console.error('check-comparison: a note refers to a position another rendering does not keep:');
@@ -90,7 +96,10 @@ if (positional.length > 0) {
 
 // §11.7 — no comparative superlative. A page that cannot be read as fair is not believed
 // when it says good things about itself, and these words are how that slips in.
-const boastful = notes.filter((note) => /\b(best|worst|superior|inferior|obviously|simply better|the only real)\b/i.test(note));
+const BOASTFUL =
+    /\b(best|worst|superior|inferior|obviously|simply better|the only real)\b|\b(le meilleur|la meilleure|le pire|la pire|supérieur|inférieur|évidemment|le seul vrai|la seule vraie)\b/i;
+
+const boastful = notes.filter((note) => BOASTFUL.test(note));
 
 if (boastful.length > 0) {
     console.error('check-comparison: a note carries a comparative superlative:');
