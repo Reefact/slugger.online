@@ -254,7 +254,13 @@ test('a draw left behind by a newer one swallows its own failure', async ({ page
 
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
-        if (message.type() === 'error') { errors.push(message.text()); }
+        // Failing a request on purpose makes the browser log that the request failed. That is
+        // the network reporting the request, not the application reporting a fault, and it
+        // would be there whatever the component did with it. Everything else is kept, which
+        // is what an exception escaping a Blazor event handler writes.
+        if (message.type() === 'error' && !message.text().includes('Failed to load resource')) {
+            errors.push(message.text());
+        }
     });
 
     await page.route(/\/playground\/themes\/(?!index\.json)[^/]+\.json$/, async route => {
