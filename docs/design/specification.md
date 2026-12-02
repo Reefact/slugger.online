@@ -555,6 +555,16 @@ dans une enveloppe française mentirait sur ce qu'elle apporte, et §7.3 lui lai
 d'attendre. La navigation française mène donc à la route anglaise **en disant qu'elle l'est**,
 plutôt que de conduire ailleurs sans le dire (§5.7).
 
+**L'adresse qui n'existe pas en a une, elle.** La page d'erreur a les deux langues, parce
+qu'elle est la seule qu'un lecteur atteint sans l'avoir choisie : taper `/fr/` suivi de
+n'importe quoi est une façon courante de se tromper, et répondre en anglais à quelqu'un qui
+naviguait en français est une sortie fermée. L'hébergeur choisit sans une ligne de code — une
+requête qui ne correspond à aucun actif est réécrite vers le `404.html` le plus proche en
+remontant le chemin — donc `/fr/n'importe-quoi` reçoit `/fr/404.html` et tout le reste celui
+de la racine. **Elle ne prend pas le sélecteur de langue** : l'adresse demandée n'existe dans
+aucune des deux, et proposer « la même page en français » quand il n'y a pas de page serait
+exactement le mensonge que §5.7 refuse. La sortie est l'accueil, dans sa langue.
+
 ### 6.6 Le playground, qui ne peut pas prendre le préfixe
 
 Le playground est servi sous un seul préfixe et ne peut pas en prendre un second. Son
@@ -1679,6 +1689,8 @@ transformés en contrôles ; il est aussi la liste de ce qu'on saura *ne pas* av
 | Une chaîne affichée écrite en dur dans un composant | 6.2 | Échec de build |
 | Une clé de texte présente dans une langue et absente de l'autre | 6.2 | Erreur de compilation : une langue déclare, l'autre implémente |
 | Une route française qui mène à une route anglaise sans le dire | 6.5, 5.7 | Vérification de l'artefact |
+| Une adresse introuvable sous `/fr/` répondue en anglais | 6.5 | Vérification de l'artefact |
+| Une page d'erreur qui propose de montrer « la même page » ailleurs | 6.5, 5.7 | Vérification de l'artefact |
 | Un second dessin sur une page, ou un dessin qu'un texte touche | 5.8 | Test de navigateur, sur les pixels peints |
 | Budgets de taille et de délai, playground compris | 13.3 | Mesuré à chaque build |
 | Accessibilité | 13.4 | Audit automatisé |
