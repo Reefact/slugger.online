@@ -67,7 +67,7 @@ export const fr: Copy = {
 
     packages: {
         Slugger: { label: 'La commande' },
-        'Slugger.Core': { label: 'Le moteur' },
+        'Slugger.Core': { label: 'Le moteur — la bibliothèque elle-même' },
     },
 
     publication: {
@@ -79,8 +79,9 @@ export const fr: Copy = {
     score: {
         rule: 'Règle',
         worstCase: 'Pire cas',
-        floor: 'Plancher',
+        limit: 'Limite',
         margin: 'Marge',
+        subject: 'Sujet',
     },
 
     theme: {
@@ -97,12 +98,16 @@ export const fr: Copy = {
         refused: (reasons: number): string =>
             `Refusé pour ${figure(reasons)} ${reasons === 1 ? 'raison' : 'raisons'}.`,
 
-        combinations: 'Noms distincts',
-        longestSlug: 'Le plus long nom qu’il puisse tirer',
-        leastExposed: 'Mot le moins exposé',
-        mostExposed: 'Mot le plus exposé',
+        combinations: 'Slugs distincts',
+        longestSlug: 'Le plus long slug qu’il puisse tirer',
+
+        exposureIs:
+            'Un adjectif est exposé à la mesure des noms qui peuvent le tirer. Un chiffre bas '
+            + 'n’est pas un défaut : c’est un mot que peu de noms peuvent porter.',
+        leastExposed: 'Adjectif le moins exposé',
+        mostExposed: 'Adjectif le plus exposé',
         reaches: (word: string, nouns: number): string =>
-            `${word} — atteint ${figure(nouns)}`,
+            `${word} — ${figure(nouns)} ${nouns === 1 ? 'nom' : 'noms'} peuvent le tirer`,
 
         remarks: 'Bon à savoir',
         refusals: 'Pourquoi il est refusé',
@@ -112,12 +117,12 @@ export const fr: Copy = {
         version: 'Version',
         createdAt: 'Première écriture',
         publishedAt: 'Publication de cette version',
-        source: 'Original',
-        sourceLabel: 'le fichier dont il a été copié',
+        source: 'Le fichier du thème',
+        sourceLabel: 'dans le dépôt de la bibliothèque',
 
         mirroredAt: (pinnedTag: string): string =>
             `Reflété depuis la bibliothèque à ${pinnedTag}.`,
-        embedded: 'Embarqué dans le moteur — rien à enregistrer.',
+        embedded: 'Intégré — rien à enregistrer.',
 
         allThemes: 'Tous les thèmes',
     },
@@ -150,7 +155,7 @@ export const fr: Copy = {
                     + 'vous n’en avez pas besoin.',
             },
             {
-                question: 'Qu’est-ce que le mien ne fait pas ?',
+                question: 'Qu’est-ce que mon générateur actuel ne fait pas ?',
                 answer:
                     'Il ne peut pas empêcher un adjectif d’atteindre un nom sur lequel il n’a '
                     + 'aucun sens, et il ne peut pas vous dire que votre liste de mots a un '
@@ -167,20 +172,27 @@ export const fr: Copy = {
         needMark: 'Le besoin',
         needHeading: 'Reconnaissez-vous d’abord ici',
         needLead:
-            'Quatre situations, une par option. Comparer avant de reconnaître laquelle est la '
+            'Cinq situations, une par option. Comparer avant de reconnaître laquelle est la '
             + 'vôtre, c’est ainsi qu’un comparatif gaspille la minute de son lecteur.',
         coexistence: (): Sentence => [
             { strong: 'Rien ici n’a besoin d’être retiré pour que slugger serve.' },
-            ' Il ne demande aucune migration et se présente en une exécution. Un projet qui '
-            + 'garde son générateur actuel peut même lui emprunter son vocabulaire : deux des '
-            + 'thèmes livrés font exactement cela, sous les licences d’origine, avec '
+            ' Il ne demande aucune migration : une seule exécution suffit pour le juger. Un '
+            + 'projet qui garde son générateur actuel peut même lui emprunter son vocabulaire : '
+            + 'deux des thèmes intégrés font exactement cela, sous les licences d’origine, avec '
             + 'attribution sur la page du thème.',
         ],
 
         criteriaMark: 'Les critères',
         criteriaHeading: 'Dix questions, chacune expliquée avant d’être employée',
+        /**
+          * §6.7 — « si vous le croisez ailleurs » promet au lecteur ce qu’il RENCONTRERA, et
+          * ce qu’il rencontrera est anglais : la documentation de la bibliothèque, ses
+          * messages, les sources listées au bas de cette page. Donner ici une expression
+          * française sous cette promesse l’empêche de chercher. C’est le seul endroit de la
+          * version française où le mot anglais est le service rendu.
+          */
         termElsewhere: (term: string): string =>
-            `Le terme, si vous le croisez ailleurs : ${term}.`,
+            `Le terme que vous croiserez ailleurs, en anglais comme partout où il est écrit : ${term}.`,
 
         proofMark: 'La preuve',
         proofHeading: 'Tout d’un coup',
@@ -196,17 +208,16 @@ export const fr: Copy = {
             + 'fiche de registre de l’outil lui-même. Voici les liens, pour que vous puissiez '
             + 'être en désaccord avec la source plutôt qu’avec nous.',
 
-        lastChecked: (on: string, days: number): string =>
-            `Dernière vérification auprès des sources le ${on}. La compilation avertit `
-            + `passé ${figure(days)} jours.`,
+        lastChecked: (on: string): string =>
+            `Dernière vérification auprès des sources le ${on}.`,
 
         exitLead:
-            'Vous avez lu les raisons de ne pas l’employer. Si aucune n’est la vôtre, il se '
-            + 'présente en une exécution, sans rien retirer.',
+            'Vous avez lu les raisons de ne pas l’employer. Si aucune n’est la vôtre, une seule '
+            + 'exécution suffit pour l’essayer, sans rien retirer.',
         exitExtra: 'Ou tirez-en un dans votre navigateur d’abord',
 
         rightOfReply: (href: string, note: string): Sentence => [
-            { link: { href, label: 'Si cela dit faux de votre outil, dites-le-nous', note } },
+            { link: { href, label: 'Si ce qui est dit de votre outil est faux, dites-le-nous', note } },
             ' — les corrections appuyées sur une source sont appliquées.',
         ],
     },
@@ -221,15 +232,15 @@ export const fr: Copy = {
             + 'autorisée.',
         promise:
             'Une commande et une bibliothèque .NET qui tirent des noms lisibles depuis un '
-            + 'vocabulaire que vous écrivez — et qui en refusent un qui ne tient pas.',
+            + 'vocabulaire que vous écrivez — et qui refusent un vocabulaire qui ne tient pas.',
         ways: (): Sentence => [
             { link: { href: '/playground/?lang=fr', label: 'Tirez-en un vous-même' } },
             ' · ',
             { link: { href: '/fr/themes/', label: 'Les thèmes déjà écrits' } },
         ],
         everythingWasDrawn: (seed: number, pinnedTag: string): Sentence => [
-            `Chaque nom de cette page a été tiré par le moteur à la compilation, graine ${seed}, `
-            + 'depuis les thèmes que la bibliothèque porte à ',
+            `Chaque slug de cette page a été tiré par le moteur à la compilation, graine ${seed}, `
+            + 'depuis les thèmes de la bibliothèque à ',
             { code: pinnedTag },
             '. Rien ici n’a été tapé à la main.',
         ],
@@ -238,7 +249,8 @@ export const fr: Copy = {
     themes: {
         title: 'Thèmes — slugger',
         description:
-            'Tous les vocabulaires que slugger livre ou porte, mesurés par le moteur lui-même.',
+            'Tous les vocabulaires intégrés à slugger ou écrits dans son dépôt, mesurés par le '
+            + 'moteur lui-même.',
         heading: 'Thèmes',
         whatAThemeIs: (): Sentence => [
             'Un thème est un fichier JSON : une liste de noms, et les adjectifs et participes '
@@ -249,15 +261,16 @@ export const fr: Copy = {
         ],
         embeddedHeading: 'Prêts à l’emploi',
         embeddedLead:
-            'Portés à l’intérieur du moteur. Demandez-en un par son nom et il fonctionne, sans '
-            + 'rien installer de plus que la commande elle-même.',
+            'Intégrés au moteur. Demandez-en un par son nom et il fonctionne, sans rien '
+            + 'installer de plus que la commande elle-même.',
         detailInEnglish:
             'Les pages de thème sont en anglais : leur contenu est celui de la bibliothèque, '
             + 'que ce site ne traduit pas.',
         mirroredHeading: 'À enregistrer d’abord',
         mirroredLead:
-            'Des fichiers ordinaires que la bibliothèque porte sans les embarquer. Mesurez-en '
-            + 'un, enregistrez-le, et il rejoint la liste ci-dessus pour vous.',
+            'Des fichiers JSON ordinaires, dans le dépôt de la bibliothèque, qui ne sont pas '
+            + 'intégrés au moteur. Enregistrer l’un d’eux le vérifie puis le copie dans votre '
+            + 'répertoire de thèmes, et dès lors il répond à son nom comme ceux du dessus.',
         mirroredAt: (pinnedTag: string, engine: string): Sentence => [
             'Reflétés depuis la bibliothèque à ',
             { code: pinnedTag },
@@ -277,18 +290,23 @@ export const fr: Copy = {
             + 'La plupart des tirages sortent très bien. C’est précisément le problème : ',
             { strong: 'la mauvaise paire est rare, et rien ne dit quel tirage ce sera.' },
         ],
-        whatFollows:
-            'Ci-dessous, un seul vocabulaire, tiré deux fois. Mêmes mots, mêmes noms, même '
-            + 'nombre de tirages. À gauche, le thème dit quels mots peuvent rencontrer '
-            + 'lesquels ; à droite, c’est la seule chose retirée.',
+        whatFollows: (): Sentence => [
+            'Ci-dessous, un seul thème, tiré deux fois. Mêmes mots, mêmes noms, même nombre de '
+            + 'tirages. À gauche, le thème dit quels mots peuvent rencontrer lesquels ; à '
+            + 'droite, c’est la seule chose retirée. Ce qu’un tirage produit est un ',
+            { strong: 'slug' },
+            ' : un nom, les mots placés devant lui, et parfois un jeton derrière — la chose qui '
+            + 'devient un nom de conteneur, une branche ou un sous-domaine.',
+        ],
         sortedLabel: 'Les mots savent ce qu’ils peuvent décrire',
         flatLabel: 'Rien ne dit lesquels vont ensemble',
         theFigures: (title: string, sorted: number, flat: number, times: number): Sentence => [
-            'Un nom qui déclare ce qu’il est ne peut rencontrer qu’un adjectif qui lui va. ',
+            'Un nom qui déclare ce qu’il est ne peut rencontrer qu’un adjectif qui lui va. Le '
+            + 'thème ',
             { code: title },
-            ' atteint ',
+            ' donne ',
             { strong: figure(sorted) },
-            ' noms de cette façon. Aplati, il en atteint ',
+            ' slugs de cette façon. Aplati, il en donne ',
             { strong: figure(flat) },
             ` — ${figure(times)} fois plus, et presque toute la différence est faite de paires `
             + 'que personne ne voudrait lire.',
@@ -316,32 +334,37 @@ export const fr: Copy = {
             { strong: 'Il est connu par son nom de fichier.' },
             ' Déposez ',
             { code: `${theme}.json` },
-            ' dans le répertoire des thèmes et demandez ',
+            ' dans votre répertoire de thèmes — ',
+            { code: '~/.slugger/themes' },
+            ', un par machine, ou celui que vous désignez avec ',
+            { code: '--theme-dir' },
+            ' — et demandez ',
             { code: theme },
-            '. Un fichier nommé comme un thème que le moteur porte l’éclipse — autorisé, et '
+            '. Un fichier nommé comme un thème intégré au moteur l’éclipse — autorisé, et '
             + 'annoncé.',
         ],
         severalAtOnce:
-            'Demandez-en plusieurs à la fois et le tirage est pondéré entre eux, chaque thème '
-            + 'restant un vocabulaire scellé : deux fichiers peuvent employer le même nom de '
-            + 'catégorie sans le moindre rapport, parce qu’un tirage ne quitte jamais un '
-            + 'fichier.',
+            'Demandez-en plusieurs à la fois et chaque slug vient de l’un d’eux, tiré en '
+            + 'proportion du nombre de noms qu’il porte — un grand thème sort donc plus souvent '
+            + 'qu’un petit. Chaque thème reste un vocabulaire scellé : deux fichiers peuvent '
+            + 'employer le même nom de catégorie sans le moindre rapport, parce qu’un tirage ne '
+            + 'quitte jamais un fichier.',
         styleTravels: (): Sentence => [
             { strong: 'Le style d’un thème voyage avec ses mots.' },
-            ' Son séparateur, sa casse, l’apparition d’un suffixe : demander un thème, c’est '
-            + 'demander son format autant que son vocabulaire. Chaque nom de ce site est tiré '
-            + 'dans le style que son propre thème déclare.',
+            ' Son séparateur, sa casse, l’apparition d’un jeton derrière le nom : demander un '
+            + 'thème, c’est demander son format autant que son vocabulaire. Chaque slug de ce '
+            + 'site est tiré dans le style que son propre thème déclare.',
         ],
         exitLead:
-            'Vous avez vu le moteur et la commande qui le pilote. Les deux s’installent '
-            + 'séparément.',
-        exitExtra: 'Tous les thèmes que slugger livre ou porte',
+            'Vous avez vu depuis quoi le moteur tire. La commande qui le pilote s’installe '
+            + 'd’elle-même.',
+        exitExtra: 'Tous les thèmes intégrés ou écrits pour slugger',
     },
 
     actThree: {
         mark: 'Acte trois',
         hinge:
-            'Des mots à vous sont une liberté, et voici ce qui la paie : slugger répond du '
+            'Écrire ses propres mots est une liberté, et elle a un prix : slugger répond du '
             + 'vocabulaire que vous écrivez, il doit donc pouvoir en refuser un.',
         heading: 'Un refus qui dit tout d’un coup',
         everyReasonAtOnce: (): Sentence => [
@@ -354,12 +377,25 @@ export const fr: Copy = {
         refused: (theme: string, reasons: number): string =>
             `Le thème « ${theme} » a été refusé pour ${figure(reasons)} raisons.`,
         everyReasonNamesItsSubject:
-            'Chaque raison nomme son sujet — le nom, la catégorie, la clé — parce qu’un chiffre '
-            + 'seul ne dit pas quoi corriger.',
+            'Chaque raison nomme son sujet — le nom qu’elle a mesuré, ou la catégorie — parce '
+            + 'qu’un chiffre seul ne dit pas quoi corriger.',
+
+        quotedFromTheEngine:
+            'Ce qui suit est la sortie de l’exécution elle-même, telle qu’elle s’imprime. Elle '
+            + 'n’est pas traduite : le moteur écrit une formulation pour chaque raison, et une '
+            + 'seconde ici s’en écarterait en silence.',
+
+        whatBothIs: (): Sentence => [
+            'Un mot de ces raisons appartient au moteur : ',
+            { code: 'both' },
+            ' est sa façon par défaut de remplir les mots devant le nom — un adjectif, puis un '
+            + 'participe — et c’est pourquoi un thème qui la tire doit des participes à chacun '
+            + 'de ses noms.',
+        ],
         yesOrNo: (): Sentence => [
             { strong: 'Et un refus ne répond que par oui ou non.' },
-            ' La mesure répond ',
-            { em: 'de combien' },
+            ' La mesure, elle, dit ',
+            { em: 'de combien il a manqué' },
             ', et elle fonctionne sur un fichier refusé, ce qui est précisément le moment où '
             + 'on la veut :',
         ],
@@ -368,11 +404,11 @@ export const fr: Copy = {
             + 'qui dit à un auteur quoi écrire ensuite. Un refus aurait seulement dit que '
             + 'c’était court.',
         whatNoneOfThisJudges:
-            'Ce que rien de tout cela ne juge, c’est le goût. Aucune règle ne dira qu’un '
-            + 'adjectif est un nom mal employé, ni qu’un participe prête à une pierre une '
-            + 'intention qu’elle ne peut pas avoir. Cela se lit, cela ne se calcule pas — '
-            + 'c’est pourquoi un thème peut exclure un mot pour un nom et le garder pour tous '
-            + 'les autres.',
+            'Ce que rien de tout cela ne juge, c’est le goût. Aucune règle ne remarquera qu’un '
+            + 'mot est employé comme adjectif alors qu’il est un nom, ni qu’un participe prête '
+            + 'à une pierre une intention qu’une pierre ne peut pas avoir. Cela se lit, cela ne '
+            + 'se calcule pas — c’est pourquoi un thème peut exclure un mot pour un nom et le '
+            + 'garder pour tous les autres.',
         exitLead:
             'Vous avez vu ce qu’écrire un thème coûte et ce qui en répond. La commande est ce '
             + 'qui mesure et enregistre un thème.',

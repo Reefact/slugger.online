@@ -13,6 +13,10 @@ cd "$root"
 # written into a template is one the other language never gets, and nothing would compare them.
 node ./scripts/check-copy.mjs
 
+# §6.7 — the site's own words, against the library's. check-copy holds WHERE a sentence
+# lives; this holds WHICH WORDS it may use.
+node ./scripts/check-vocabulary.mjs
+
 # §11.7 — the comparison's editorial rules, and its freshness warning.
 node ./scripts/check-comparison.mjs
 

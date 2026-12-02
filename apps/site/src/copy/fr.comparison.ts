@@ -149,7 +149,7 @@ export const comparison: ComparisonCopy = {
                 'Quand quelque chose est refusé, l’outil dit-il à quelle distance vous êtes ?',
             explanation:
                 'Oui ou non renvoie un auteur à son fichier. Un nombre lui dit quoi écrire. Un '
-                + 'thème qui dépasse un plancher de deux mots a l’air sain et casse à la '
+                + 'thème qui ne dépasse un plancher que de deux mots a l’air sain et casse à la '
                 + 'modification suivante.',
             notes: {
                 'hand-written': 'Rien ne refuse, donc rien ne mesure.',
@@ -181,21 +181,25 @@ export const comparison: ComparisonCopy = {
             },
         },
         uniqueness: {
-            label: 'Deux tirages donnant le même nom',
+            label: 'Deux tirages donnant le même slug',
             question: 'Le résultat est-il garanti unique ?',
+            // Une notion, un mot : ce critère appelait la même chose un suffixe dans son
+            // explication et un jeton dans deux de ses cellules (§6.7). Le mot de la
+            // bibliothèque est « jeton ».
             explanation:
-                'Un vocabulaire est fini, donc un nom qui en sort peut se répéter. Un suffixe '
-                + 'rend une collision plus rare ; il ne l’abolit pas.',
+                'Un vocabulaire est fini, donc un slug qui en sort peut se répéter. Un jeton — '
+                + 'quelques caractères tirés au hasard derrière le nom — rend une collision '
+                + 'plus rare ; il ne l’abolit pas.',
             term: 'Collision',
             notes: {
                 'hand-written': 'Une liste courte entre vite en collision.',
                 'opaque-id':
                     'C’est à cela que sert un identifiant opaque, et aucun générateur de mots '
                     + 'ne le concurrence ici.',
-                docker: 'Les appelants ajoutent leur propre suffixe quand il leur en faut un.',
+                docker: 'Les appelants ajoutent leur propre jeton quand il leur en faut un.',
                 haikunator: 'Un jeton numérique rend une répétition moins probable.',
                 slugger:
-                    'Un jeton est proposé et réduit les collisions. Si un nom doit être '
+                    'Un jeton est proposé et réduit les collisions. Si un slug doit être '
                     + 'unique, employez quelque chose qui le garantit.',
             },
         },

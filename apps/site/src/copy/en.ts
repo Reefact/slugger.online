@@ -81,9 +81,15 @@ export const en = {
      * What each half IS, in the reader's terms — never the package id, which is a fact
      * metadata.ts owns (§14.1). Keyed on that id so the two cannot drift apart.
      */
+    /**
+      * TWO PRODUCTS, TWO NAMES EACH, and nothing tied them: the site calls the second one
+      * "the library" in its first sentence and "the engine" everywhere after. This label is
+      * the one place a reader sees both the package id and the word, so the tie is made here
+      * rather than repeated in prose (§6.7).
+      */
     packages: {
         Slugger: { label: 'The command' },
-        'Slugger.Core': { label: 'The engine' },
+        'Slugger.Core': { label: 'The engine — the library itself' },
     } as Record<string, { readonly label: string }>,
 
     /** The words §5.7 renders for a state that is not `published`. Never a colour alone (§13.4). */
@@ -93,11 +99,21 @@ export const en = {
         unpublished: 'Not published yet — nothing to install.',
     } as Record<string, string | null>,
 
+    /**
+     * The margins table's column headings.
+     *
+     * `limit`, not `floor`: a floor is a minimum a theme must reach, and three of these rules
+     * are one — but the two length rules are caps, so the same column holds a maximum there.
+     * The engine's own datum is called `limit`, and the playground was already using that
+     * word while this said "Floor" (§6.7).
+     */
     score: {
         rule: 'Rule',
         worstCase: 'Worst case',
-        floor: 'Floor',
+        limit: 'Limit',
         margin: 'Margin',
+        /** Which noun or adjective the worst case was measured on, when a rule has one. */
+        subject: 'Subject',
     },
 
     theme: {
@@ -116,12 +132,21 @@ export const en = {
         refused: (reasons: number): string =>
             `Refused for ${figure(reasons)} ${reasons === 1 ? 'reason' : 'reasons'}.`,
 
-        combinations: 'Distinct names',
-        longestSlug: 'Longest name it can draw',
-        leastExposed: 'Least exposed word',
-        mostExposed: 'Most exposed word',
+        combinations: 'Distinct slugs',
+        longestSlug: 'Longest slug it can draw',
+
+        /**
+         * Exposure is the library's word — `WordExposure`: an adjective, and how many nouns
+         * can draw it. The page used to print the figure with no unit, so a reader could not
+         * tell what was being counted (§6.7).
+         */
+        exposureIs:
+            'An adjective is exposed as widely as the nouns that can draw it. A low figure is '
+            + 'not a fault: it is a word that only a few nouns can wear.',
+        leastExposed: 'Least exposed adjective',
+        mostExposed: 'Most exposed adjective',
         reaches: (word: string, nouns: number): string =>
-            `${word} \u2014 reaches ${figure(nouns)}`,
+            `${word} \u2014 reaches ${figure(nouns)} ${nouns === 1 ? 'noun' : 'nouns'}`,
 
         remarks: 'Worth knowing',
         refusals: 'Why it is refused',
@@ -131,12 +156,12 @@ export const en = {
         version: 'Version',
         createdAt: 'First written',
         publishedAt: 'This version published',
-        source: 'Original',
-        sourceLabel: 'the file it was copied from',
+        source: 'The theme file',
+        sourceLabel: "in the library's own repository",
 
         mirroredAt: (pinnedTag: string): string =>
             `Mirrored from the library at ${pinnedTag}.`,
-        embedded: 'Carried inside the engine — nothing to register.',
+        embedded: 'Built in — nothing to register.',
 
         allThemes: 'All themes',
     },
@@ -169,7 +194,7 @@ export const en = {
                     + 'be noticed. If yours never are, you do not need this.',
             },
             {
-                question: 'What does mine not do?',
+                question: 'What does my current generator not do?',
                 answer:
                     'It cannot stop an adjective reaching a noun it makes no sense on, and it '
                     + 'cannot tell you your word list has a hole in it.',
@@ -184,14 +209,17 @@ export const en = {
 
         needMark: 'The need',
         needHeading: 'Find yourself here first',
+        // FIVE, and counted from the options below rather than written here: the slugger card
+        // was added after this sentence and the figure stayed at four (§11.5).
         needLead:
-            "Four situations, one per option. Comparing before recognising which one you are in "
+            "Five situations, one per option. Comparing before recognising which one you are in "
             + "is how a comparison wastes a reader's minute.",
         coexistence: (): Sentence => [
             { strong: 'Nothing here has to be removed for slugger to be used.' },
             ' It takes no migration and introduces itself on one run. A project that keeps its '
-            + 'current generator can even borrow its vocabulary: two of the themes slugger ships '
-            + "do exactly that, under the original licences, with attribution on the theme's page.",
+            + 'current generator can even borrow its vocabulary: two of the themes built into '
+            + "slugger do exactly that, under the original licences, with attribution on the "
+            + "theme's page.",
         ],
 
         criteriaMark: 'The criteria',
@@ -211,10 +239,14 @@ export const en = {
             "Every claim above was read in the tool's own repository, documentation or registry "
             + 'entry. Those are the links, so you can disagree with the source rather than with us.',
 
-        /** §11.7 — the date is data; the sentence around it is this page's. */
-        lastChecked: (on: string, days: number): string =>
-            `Last checked against its sources on ${on}. The build warns once that is more than `
-            + `${figure(days)} days old.`,
+        /**
+          * §11.7 — the date is data; the sentence around it is this page's.
+          *
+          * It used to carry a second sentence about the build warning past the declared
+          * freshness. That is true, and it is addressed to whoever builds this site: a visitor
+          * cannot see the warning and can do nothing with it.
+          */
+        lastChecked: (on: string): string => `Last checked against its sources on ${on}.`,
 
         exitLead:
             'You have read the reasons not to use it. If none of them is yours, it introduces '
@@ -234,9 +266,13 @@ export const en = {
             + 'refuse a vocabulary that does not hold up.',
         slotName: 'Drawn by the engine, at build time',
         heading: 'You bring the words. slugger never draws a pair you didn\u2019t allow.',
+        /**
+          * "refuse one" said nothing: ONE name, or one vocabulary? Both readings fit the
+          * sentence, the nearer one is wrong, and it is the first line of the site (§6.7).
+          */
         promise:
             'A .NET command and library that draw readable names from a vocabulary you write — '
-            + 'and that refuse one which does not hold up.',
+            + 'and that refuse a vocabulary which does not hold up.',
         ways: (): Sentence => [
             { link: { href: '/playground/', label: 'Draw one yourself' } },
             ' \u00b7 ',
@@ -246,8 +282,8 @@ export const en = {
         // thousands separator in it would make it unusable for the one thing it exists for:
         // being typed back in to obtain the same draw.
         everythingWasDrawn: (seed: number, pinnedTag: string): Sentence => [
-            `Every name on this page was drawn by the engine at build time, seed ${seed}, `
-            + 'from themes the library carries at ',
+            `Every slug on this page was drawn by the engine at build time, seed ${seed}, `
+            + 'from themes in the library at ',
             { code: pinnedTag },
             '. Nothing here was typed by hand.',
         ],
@@ -256,7 +292,8 @@ export const en = {
     themes: {
         title: 'Themes — slugger',
         description:
-            'Every vocabulary slugger ships with or carries, measured by the engine itself.',
+            'Every vocabulary built into slugger or written in its repository, measured by the '
+            + 'engine itself.',
         heading: 'Themes',
         whatAThemeIs: (): Sentence => [
             'A theme is a JSON file: a list of nouns, and the adjectives and participles that '
@@ -267,7 +304,7 @@ export const en = {
         ],
         embeddedHeading: 'Ready to use',
         embeddedLead:
-            'Carried inside the engine. Ask for one by name and it works, with nothing installed '
+            'Built into the engine. Ask for one by name and it works, with nothing installed '
             + 'beyond the command itself.',
         /**
           * §6.5 — a theme's page has no French route: its content is the library's, which
@@ -277,9 +314,16 @@ export const en = {
           */
         detailInEnglish: null as string | null,
         mirroredHeading: 'Registered first',
+        /**
+          * Registering was the one operation that split this page in two and was never
+          * explained — named in four places and defined in none (§6.7). The library's own
+          * definition: `--register` validates the file and copies it into the theme
+          * directory, so that `--theme` finds it by name.
+          */
         mirroredLead:
-            'Ordinary files the library carries without embedding. Measure one, register it, and '
-            + 'it joins the list above for you.',
+            'Ordinary JSON files in the library\u2019s repository, not built into it. '
+            + 'Registering one copies it into your theme directory after checking it, and from '
+            + 'then on it answers to its name like the themes above.',
         /** §7.5: the snapshot is atomic and pinned, and the page says to what. */
         mirroredAt: (pinnedTag: string, engine: string): Sentence => [
             'Mirrored from the library at ',
@@ -301,18 +345,30 @@ export const en = {
             + 'with anything. Most draws come out fine. That is exactly the problem: ',
             { strong: 'the bad pair is rare, and you cannot tell which draw it will be.' },
         ],
-        whatFollows:
-            'Below is one vocabulary, drawn twice. Same words, same nouns, same number of '
-            + 'draws. On the left the theme says which words may meet which; on the right that '
-            + 'is the only thing removed.',
+        /**
+          * Where the site says the word for what it has been showing. Up to here a visitor has
+          * read "names", which is an entry in matter and not the term; §6.7 asks that the term
+          * follow as soon as the thing is shown, and this is where it is shown.
+          */
+        whatFollows: (): Sentence => [
+            'Below is one theme, drawn twice. Same words, same nouns, same number of draws. On '
+            + 'the left the theme says which words may meet which; on the right that is the '
+            + 'only thing removed. What one draw produces is a ',
+            { strong: 'slug' },
+            ': a noun, the words in front of it, and sometimes a token behind \u2014 the thing '
+            + 'that becomes a container name, a branch or a subdomain.',
+        ],
         sortedLabel: 'The words know what they can describe',
         flatLabel: 'Nothing says which go together',
+        // The theme is NAMED here. The columns above are introduced as "one vocabulary, drawn
+        // twice" and nothing said which one, so this figure arrived about a word the reader had
+        // never been given — the Icelandic place names being a hint, not a statement.
         theFigures: (title: string, sorted: number, flat: number, times: number): Sentence => [
-            'A noun that declares what it is can only meet an adjective that fits. ',
+            'A noun that declares what it is can only meet an adjective that fits. The ',
             { code: title },
-            ' reaches ',
+            ' theme gives ',
             { strong: figure(sorted) },
-            ' names that way. Flattened, it reaches ',
+            ' slugs that way. Flattened, it gives ',
             { strong: figure(flat) },
             ` — ${figure(times)} times as many, and almost all of the difference is pairs `
             + 'nobody would want to read.',
@@ -332,8 +388,8 @@ export const en = {
         mark: 'Act three',
         /** §9.4 — mandatory, and constrained: a freedom is being paid for, not taken back. */
         hinge:
-            'Words of your own are a freedom, and this is what pays for it: slugger answers '
-            + 'for the vocabulary you write, so it has to be able to refuse one.',
+            'Words of your own are a freedom, and this is its price: slugger answers for the '
+            + 'vocabulary you write, so it has to be able to refuse one.',
         heading: 'A refusal that says everything at once',
         everyReasonAtOnce: (): Sentence => [
             'Here is a theme written in ten minutes and kept exactly as it was first typed. '
@@ -343,9 +399,30 @@ export const en = {
         ],
         refused: (theme: string, reasons: number): string =>
             `Theme \u201c${theme}\u201d was refused for ${figure(reasons)} reasons.`,
+        // "the key" named something no refusal names. The twelve below name a noun and a
+        // category, and nothing else; a key was a third thing the reader had to invent.
         everyReasonNamesItsSubject:
-            'Every reason names its subject — the noun, the category, the key — because a '
-            + 'figure on its own does not say what to fix.',
+            'Every reason names its subject — the noun it measured, or the category — because '
+            + 'a figure on its own does not say what to fix.',
+
+        /**
+         * §6.4 and §10.4: the reasons and the table below are the engine's own output, word
+         * for word, and the site does not translate them. The Themes page said this for theme
+         * pages; this page quotes the engine and said nothing, so a French reader met a French
+         * frame around English rows with no way to tell what was cited (§6.7).
+         */
+        quotedFromTheEngine:
+            'What follows is the run\u2019s own output, as it is printed. It is not translated: '
+            + 'the engine writes one wording for a reason, and a second one here would drift '
+            + 'from it in silence.',
+
+        /** `both` is a value of the engine's `--segment` option, and it is quoted below. */
+        whatBothIs: (): Sentence => [
+            'One word in those reasons is the engine\u2019s: ',
+            { code: 'both' },
+            ' is the default way to fill the words before the noun — an adjective, then a '
+            + 'participle — which is why a theme drawing it owes participles for every noun.',
+        ],
         yesOrNo: (): Sentence => [
             { strong: 'And a refusal only answers yes or no.' },
             ' Measuring answers ',
@@ -357,10 +434,10 @@ export const en = {
             + 'author what to write next. A refusal would only have said it was short.',
         /** §9.6 — the page never promises more than the library does. */
         whatNoneOfThisJudges:
-            'What none of this judges is taste. No rule will say an adjective is a noun badly '
-            + 'used, or that a participle lends a stone an intention it cannot have. That is '
-            + 'read, not computed — which is why a theme can exclude a word for one noun and '
-            + 'keep it for every other.',
+            'What none of this judges is taste. No rule will notice that a word is being used '
+            + 'as an adjective when it is really a noun, or that a participle lends a stone an '
+            + 'intention a stone cannot have. That is read, not computed — which is why a theme '
+            + 'can exclude a word for one noun and keep it for every other.',
         exitLead:
             'You have seen what writing a theme costs and what answers for it. The command is '
             + 'what measures and registers one.',
@@ -374,26 +451,45 @@ export const en = {
             'A theme is a JSON file. No code, no recompiling, no plugin: a list of nouns, the '
             + 'adjectives and participles that may stand in front of them, and the categories '
             + 'that say which meets which.',
+        /**
+          * The theme directory is NAMED. This was the central gesture of the tool and the page
+          * used "the theme directory" as a known place, saying nowhere where it is or whether
+          * it is per project or per machine (§6.7). The library's answer:
+          * `~/.slugger/themes`, `%USERPROFILE%\\.slugger\\themes` on Windows, `--theme-dir`
+          * elsewhere.
+          */
         knownByItsFileName: (theme: string): Sentence => [
             { strong: 'It is known by its file name.' },
             ' Drop ',
             { code: `${theme}.json` },
-            ' in the theme directory and ask for ',
+            ' in your theme directory — ',
+            { code: '~/.slugger/themes' },
+            ', one per machine, or anywhere you point ',
+            { code: '--theme-dir' },
+            ' — and ask for ',
             { code: theme },
-            '. A file named after a theme the engine carries shadows it — allowed, and announced.',
+            '. A file named after a theme built into the engine shadows it — allowed, and '
+            + 'announced.',
         ],
+        // Weighted BY WHAT: the page said the draw was weighted and left the reader to guess
+        // the basis. Each slug comes from one theme, picked in proportion to how many nouns
+        // that theme holds.
         severalAtOnce:
-            'Ask for several at once and the draw is weighted across them, each theme staying '
-            + 'a sealed vocabulary: two files may use the same category name without the '
-            + 'slightest relation, because a draw never leaves one file.',
+            'Ask for several at once and each slug comes from one of them, picked in proportion '
+            + 'to how many nouns it holds — so a large theme is drawn from more often than a '
+            + 'small one. Each theme stays a sealed vocabulary: two files may use the same '
+            + 'category name without the slightest relation, because a draw never leaves one '
+            + 'file.',
         styleTravels: (): Sentence => [
             { strong: "A theme's style travels with its words." },
-            ' Its separator, its casing, whether a suffix appears: asking for a theme asks for '
-            + 'its format as much as its vocabulary. Every name on this site is drawn in the '
-            + 'style its own theme declares.',
+            ' Its separator, its casing, whether a token appears behind the noun: asking for a '
+            + 'theme asks for its format as much as its vocabulary. Every slug on this site is '
+            + 'drawn in the style its own theme declares.',
         ],
-        exitLead: 'You have seen the engine and the command that drives it. Both install on their own.',
-        exitExtra: 'Every theme slugger ships or carries',
+        // It said "you have seen the engine and the command that drives it" — and the command
+        // had not appeared anywhere above this line. Its install box is what follows.
+        exitLead: 'You have seen what the engine draws from. The command that drives it installs on its own.',
+        exitExtra: 'Every theme built in or written for slugger',
     },
 };
 
