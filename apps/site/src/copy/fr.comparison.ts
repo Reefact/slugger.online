@@ -69,7 +69,10 @@ export const comparison: ComparisonCopy = {
                 'Sur une liste plate, chaque adjectif peut rencontrer chaque nom. La plupart '
                 + 'des tirages sortent très bien. Le mauvais est rare, et rien ne dit lequel '
                 + 'ce sera.',
-            term: 'Restriction par catégorie partagée',
+            // §6.7 — « le terme que vous croiserez ailleurs » promet ce que le lecteur
+            // RENCONTRERA, et il le rencontrera en anglais. Traduire le terme sous cette
+            // promesse était un demi-correctif : la phrase se démentait elle-même.
+            term: 'Restriction by shared category',
             example:
                 'thundering-moon se lit mal ; weeping-willow non. Une liste plate ne peut pas '
                 + 'les distinguer.',
@@ -210,7 +213,7 @@ export const comparison: ComparisonCopy = {
                 'Un test, une donnée de référence ou une compilation qui affiche un nom '
                 + 'engendré a besoin du même la fois suivante, sinon sa sortie change sans '
                 + 'raison.',
-            term: 'Tirage à graine',
+            term: 'Seeded draw',
             notes: {
                 'hand-written': 'Votre propre code décide, donc vous pouvez l’amorcer.',
                 'opaque-id': 'L’imprévisibilité est le but.',

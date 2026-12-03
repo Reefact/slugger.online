@@ -103,6 +103,14 @@ export const en = {
 
     packages: {
         Slugger: { label: 'The command' },
+        /**
+          * THE WORD "LIBRARY" NOW MEANS ONE THING: this package, the one you install. It
+          * used to mean that AND the git repository the mirrored themes come from — which
+          * carries a different version and is set AGAINST the engine two lines later. This
+          * apposition was added to tie engine and library together and made the collision
+          * worse, because it tied the wrong pair. The repository is called the repository
+          * everywhere now.
+          */
         'Slugger.Core': { label: 'The engine — the library itself' },
     } as Record<string, { readonly label: string }>,
 
@@ -154,8 +162,25 @@ export const en = {
          * can draw it. The page used to print the figure with no unit, so a reader could not
          * tell what was being counted (§6.7).
          */
+        /**
+          * THE TABLE EXPLAINS ITSELF, because nothing else on the site explains it.
+          *
+          * `subjectIs`: the home page says a reason names "the noun it measured, or the
+          * category", and this column's one value is an ADJECTIVE — so that sentence read as
+          * a contradiction. A reason and a margin do not name the same kind of thing.
+          *
+          * `charactersAre`: these two rules appear nowhere else on the site. What is counted
+          * (terms, not words), and where 63 comes from (a DNS label), were left to guess.
+          */
+        subjectIs:
+            'Where a rule measures its worst case ON something, the subject names it. Most '
+            + 'rules measure the theme as a whole and have none.',
+        charactersAre:
+            'The two character rules count a rendered slug of two and of three terms. The '
+            + 'limit is 63, the length of a DNS label — a whole slug is one.',
+
         exposureIs:
-            'An adjective is exposed as widely as the nouns that can draw it. A low figure is '
+            "An adjective's exposure is the number of nouns that can draw it. A low figure is "
             + 'not a fault: it is a word that only a few nouns can wear.',
         leastExposed: 'Least exposed adjective',
         mostExposed: 'Most exposed adjective',
@@ -171,10 +196,10 @@ export const en = {
         createdAt: 'First written',
         publishedAt: 'This version published',
         source: 'The theme file',
-        sourceLabel: "in the library's own repository",
+        sourceLabel: "in slugger's repository",
 
         mirroredAt: (pinnedTag: string): string =>
-            `Mirrored from the library at ${pinnedTag}.`,
+            `Mirrored from slugger's repository at ${pinnedTag}.`,
         embedded: 'Built in — nothing to register.',
 
         allThemes: 'All themes',
@@ -204,8 +229,9 @@ export const en = {
             {
                 question: 'Does it replace what I use?',
                 answer:
-                    'No. It answers a case a flat list does not: names where a wrong pair would '
-                    + 'be noticed. If yours never are, you do not need this.',
+                    'No. It answers a case a flat list does not: names where a wrong pair '
+                    + 'would be noticed. If a wrong pair would go unnoticed in yours, you do '
+                    + 'not need this.',
             },
             {
                 question: 'What does my current generator not do?',
@@ -230,7 +256,7 @@ export const en = {
             + "is how a comparison wastes a reader's minute.",
         coexistence: (): Sentence => [
             { strong: 'Nothing here has to be removed for slugger to be used.' },
-            ' It takes no migration and introduces itself on one run. A project that keeps its '
+            ' It takes no migration: one run is enough to try it. A project that keeps its '
             + 'current generator can even borrow its vocabulary: two of the themes built into '
             + "slugger do exactly that, under the original licences, with attribution on the "
             + "theme's page.",
@@ -263,8 +289,8 @@ export const en = {
         lastChecked: (on: string): string => `Last checked against its sources on ${on}.`,
 
         exitLead:
-            'You have read the reasons not to use it. If none of them is yours, it introduces '
-            + 'itself on one run, with nothing removed.',
+            'You have read the reasons not to use it. If none of them is yours, one run is '
+            + 'enough to try it, with nothing removed.',
         exitExtra: 'Or draw one in your browser first',
 
         rightOfReply: (href: string, note: string): Sentence => [
@@ -319,7 +345,7 @@ export const en = {
         // being typed back in to obtain the same draw.
         everythingWasDrawn: (seed: number, pinnedTag: string): Sentence => [
             `Every slug on this page was drawn by the engine at build time, seed ${seed}, `
-            + 'from themes in the library at ',
+            + "from themes in slugger's repository at ",
             { code: pinnedTag },
             '. Nothing here was typed by hand.',
         ],
@@ -357,12 +383,12 @@ export const en = {
           * directory, so that `--theme` finds it by name.
           */
         mirroredLead:
-            'Ordinary JSON files in the library\u2019s repository, not built into it. '
+            'Ordinary JSON files in slugger\u2019s repository, not built into the engine. '
             + 'Registering one copies it into your theme directory after checking it, and from '
             + 'then on it answers to its name like the themes above.',
         /** §7.5: the snapshot is atomic and pinned, and the page says to what. */
         mirroredAt: (pinnedTag: string, engine: string): Sentence => [
-            'Mirrored from the library at ',
+            "Mirrored from slugger's repository at ",
             { code: pinnedTag },
             `, measured by engine ${engine}.`,
         ],
@@ -449,10 +475,16 @@ export const en = {
          * pages; this page quotes the engine and said nothing, so a French reader met a French
          * frame around English rows with no way to tell what was cited (§6.7).
          */
-        quotedFromTheEngine:
-            'What follows is the run\u2019s own output, as it is printed. It is not translated: '
-            + 'the engine writes one wording for a reason, and a second one here would drift '
-            + 'from it in silence.',
+        /**
+          * NOTHING TO SAY IN ENGLISH, and saying it anyway was the defect.
+          *
+          * This note tells a reader which words are the engine's and therefore not
+          * translated. On the English page nothing IS translated, so the sentence described
+          * a problem the reader could not see and left them guessing what would have been
+          * translated. A language with nothing to say here says nothing — the same shape as
+          * `themes.detailInEnglish`.
+          */
+        quotedFromTheEngine: null as string | null,
 
         /** `both` is a value of the engine's `--segment` option, and it is quoted below. */
         whatBothIs: (): Sentence => [

@@ -165,7 +165,7 @@ export const comparison: ComparisonCopy = {
                 docker: 'One pair of lists.',
                 haikunator: 'One instance holds one vocabulary; a caller can hold several.',
                 slugger:
-                    'Name several themes and the draw is weighted across them, each staying a '
+                    'Name several themes and the draw is weighted across them, each staying '
                     + 'independent.',
             },
         },
