@@ -51,6 +51,9 @@ const shown = packages.filter((pkg) => offers.includes(pkg.id));
                                     data-command
                                     data-placement={placement}
                                     data-variant={pkg.id}
+                                    data-copy={copy.copyButton.label}
+                                    data-copied={copy.copyButton.copied}
+                                    data-copy-label={copy.copyButton.describe(pkg.command)}
                                 >
                                     {pkg.command}
                                 </code>

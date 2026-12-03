@@ -576,6 +576,13 @@ charge utile pour une différence qui tient dans une table de chaînes.
 depuis la page qui l'ouvre. Ce n'est pas une négociation : le lecteur a choisi sa langue en
 étant sur `/fr/`, et lire celle de son navigateur serait exactement ce que §6.1 refuse.
 
+**Un lien interne prend le préfixe du lecteur, sauf si la cible n'existe pas dans sa
+langue.** Les deux sont des décisions, et c'est la seconde qui a caché la première : les
+pages de thème n'ayant pas de route française, il paraissait normal qu'un lien vers les
+thèmes soit anglais. Mais `/fr/themes/` existe, lui. Un lien en dur vers `/themes/` sous un
+libellé français est donc le basculement silencieux que §5.7 refuse, et non le cas que cette
+section autorise. `pathIn` porte la règle ; deux composants l'avaient contournée.
+
 Le paramètre n'est pas le fragment. §10.7 a déjà donné le fragment à l'état d'un tirage, et
 une langue n'en fait pas partie : un tirage partagé reste le même tirage quelle que soit la
 langue de celui qui l'ouvre.
@@ -1717,10 +1724,13 @@ transformés en contrôles ; il est aussi la liste de ce qu'on saura *ne pas* av
 | Le vert employé ailleurs que pour ce qui passe une règle | 8.2 | Échec de build : le token est lié à ce seul rôle |
 | Un composant présenté comme disponible sans version résoluble | 5.7 | Échec de build |
 | Une chaîne affichée écrite en dur dans un composant | 6.2 | Échec de build |
+| Une chaîne affichée écrite en dur dans un script client | 6.2 | Échec de build |
+| Un libellé court, ou un attribut lu à voix haute, écrit en dur | 6.2 | Échec de build |
 | Un synonyme du site pour une notion que la bibliothèque a nommée | 6.7 | Échec de build |
 | Une clé de texte présente dans une langue et absente de l'autre | 6.2 | Erreur de compilation : une langue déclare, l'autre implémente |
 | Une route française qui mène à une route anglaise sans le dire | 6.5, 5.7 | Vérification de l'artefact |
 | Une adresse introuvable sous `/fr/` répondue en anglais | 6.5 | Vérification de l'artefact |
+| Un lien français vers une cible anglaise qui a une version française | 6.5, 5.7 | Vérification de l'artefact |
 | Une culture demandée par son nom, sous globalisation invariante | 13.3 | Vérification de l'artefact |
 | Une page d'erreur qui propose de montrer « la même page » ailleurs | 6.5, 5.7 | Vérification de l'artefact |
 | Un second dessin sur une page, ou un dessin qu'un texte touche | 5.8 | Test de navigateur, sur les pixels peints |

@@ -88,6 +88,9 @@ const canCopy = command.state === 'published';
                             data-command
                             data-placement={placements.header}
                             data-variant={command.id}
+                            data-copy={copy.copyButton.label}
+                            data-copied={copy.copyButton.copied}
+                            data-copy-label={copy.copyButton.describe(command.command)}
                         >{command.command}</code>
                     )
                 }

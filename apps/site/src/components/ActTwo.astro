@@ -1,6 +1,6 @@
 ---
 import Exit from './Exit.astro';
-import { tables } from '../copy';
+import { pathIn, tables } from '../copy';
 import type { Locale } from '../copy';
 import Sentence from '../copy/Sentence.astro';
 import { placements } from '../measurement';
@@ -42,7 +42,10 @@ const act = narration.actOne;
             lead={copy.actTwo.exitLead}
             offers={['Slugger', 'Slugger.Core']}
             placement={placements.afterTheWordsAreYours}
-            extra={{ href: '/themes/', label: copy.actTwo.exitExtra }}
+            {/* §6.5 — the catalogue EXISTS under /fr/, so a French label leading to the
+                  English one is the silent switch §5.7 refuses. The same defect as the
+                  playground's, in two more places. */}
+            extra={{ href: pathIn(locale, '/themes/'), label: copy.actTwo.exitExtra }}
         />
     </div>
 </section>
