@@ -107,9 +107,20 @@ export const fr: Copy = {
         combinations: 'Slugs distincts',
         longestSlug: 'Le plus long slug qu’il puisse tirer',
 
+        subjectIs:
+            'Quand une règle mesure son pire cas SUR quelque chose, le sujet le nomme. La '
+            + 'plupart des règles mesurent le thème entier et n’en ont pas.',
+        charactersAre:
+            'Les deux règles de caractères comptent un slug rendu à deux puis à trois '
+            + 'termes. La limite est 63, la longueur d’une étiquette DNS — un slug entier '
+            + 'en est une.',
+
+        // « exposé à la mesure des noms » était un calque de « as widely as » : en
+        // français, « à la mesure de » annonce une quantité, pas des noms.
         exposureIs:
-            'Un adjectif est exposé à la mesure des noms qui peuvent le tirer. Un chiffre bas '
-            + 'n’est pas un défaut : c’est un mot que peu de noms peuvent porter.',
+            'L’exposition d’un adjectif est le nombre de noms qui peuvent le tirer. Un '
+            + 'chiffre bas n’est pas un défaut : c’est un mot que peu de noms peuvent '
+            + 'porter.',
         leastExposed: 'Adjectif le moins exposé',
         mostExposed: 'Adjectif le plus exposé',
         reaches: (word: string, nouns: number): string =>
@@ -124,10 +135,10 @@ export const fr: Copy = {
         createdAt: 'Première écriture',
         publishedAt: 'Publication de cette version',
         source: 'Le fichier du thème',
-        sourceLabel: 'dans le dépôt de la bibliothèque',
+        sourceLabel: 'dans le dépôt de slugger',
 
         mirroredAt: (pinnedTag: string): string =>
-            `Reflété depuis la bibliothèque à ${pinnedTag}.`,
+            `Reflété depuis le dépôt de slugger à ${pinnedTag}.`,
         embedded: 'Intégré — rien à enregistrer.',
 
         allThemes: 'Tous les thèmes',
@@ -157,8 +168,8 @@ export const fr: Copy = {
                 question: 'Est-ce que ça remplace ce que j’utilise ?',
                 answer:
                     'Non. Ça répond à un cas qu’une liste plate ne couvre pas : des noms où '
-                    + 'une paire fautive se remarquerait. Si les vôtres ne le sont jamais, '
-                    + 'vous n’en avez pas besoin.',
+                    + 'une paire fautive se remarquerait. Si une paire fautive passerait '
+                    + 'inaperçue chez vous, vous n’en avez pas besoin.',
             },
             {
                 question: 'Qu’est-ce que mon générateur actuel ne fait pas ?',
@@ -182,7 +193,7 @@ export const fr: Copy = {
             + 'vôtre, c’est ainsi qu’un comparatif gaspille la minute de son lecteur.',
         coexistence: (): Sentence => [
             { strong: 'Rien ici n’a besoin d’être retiré pour que slugger serve.' },
-            ' Il ne demande aucune migration : une seule exécution suffit pour le juger. Un '
+            ' Il ne demande aucune migration : une seule exécution suffit pour l’essayer. Un '
             + 'projet qui garde son générateur actuel peut même lui emprunter son vocabulaire : '
             + 'deux des thèmes intégrés font exactement cela, sous les licences d’origine, avec '
             + 'attribution sur la page du thème.',
@@ -269,7 +280,7 @@ export const fr: Copy = {
         ],
         everythingWasDrawn: (seed: number, pinnedTag: string): Sentence => [
             `Chaque slug de cette page a été tiré par le moteur à la compilation, graine ${seed}, `
-            + 'depuis les thèmes de la bibliothèque à ',
+            + 'depuis les thèmes du dépôt de slugger à ',
             { code: pinnedTag },
             '. Rien ici n’a été tapé à la main.',
         ],
@@ -293,15 +304,15 @@ export const fr: Copy = {
             'Intégrés au moteur. Demandez-en un par son nom et il fonctionne, sans rien '
             + 'installer de plus que la commande elle-même.',
         detailInEnglish:
-            'Les pages de thème sont en anglais : leur contenu est celui de la bibliothèque, '
+            'Les pages de thème sont en anglais : leur contenu est celui du dépôt de slugger, '
             + 'que ce site ne traduit pas.',
         mirroredHeading: 'À enregistrer d’abord',
         mirroredLead:
-            'Des fichiers JSON ordinaires, dans le dépôt de la bibliothèque, qui ne sont pas '
+            'Des fichiers JSON ordinaires, dans le dépôt de slugger, qui ne sont pas '
             + 'intégrés au moteur. Enregistrer l’un d’eux le vérifie puis le copie dans votre '
             + 'répertoire de thèmes, et dès lors il répond à son nom comme ceux du dessus.',
         mirroredAt: (pinnedTag: string, engine: string): Sentence => [
-            'Reflétés depuis la bibliothèque à ',
+            'Reflétés depuis le dépôt de slugger à ',
             { code: pinnedTag },
             `, mesurés par le moteur ${engine}.`,
         ],
@@ -414,10 +425,20 @@ export const fr: Copy = {
             'Chaque raison nomme son sujet — le nom qu’elle a mesuré, ou la catégorie — parce '
             + 'qu’un chiffre seul ne dit pas quoi corriger.',
 
+        /**
+          * OÙ S'ARRÊTE LA CITATION, et c'est ce que la première version ne disait pas.
+          *
+          * « Ce qui suit n'est pas traduit » était suivi d'une phrase française — le
+          * verdict, qui est au site — puis de raisons anglaises, puis d'un tableau aux
+          * intitulés français et aux lignes anglaises. Le lecteur ne pouvait pas situer la
+          * frontière, donc ne savait pas à quoi la règle s'appliquait. Elle passe au milieu,
+          * et la note le dit.
+          */
         quotedFromTheEngine:
-            'Ce qui suit est la sortie de l’exécution elle-même, telle qu’elle s’imprime. Elle '
-            + 'n’est pas traduite : le moteur écrit une formulation pour chaque raison, et une '
-            + 'seconde ici s’en écarterait en silence.',
+            'Les raisons ci-dessous, et les noms de règles du tableau, sont ceux que '
+            + 'l’exécution imprime : ils ne sont pas traduits, parce qu’une seconde '
+            + 'formulation s’écarterait de la première en silence. Le reste — le verdict, '
+            + 'les intitulés de colonnes, la mise en page — est au site.',
 
         whatBothIs: (): Sentence => [
             'Un mot de ces raisons appartient au moteur : ',

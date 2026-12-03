@@ -49,7 +49,8 @@ for (const reason of act.refusals) {
               below are the engine's output word for word, and the French page wrapped them in
               a French frame with no way for a reader to tell what was being cited.
             -->
-            <p>{copy.actThree.quotedFromTheEngine}</p>
+            {/* A language with nothing to say here says nothing (§6.5's shape). */}
+            {copy.actThree.quotedFromTheEngine && <p>{copy.actThree.quotedFromTheEngine}</p>}
         </div>
 
         <div class="card refusal">

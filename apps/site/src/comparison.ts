@@ -102,7 +102,11 @@ export const options: readonly Option[] = [
                 href: 'https://www.nuget.org/packages/Haikunator',
             },
             {
-                label: 'usmanbashir/haikunator — the Ruby original',
+                // §6.4 — a source's label is the title ITS AUTHOR gave it, and nothing
+                // else. "— the Ruby original" was the site's own gloss grafted onto the
+                // repository's name, so it sat untranslated in the middle of a French page
+                // with no rule covering it. The page groups these under Haikunator already.
+                label: 'usmanbashir/haikunator',
                 href: 'https://github.com/usmanbashir/haikunator',
             },
         ],

@@ -60,6 +60,11 @@ const registered = theme.origin === 'mirrored';
             )
         }
 
+        <!-- The table explains itself, because nothing else on the site explains it: the
+             Subject column held one value and no gloss, and the two character rules appear
+             nowhere else. Said BEFORE the table, where a reader meets the columns. -->
+        <p class="state">{en.theme.subjectIs} {en.theme.charactersAre}</p>
+
         <table class="score">
             <thead>
                 <tr>
@@ -95,8 +100,6 @@ const registered = theme.origin === 'mirrored';
             </tbody>
         </table>
 
-        <!-- Exposure is the library's word (`WordExposure`) and the page printed its two
-             figures without ever saying what was being counted. -->
         <p class="state">{en.theme.exposureIs}</p>
 
         <dl class="facts">
