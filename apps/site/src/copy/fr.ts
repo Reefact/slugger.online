@@ -1,19 +1,24 @@
 /**
- * Ce que le site dit, en français — spécification §6.2.
+ * What the site says, in French — specification §6.2.
  *
- * L’anglais déclare les clés ; ce fichier les implémente. Il est typé `Copy`, donc une clé
- * oubliée ou inventée est une erreur de compilation, jamais une page qui publie une demi-
- * phrase. C’est le contrôle que §16 enregistrait, obtenu de la forme de la table plutôt que
- * d’un script qui trouverait la même chose plus tard et moins sûrement.
+ * English declares the keys; this file implements them. It is typed `Copy`, so a key left
+ * out or invented is a compile error rather than a page publishing half a sentence. That is
+ * the check §16 registered, obtained from the shape of the table rather than from a script
+ * that would find the same thing later and less surely.
  *
- * Rien ici n’est un fait que le site possède : une version, la description d’un thème, un
- * refus, une mesure viennent tous de leur source (§2, §6.4) et ne s’écrivent pas ici. Ce que
- * la bibliothèque a écrit n’est pas traduit — un lecteur francophone lit donc un site
- * français dont le catalogue, les descriptions d’options et les refus du moteur restent dans
- * la langue de la source, et §6.3 dit pourquoi ce n’est pas une limite à lever.
+ * Nothing here is a fact the site owns: a version, a theme's description, a refusal, a
+ * measurement all come from their source (§2, §6.4) and are not written here. What the
+ * library wrote is not translated — so a French reader reads a French site whose catalogue,
+ * option descriptions and engine refusals stay in the source's language, and §6.3 says why
+ * that is not a limit to lift.
  *
- * Typographie : apostrophe courbe, et espace insécable (U+00A0) devant les deux-points, le
- * point-virgule, le point d’interrogation et le point d’exclamation.
+ * Typography: a curly apostrophe, and a no-break space (U+00A0) before a colon, a
+ * semicolon, a question mark and an exclamation mark.
+ *
+ * THE PROSE IN THIS FILE IS FRENCH; ITS COMMENTS ARE NOT. §1.3 makes French a bounded
+ * exception for `docs/design/` and asks for English everywhere else, comments included —
+ * "une exception tacite est le début d'un dépôt en deux langues". This header was French
+ * since the file was written, which is how the rule came to look negotiable.
  */
 
 import { comparison } from './fr.comparison';
@@ -111,12 +116,13 @@ export const fr: Copy = {
             'Quand une règle mesure son pire cas SUR quelque chose, le sujet le nomme. La '
             + 'plupart des règles mesurent le thème entier et n’en ont pas.',
         charactersAre:
-            'Les deux règles de caractères comptent un slug rendu à deux puis à trois '
-            + 'termes. La limite est 63, la longueur d’une étiquette DNS — un slug entier '
-            + 'en est une.',
+            'Les deux règles de caractères mesurent la longueur maximale d’un slug rendu : '
+            + 'l’une pour un slug à deux termes, l’autre pour un slug à trois — d’où deux '
+            + 'pires cas distincts. La limite est 63, la longueur d’une étiquette DNS, et '
+            + 'un slug entier en est une.',
 
-        // « exposé à la mesure des noms » était un calque de « as widely as » : en
-        // français, « à la mesure de » annonce une quantité, pas des noms.
+        // "exposé à la mesure des noms" was a calque of "as widely as": in French, "à la
+        // mesure de" announces a quantity, not a list of nouns.
         exposureIs:
             'L’exposition d’un adjectif est le nombre de noms qui peuvent le tirer. Un '
             + 'chiffre bas n’est pas un défaut : c’est un mot que peu de noms peuvent '
@@ -168,7 +174,7 @@ export const fr: Copy = {
                 question: 'Est-ce que ça remplace ce que j’utilise ?',
                 answer:
                     'Non. Ça répond à un cas qu’une liste plate ne couvre pas : des noms où '
-                    + 'une paire fautive se remarquerait. Si une paire fautive passerait '
+                    + 'une paire fautive se remarquerait. Si une paire fautive passait '
                     + 'inaperçue chez vous, vous n’en avez pas besoin.',
             },
             {
@@ -202,12 +208,12 @@ export const fr: Copy = {
         criteriaMark: 'Les critères',
         criteriaHeading: 'Dix questions, chacune expliquée avant d’être employée',
         /**
-          * §6.7 — « si vous le croisez ailleurs » promet au lecteur ce qu’il RENCONTRERA, et
-          * ce qu’il rencontrera est anglais : la documentation de la bibliothèque, ses
-          * messages, les sources listées au bas de cette page. Donner ici une expression
-          * française sous cette promesse l’empêche de chercher. C’est le seul endroit de la
-          * version française où le mot anglais est le service rendu.
-          */
+         * §6.7 — "the term you will meet elsewhere" promises the reader what they WILL MEET,
+         * and what they will meet is English: the library's documentation, its messages, the
+         * sources listed at the foot of this page. Giving a French expression under that
+         * promise stops them searching. This is the one place in the French version where the
+         * English word is the service rendered.
+         */
         termElsewhere: (term: string): string =>
             `Le terme que vous croiserez ailleurs, en anglais comme partout où il est écrit : ${term}.`,
 
@@ -240,8 +246,8 @@ export const fr: Copy = {
     },
 
     home: {
-        // Le titre et la description sont ce qu'un résultat de recherche montre, et ils
-        // portaient le même défaut que l'accroche : le mécanisme avant le produit.
+        // The title and the description are what a search result shows, and they carried the
+        // same defect as the heading: the mechanism before the product.
         title: 'slugger — générateur de noms lisibles pour .NET',
         description:
             'Des noms lisibles pour vos environnements éphémères, vos exécutions et vos '
@@ -249,22 +255,21 @@ export const fr: Copy = {
             + 'prêts à l’emploi ou le vocabulaire que vous écrivez.',
         slotName: 'Tiré par le moteur, à la compilation',
         /**
-          * L'ANCIENNE ACCROCHE DISAIT UNE RÈGLE DU MOTEUR AVANT DE NOMMER LE PRODUIT.
-          * « slugger ne tire jamais une paire que vous n'avez pas autorisée » : « paire » ne
-          * prend un sens qu'à l'acte un, « autoriser » qu'à l'acte deux, et c'était la
-          * première phrase du site. Elle était écrite pour qui avait déjà lu la page.
-          *
-          * L'ordre est maintenant celui qu'un visiteur peut suivre : ce qu'il obtient, pour
-          * quoi, ce qu'il installe — et la personnalisation EN DERNIER, parce que la mettre
-          * devant la faisait passer pour obligatoire. Aucune règle du moteur ici : §6.7
-          * autorise « noms lisibles » comme entrée en matière, et l'acte un pose le terme
-          * « slug » dès qu'il montre la chose.
-          *
-          * Les trois destinations ne sont pas nouvelles : elles étaient enfouies dans la
-          * phrase de l'acte un qui définit un slug. Elles remontent ici, où elles servent à
-          * se reconnaître, plutôt que d'ouvrir une quatrième section — §9.2 veut une seule
-          * transformation, pas une succession de slides.
-          */
+         * THE OLD HEADING STATED A RULE OF THE ENGINE BEFORE NAMING THE PRODUCT.
+         * "slugger ne tire jamais une paire que vous n'avez pas autorisée": "paire" only
+         * acquires a meaning in act one, "autoriser" in act two, and it was the first
+         * sentence of the site. It was written for somebody who had already read the page.
+         *
+         * The order is now one a visitor can follow: what they get, what for, what they
+         * install — and the vocabulary they write LAST, because putting it in front made it
+         * look compulsory. No rule of the engine here: §6.7 allows "noms lisibles" as an
+         * entry in matter, and act one poses the term "slug" where it shows the thing.
+         *
+         * The three destinations are not new. They were buried in act one's sentence
+         * defining a slug, and they come up here, where they help a reader recognise
+         * themselves, rather than opening a fourth section — §9.2 wants one transformation,
+         * not a succession of slides.
+         */
         heading: 'Vos environnements de test méritent mieux que preview-7c9f21.',
         promise:
             'slugger tire des noms lisibles pour les choses qu’il faut bien nommer : un '
@@ -272,8 +277,8 @@ export const fr: Copy = {
             + 'une bibliothèque .NET, avec des thèmes prêts à l’emploi — ou le vocabulaire que '
             + 'vous écrivez.',
         ways: (): Sentence => [
-            // Le pronom de « Tirez-en un vous-même » n'avait pas de référent, et « déjà
-            // écrits » supposait su qu'un thème s'écrit.
+            // The pronoun in "Tirez-en un vous-même" had no referent, and "déjà écrits" assumed
+            // the reader knew a theme is written.
             { link: { href: '/playground/?lang=fr', label: 'Tirer un nom dans le navigateur' } },
             ' · ',
             { link: { href: '/fr/themes/', label: 'Les thèmes prêts à l’emploi' } },
@@ -326,8 +331,8 @@ export const fr: Copy = {
         mark: 'Acte un',
         heading: 'N’importe quel mot avec n’importe quel autre',
         theProblem: (): Sentence => [
-            // « noms » voulait dire *names* ici et *noun* trois lignes plus bas. C'est
-            // l'ambiguïté que §6.7 retire, survivante à l'énoncé du problème.
+            // "noms" meant *names* here and *noun* three lines below — the ambiguity §6.7
+            // removes, surviving in the statement of the problem.
             'Un générateur ordinaire tire ses adjectifs d’une liste plate, où tout va avec '
             + 'tout. '
             + 'La plupart des tirages sortent très bien. C’est précisément le problème : ',
@@ -400,7 +405,7 @@ export const fr: Copy = {
             + 'site est tiré dans le style que son propre thème déclare.',
         ],
         exitLead:
-            // « s'installe d'elle-même » se lisait « toute seule ». Le sens est : séparément.
+            // "s'installe d'elle-même" read as "installs itself". The sense is: separately.
             'Vous avez vu depuis quoi le moteur tire. La commande qui le pilote s’installe '
             + 'séparément.',
         exitExtra: 'Tous les thèmes intégrés ou écrits pour slugger',
@@ -426,14 +431,13 @@ export const fr: Copy = {
             + 'qu’un chiffre seul ne dit pas quoi corriger.',
 
         /**
-          * OÙ S'ARRÊTE LA CITATION, et c'est ce que la première version ne disait pas.
-          *
-          * « Ce qui suit n'est pas traduit » était suivi d'une phrase française — le
-          * verdict, qui est au site — puis de raisons anglaises, puis d'un tableau aux
-          * intitulés français et aux lignes anglaises. Le lecteur ne pouvait pas situer la
-          * frontière, donc ne savait pas à quoi la règle s'appliquait. Elle passe au milieu,
-          * et la note le dit.
-          */
+         * WHERE THE QUOTATION STOPS, which the first version did not say.
+         *
+         * "What follows is not translated" was followed by a French sentence — the verdict,
+         * which is the site's — then English reasons, then a table with French headings and
+         * English rows. A reader could not place the boundary, so could not tell what the
+         * rule applied to. It runs through the middle, and the note now says so.
+         */
         quotedFromTheEngine:
             'Les raisons ci-dessous, et les noms de règles du tableau, sont ceux que '
             + 'l’exécution imprime : ils ne sont pas traduits, parce qu’une seconde '

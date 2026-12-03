@@ -176,8 +176,10 @@ export const en = {
             'Where a rule measures its worst case ON something, the subject names it. Most '
             + 'rules measure the theme as a whole and have none.',
         charactersAre:
-            'The two character rules count a rendered slug of two and of three terms. The '
-            + 'limit is 63, the length of a DNS label — a whole slug is one.',
+            'The two character rules measure the longest a rendered slug can get: one for a '
+            + 'slug of two terms, one for a slug of three — which is why they have separate '
+            + 'worst cases. The limit is 63, the length of a DNS label, and a whole slug is '
+            + 'one.',
 
         exposureIs:
             "An adjective's exposure is the number of nouns that can draw it. A low figure is "
