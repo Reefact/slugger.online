@@ -222,7 +222,7 @@ export const en = {
         ],
 
         needMark: 'The need',
-        needHeading: 'Find yourself here first',
+        needHeading: 'What do you need?',
         // FIVE, and counted from the options below rather than written here: the slugger card
         // was added after this sentence and the figure stayed at four (§11.5).
         needLead:
@@ -274,23 +274,45 @@ export const en = {
     },
 
     home: {
-        title: 'slugger — readable names from a vocabulary you own',
+        // The title and the description are what a search result shows, and they carried
+        // the same defect as the heading: the mechanism before the product.
+        title: 'slugger — a readable-name generator for .NET',
         description:
-            'A .NET command and library that draw adjective-noun names from JSON themes, and '
-            + 'refuse a vocabulary that does not hold up.',
+            'Readable names for your short-lived environments, your runs and your test '
+            + 'resources. A .NET command and library, with themes ready to use or the '
+            + 'vocabulary you write yourself.',
         slotName: 'Drawn by the engine, at build time',
-        heading: 'You bring the words. slugger never draws a pair you didn\u2019t allow.',
+        /**
+          * THE OLD HEADING STATED A RULE OF THE ENGINE BEFORE NAMING THE PRODUCT.
+          * "slugger never draws a pair you didn't allow": "pair" only acquires a meaning in
+          * act one, "allow" in act two, and it was the first sentence of the site. It was
+          * written for somebody who had already read the page.
+          *
+          * The order is now one a visitor can follow: what they get, what for, what they
+          * install — and writing a vocabulary LAST, because putting it in front made it look
+          * compulsory. No rule of the engine here: §6.7 allows "readable names" as an entry
+          * in matter, and act one poses the term "slug" where it shows the thing.
+          *
+          * The three destinations are not new. They were buried in act one's sentence
+          * defining a slug; they come up here, where they help a reader recognise
+          * themselves, rather than opening a fourth section — §9.2 wants one transformation,
+          * not a succession of slides.
+          */
+        heading: 'Your test environments deserve better than preview-7c9f21.',
         /**
           * "refuse one" said nothing: ONE name, or one vocabulary? Both readings fit the
           * sentence, the nearer one is wrong, and it is the first line of the site (§6.7).
           */
         promise:
-            'A .NET command and library that draw readable names from a vocabulary you write — '
-            + 'and that refuse a vocabulary which does not hold up.',
+            'slugger draws readable names for the things that need one anyway: a short-lived '
+            + 'environment, a run, a test resource. A .NET command and library, with themes '
+            + 'ready to use — or the vocabulary you write yourself.',
         ways: (): Sentence => [
-            { link: { href: '/playground/', label: 'Draw one yourself' } },
+            // "Draw one yourself" left the pronoun to guess, and "already written" assumed
+            // the reader knew a theme is written.
+            { link: { href: '/playground/', label: 'Draw a name in your browser' } },
             ' \u00b7 ',
-            { link: { href: '/themes/', label: 'Themes already written' } },
+            { link: { href: '/themes/', label: 'Themes ready to use' } },
         ],
         // The seed is NOT run through `figure`. It is an identifier, not a quantity, and a
         // thousands separator in it would make it unusable for the one thing it exists for:
@@ -355,7 +377,9 @@ export const en = {
         mark: 'Act one',
         heading: 'Any word with any other',
         theProblem: (): Sentence => [
-            'Every name generator draws its adjective from a flat list, where anything goes '
+            // "name" meant *names* here and *noun* three lines below — the ambiguity §6.7
+            // removes, surviving in the statement of the problem.
+            'An ordinary generator draws its adjectives from a flat list, where anything goes '
             + 'with anything. Most draws come out fine. That is exactly the problem: ',
             { strong: 'the bad pair is rare, and you cannot tell which draw it will be.' },
         ],
@@ -455,7 +479,7 @@ export const en = {
         exitLead:
             'You have seen what writing a theme costs and what answers for it. The command is '
             + 'what measures and registers one.',
-        exitExtra: 'Themes already written, measured by the engine',
+        exitExtra: 'Themes ready to use, measured by the engine',
     },
 
     actTwo: {
@@ -491,7 +515,8 @@ export const en = {
         severalAtOnce:
             'Ask for several at once and each slug comes from one of them, picked in proportion '
             + 'to how many nouns it holds — so a large theme is drawn from more often than a '
-            + 'small one. Each theme stays a sealed vocabulary: two files may use the same '
+            + 'small one. Words from two themes are never combined: two files may use the '
+            + 'same '
             + 'category name without the slightest relation, because a draw never leaves one '
             + 'file.',
         styleTravels: (): Sentence => [
@@ -502,7 +527,9 @@ export const en = {
         ],
         // It said "you have seen the engine and the command that drives it" — and the command
         // had not appeared anywhere above this line. Its install box is what follows.
-        exitLead: 'You have seen what the engine draws from. The command that drives it installs on its own.',
+        exitLead:
+            'You have seen what the engine draws from. The command that drives it installs '
+            + 'separately.',
         exitExtra: 'Every theme built in or written for slugger',
     },
 };

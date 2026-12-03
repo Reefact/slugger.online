@@ -144,7 +144,7 @@ export const comparison: ComparisonCopy = {
             },
         },
         'by-how-much': {
-            label: 'De combien vous avez manqué',
+            label: 'L’écart aux seuils de validation',
             question:
                 'Quand quelque chose est refusé, l’outil dit-il à quelle distance vous êtes ?',
             explanation:
@@ -177,7 +177,7 @@ export const comparison: ComparisonCopy = {
                     'Une instance porte un vocabulaire ; un appelant peut en tenir plusieurs.',
                 slugger:
                     'Nommez plusieurs thèmes et le tirage est pondéré entre eux, chacun '
-                    + 'restant un vocabulaire scellé.',
+                    + 'restant indépendant.',
             },
         },
         uniqueness: {
