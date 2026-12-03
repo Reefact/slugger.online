@@ -176,7 +176,7 @@ export const fr: Copy = {
         ],
 
         needMark: 'Le besoin',
-        needHeading: 'Reconnaissez-vous d’abord ici',
+        needHeading: 'Quel est votre besoin ?',
         needLead:
             'Cinq situations, une par option. Comparer avant de reconnaître laquelle est la '
             + 'vôtre, c’est ainsi qu’un comparatif gaspille la minute de son lecteur.',
@@ -229,20 +229,43 @@ export const fr: Copy = {
     },
 
     home: {
-        title: 'slugger — des noms lisibles, tirés d’un vocabulaire qui est le vôtre',
+        // Le titre et la description sont ce qu'un résultat de recherche montre, et ils
+        // portaient le même défaut que l'accroche : le mécanisme avant le produit.
+        title: 'slugger — générateur de noms lisibles pour .NET',
         description:
-            'Une commande et une bibliothèque .NET qui tirent des noms adjectif-nom depuis des '
-            + 'thèmes JSON, et qui refusent un vocabulaire qui ne tient pas.',
+            'Des noms lisibles pour vos environnements éphémères, vos exécutions et vos '
+            + 'ressources de test. Une commande et une bibliothèque .NET, avec des thèmes '
+            + 'prêts à l’emploi ou le vocabulaire que vous écrivez.',
         slotName: 'Tiré par le moteur, à la compilation',
-        heading: 'Vous apportez les mots. slugger ne tire jamais une paire que vous n’avez pas '
-            + 'autorisée.',
+        /**
+          * L'ANCIENNE ACCROCHE DISAIT UNE RÈGLE DU MOTEUR AVANT DE NOMMER LE PRODUIT.
+          * « slugger ne tire jamais une paire que vous n'avez pas autorisée » : « paire » ne
+          * prend un sens qu'à l'acte un, « autoriser » qu'à l'acte deux, et c'était la
+          * première phrase du site. Elle était écrite pour qui avait déjà lu la page.
+          *
+          * L'ordre est maintenant celui qu'un visiteur peut suivre : ce qu'il obtient, pour
+          * quoi, ce qu'il installe — et la personnalisation EN DERNIER, parce que la mettre
+          * devant la faisait passer pour obligatoire. Aucune règle du moteur ici : §6.7
+          * autorise « noms lisibles » comme entrée en matière, et l'acte un pose le terme
+          * « slug » dès qu'il montre la chose.
+          *
+          * Les trois destinations ne sont pas nouvelles : elles étaient enfouies dans la
+          * phrase de l'acte un qui définit un slug. Elles remontent ici, où elles servent à
+          * se reconnaître, plutôt que d'ouvrir une quatrième section — §9.2 veut une seule
+          * transformation, pas une succession de slides.
+          */
+        heading: 'Vos environnements de test méritent mieux que preview-7c9f21.',
         promise:
-            'Une commande et une bibliothèque .NET qui tirent des noms lisibles depuis un '
-            + 'vocabulaire que vous écrivez — et qui refusent un vocabulaire qui ne tient pas.',
+            'slugger tire des noms lisibles pour les choses qu’il faut bien nommer : un '
+            + 'environnement éphémère, une exécution, une ressource de test. Une commande et '
+            + 'une bibliothèque .NET, avec des thèmes prêts à l’emploi — ou le vocabulaire que '
+            + 'vous écrivez.',
         ways: (): Sentence => [
-            { link: { href: '/playground/?lang=fr', label: 'Tirez-en un vous-même' } },
+            // Le pronom de « Tirez-en un vous-même » n'avait pas de référent, et « déjà
+            // écrits » supposait su qu'un thème s'écrit.
+            { link: { href: '/playground/?lang=fr', label: 'Tirer un nom dans le navigateur' } },
             ' · ',
-            { link: { href: '/fr/themes/', label: 'Les thèmes déjà écrits' } },
+            { link: { href: '/fr/themes/', label: 'Les thèmes prêts à l’emploi' } },
         ],
         everythingWasDrawn: (seed: number, pinnedTag: string): Sentence => [
             `Chaque slug de cette page a été tiré par le moteur à la compilation, graine ${seed}, `
@@ -292,7 +315,10 @@ export const fr: Copy = {
         mark: 'Acte un',
         heading: 'N’importe quel mot avec n’importe quel autre',
         theProblem: (): Sentence => [
-            'Tout générateur de noms tire son adjectif d’une liste plate, où tout va avec tout. '
+            // « noms » voulait dire *names* ici et *noun* trois lignes plus bas. C'est
+            // l'ambiguïté que §6.7 retire, survivante à l'énoncé du problème.
+            'Un générateur ordinaire tire ses adjectifs d’une liste plate, où tout va avec '
+            + 'tout. '
             + 'La plupart des tirages sortent très bien. C’est précisément le problème : ',
             { strong: 'la mauvaise paire est rare, et rien ne dit quel tirage ce sera.' },
         ],
@@ -324,7 +350,7 @@ export const fr: Copy = {
             + 'existe pour le cas où cela ne suffit pas.',
         ],
         exitLead:
-            'Si c’est tout ce qu’il vous fallait, vous pouvez vous arrêter de lire ici. Le '
+            'Si c’est tout ce qu’il vous fallait, vous pouvez en rester là. Le '
             + 'moteur tire depuis un vocabulaire qui est le vôtre, depuis C# ou depuis un '
             + 'terminal.',
     },
@@ -352,7 +378,8 @@ export const fr: Copy = {
         severalAtOnce:
             'Demandez-en plusieurs à la fois et chaque slug vient de l’un d’eux, tiré en '
             + 'proportion du nombre de noms qu’il porte — un grand thème sort donc plus souvent '
-            + 'qu’un petit. Chaque thème reste un vocabulaire scellé : deux fichiers peuvent '
+            + 'qu’un petit. Les mots de deux thèmes ne sont jamais combinés : deux fichiers '
+            + 'peuvent '
             + 'employer le même nom de catégorie sans le moindre rapport, parce qu’un tirage ne '
             + 'quitte jamais un fichier.',
         styleTravels: (): Sentence => [
@@ -362,8 +389,9 @@ export const fr: Copy = {
             + 'site est tiré dans le style que son propre thème déclare.',
         ],
         exitLead:
+            // « s'installe d'elle-même » se lisait « toute seule ». Le sens est : séparément.
             'Vous avez vu depuis quoi le moteur tire. La commande qui le pilote s’installe '
-            + 'd’elle-même.',
+            + 'séparément.',
         exitExtra: 'Tous les thèmes intégrés ou écrits pour slugger',
     },
 

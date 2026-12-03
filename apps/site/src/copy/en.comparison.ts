@@ -137,7 +137,7 @@ export const comparison: ComparisonCopy = {
             },
         },
         'by-how-much': {
-            label: 'By how much you missed',
+            label: 'The gap to the validation floors',
             question: 'When something is refused, does the tool say how far off you are?',
             explanation:
                 'Yes or no tells an author to go back to the file. A number tells them what to '
@@ -166,7 +166,7 @@ export const comparison: ComparisonCopy = {
                 haikunator: 'One instance holds one vocabulary; a caller can hold several.',
                 slugger:
                     'Name several themes and the draw is weighted across them, each staying a '
-                    + 'sealed vocabulary.',
+                    + 'independent.',
             },
         },
         uniqueness: {
