@@ -156,7 +156,15 @@
                         what folds are this page's business; every sentence inside them is the
                         engine's, word for word (§10.4).
                     *@
-                    <p class="verdict @(analysis.IsAccepted ? "verdict--accepted" : "verdict--refused")" data-verdict>
+                    @*
+                        `data-verdict` CARRIES THE VERDICT, rather than being a bare marker the
+                        checks then read a sentence out of. Three of them were matching an
+                        English word of this page's prose — "refused", "accepted", "waived" —
+                        so rewording the sentence broke a check that had nothing to say about
+                        the wording, and no check at all covered the French page's verdict.
+                    *@
+                    <p class="verdict @(analysis.IsAccepted ? "verdict--accepted" : "verdict--refused")"
+                       data-verdict="@VerdictOf(analysis)">
                         @if (analysis.IsAccepted)
                         {
                             @($"\u201c{analysis.Name}\u201d {(analysis.FloorsWaived ? _copy.AcceptedWaived : _copy.AcceptedAsItIs)}")
@@ -421,6 +429,20 @@
     }
 
     /// <summary>The language asked for in the address, or null for the default.</summary>
+    /// <summary>
+    ///     The verdict as a word, for the attribute that carries it.
+    /// </summary>
+    /// <remarks>
+    ///     Not the sentence: three browser checks used to read an English word out of this
+    ///     page's prose, so rewording a sentence broke a check with nothing to say about
+    ///     wording — and no check covered the French page's verdict at all.
+    /// </remarks>
+    private static string VerdictOf(ThemeAnalysis analysis) {
+        if (!analysis.IsAccepted) { return "refused"; }
+
+        return analysis.FloorsWaived ? "waived" : "accepted";
+    }
+
     private string? Language() {
         foreach (string pair in new Uri(Navigation.Uri).Query.TrimStart('?').Split('&')) {
             if (pair.StartsWith("lang=", StringComparison.Ordinal)) { return pair["lang=".Length..]; }

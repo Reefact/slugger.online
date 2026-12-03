@@ -111,7 +111,7 @@ test('a theme the visitor opens is refused with its reasons, measured, and drawn
     await paste(hasty);
     await yours.getByRole('button', { name: 'Measure this theme' }).click();
 
-    await expect(page.locator('[data-verdict]')).toContainText('refused');
+    await expect(page.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'refused');
 
     const reasons = page.locator('[data-reasons] li');
     await expect(reasons.first()).toBeVisible();
@@ -134,7 +134,7 @@ test('a theme the visitor opens is refused with its reasons, measured, and drawn
     await yours.getByRole('checkbox', { name: '--allow-small-theme' }).check();
     await expect(reasons).not.toHaveCount(counted);
     expect(await reasons.count()).toBeLessThan(counted);
-    await expect(page.locator('[data-verdict]')).toContainText('refused');
+    await expect(page.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'refused');
 
     // A theme that does load is drawn without leaving the page (§10.2). Taken from the
     // artefact rather than written here: a theme invented for a test is still an invented
@@ -142,7 +142,7 @@ test('a theme the visitor opens is refused with its reasons, measured, and drawn
     await paste(readFileSync('dist/playground/themes/cocktails.json', 'utf8'));
     await yours.getByRole('button', { name: 'Measure' }).click();
 
-    await expect(page.locator('[data-verdict]')).toContainText('accepted');
+    await expect(page.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'accepted');
     await expect(page.locator('[data-slug]')).not.toBeEmpty();
     await expect(page.locator('[data-refusal]')).toHaveCount(0);
 
@@ -186,7 +186,7 @@ test('waiving the floors makes a theme refused only for its size drawable', asyn
     }, small);
     await yours.getByRole('button', { name: 'Measure' }).click();
 
-    await expect(page.locator('[data-verdict]')).toContainText('refused');
+    await expect(page.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'refused');
 
     const reasons = page.locator('[data-reasons] li');
     const counted = await reasons.count();
@@ -197,7 +197,7 @@ test('waiving the floors makes a theme refused only for its size drawable', asyn
 
     // Every reason it had was a floor, so the waiver clears all of them — and the theme is
     // then drawable, which is the half §10.2 asks for and nothing asserted.
-    await expect(page.locator('[data-verdict]')).toContainText('waived');
+    await expect(page.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'waived');
     await expect(reasons).toHaveCount(0);
     await expect(page.locator('[data-slug]')).not.toBeEmpty();
     await expect(page.locator('[data-refusal]')).toHaveCount(0);
@@ -324,7 +324,7 @@ test('a file too large to read is refused, and the page still works', async ({ p
     // Still usable: a theme opened afterwards is read and measured as if nothing had happened.
     await picker.setInputFiles('apps/site/src/themes/hasty.json');
 
-    await expect(page.locator('[data-verdict]')).toContainText('refused');
+    await expect(page.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'refused');
     await expect(page.locator('[data-reasons] li').first()).toBeVisible();
 });
 
@@ -423,17 +423,27 @@ test("a theme's page is keyed on its file name and shows the engine's own figure
 
     await expect(page.locator('.score')).toBeVisible();
 
-    // One row per rule the engine applied, each with a worst case, a floor and a margin.
+    // One row per rule the engine applied, each with a worst case, a limit, a margin and the
+    // subject the worst case was measured on.
     const rows = page.locator('.score tbody tr');
     await expect(rows).not.toHaveCount(0);
 
     const firstRow = rows.first();
-    await expect(firstRow.locator('td')).toHaveCount(3);
+    await expect(firstRow.locator('td')).toHaveCount(4);
 
     // The margin's sign is written out, so the colour is never the only thing saying it
     // (§13.4) — and it is ADJACENT to its number. "+ 4,506" reads as two things; the sign
-    // belongs to the figure.
-    await expect(page.locator('.score tbody td').last()).toHaveText(/^\s*[+-][0-9]/);
+    // belongs to the figure. Addressed by position rather than with `.last()`: the subject
+    // column now sits behind it.
+    await expect(page.locator('.score tbody tr').first().locator('td').nth(2))
+        .toHaveText(/^\s*[+-][0-9]/);
+
+    // §6.7 — the subject has its OWN cell. It used to be printed inside the worst case, next
+    // to the figure, with no column saying what it was, which is the defect this guards: a
+    // worst-case cell holds a figure and nothing else.
+    for (const cell of await page.locator('.score tbody tr').all()) {
+        await expect(cell.locator('td').first()).toHaveText(/^[0-9][0-9,]*$/);
+    }
 
     // Samples drawn at build time by the engine, in the theme's own style.
     await expect(page.locator('.samples-wide li')).not.toHaveCount(0);

@@ -361,6 +361,24 @@ while IFS= read -r page; do
 done < <(grep -rl '/playground/' dist/fr --include='*.html' 2>/dev/null || true)
 if [[ -z $unhanded ]]; then ok; else bad "opens an English playground: $unhanded"; fi
 
+# §13.3 — the playground asks for no culture by name.
+#
+# It is published with InvariantGlobalization, which is what keeps ICU's data out of a payload
+# this section budgets. In that mode CultureInfo.GetCultureInfo("en") throws, and it threw at
+# the first render: the page loaded, the theme list stayed empty, nothing drew. Nine browser
+# checks caught it and nothing earlier could have, because a culture name is valid C#, compiles
+# without a warning, and works on any server.
+#
+# This reads the SOURCE rather than the artefact, which is unusual here and deliberate: by the
+# time it is in the artefact it is a minified identifier, and the cost of catching it in a
+# browser is nine timeouts of ninety seconds each.
+check "the playground asks for no culture by name (§13.3)"
+# Comments are skipped: the remark on Figure names the call it must not make, which is how
+# the reason stays where the next reader of that method will find it.
+named_culture="$(grep -rnE 'GetCultureInfo|new CultureInfo|CreateSpecificCulture' apps/playground --include='*.cs' --include='*.razor' \
+    | grep -vE ':[0-9]+:[[:space:]]*(///|//|\*|@\*)' || true)"
+if [[ -z $named_culture ]]; then ok; else bad "invariant globalization refuses these at runtime: $named_culture"; fi
+
 # §6.5 — the page a reader reaches without choosing it. A request matching no asset is
 # rewritten to the nearest 404.html walking up the path, so /fr/anything is answered by
 # dist/fr/404.html — and only if that file is in the artefact. Nothing else fails when it is

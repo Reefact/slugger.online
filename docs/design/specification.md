@@ -1721,6 +1721,7 @@ transformés en contrôles ; il est aussi la liste de ce qu'on saura *ne pas* av
 | Une clé de texte présente dans une langue et absente de l'autre | 6.2 | Erreur de compilation : une langue déclare, l'autre implémente |
 | Une route française qui mène à une route anglaise sans le dire | 6.5, 5.7 | Vérification de l'artefact |
 | Une adresse introuvable sous `/fr/` répondue en anglais | 6.5 | Vérification de l'artefact |
+| Une culture demandée par son nom, sous globalisation invariante | 13.3 | Vérification de l'artefact |
 | Une page d'erreur qui propose de montrer « la même page » ailleurs | 6.5, 5.7 | Vérification de l'artefact |
 | Un second dessin sur une page, ou un dessin qu'un texte touche | 5.8 | Test de navigateur, sur les pixels peints |
 | Budgets de taille et de délai, playground compris | 13.3 | Mesuré à chaque build |

@@ -85,15 +85,54 @@ internal sealed record PlaygroundCopy {
     /// <summary>A term standing in front of a noun it never reaches.</summary>
     internal required Func<string, string, string> CannotStandBefore { get; init; }
 
-    /// <summary>A figure, spelled the way this language spells figures.</summary>
+    /// <summary>The character this language puts between groups of three digits.</summary>
+    internal required string GroupSeparator { get; init; }
+
+    /// <summary>
+    ///     A figure, spelled the way this language spells figures.
+    /// </summary>
+    /// <remarks>
+    ///     <para>
+    ///         GROUPED BY HAND, and not as an optimisation. The playground is published with
+    ///         <c>InvariantGlobalization</c> (Directory.Build.props), which is what keeps ICU's
+    ///         data out of a payload §13.3 budgets — and in that mode
+    ///         <c>CultureInfo.GetCultureInfo("en")</c> throws
+    ///         <c>CultureNotFoundException</c>.
+    ///     </para>
+    ///     <para>
+    ///         It did throw, on the first render, and took the whole component down with it: the
+    ///         page loaded, the theme list stayed empty, the draw button stayed disabled and
+    ///         nothing was ever drawn. Nine browser checks caught it. Nothing before them could
+    ///         have — a culture name is valid C#, compiles, and works on any server.
+    ///     </para>
+    ///     <para>
+    ///         The separators are the ones <c>Number.toLocaleString</c> returns for the same
+    ///         locales, so a figure read on a page and the same figure read here are spelled
+    ///         identically: a comma for English, a narrow no-break space (U+202F) for French.
+    ///     </para>
+    /// </remarks>
     internal string Figure(long value) {
-        return value.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo(Locale));
+        string digits = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        bool negative = digits.StartsWith('-');
+
+        if (negative) { digits = digits[1..]; }
+
+        System.Text.StringBuilder grouped = new();
+
+        for (int index = 0; index < digits.Length; index += 1) {
+            if (index > 0 && (digits.Length - index) % 3 == 0) { grouped.Append(GroupSeparator); }
+
+            grouped.Append(digits[index]);
+        }
+
+        return negative ? $"-{grouped}" : grouped.ToString();
     }
 
     #region Static members
 
     private static readonly PlaygroundCopy English = new() {
         Locale = "en",
+        GroupSeparator = ",",
         Playground = "Playground",
         DrawnByTheEngine = "Drawn in your browser, by the engine itself",
         DrawAnother = "Draw another",
@@ -152,6 +191,7 @@ internal sealed record PlaygroundCopy {
 
     private static readonly PlaygroundCopy French = new() {
         Locale = "fr",
+        GroupSeparator = "\u202f",
         Playground = "Playground",
         DrawnByTheEngine = "Tiré dans votre navigateur, par le moteur lui-même",
         DrawAnother = "Tirer encore",
