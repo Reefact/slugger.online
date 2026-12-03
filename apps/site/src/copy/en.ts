@@ -87,6 +87,20 @@ export const en = {
       * the one place a reader sees both the package id and the word, so the tie is made here
       * rather than repeated in prose (§6.7).
       */
+    /**
+      * The copy button, which no template renders: `scripts/copy.ts` creates it when the
+      * clipboard is available. Its words were written into that script, where §6.2's check
+      * never looked — it reads `.astro` and `.razor` — so the French page offered an English
+      * button. They travel to the script as data attributes, because the policy allows no
+      * inline script to carry them (§13.2).
+      */
+    copyButton: {
+        label: 'Copy',
+        copied: 'Copied',
+        /** Named for a screen reader, which hears "Copy" with no idea what of. */
+        describe: (command: string): string => `Copy the command: ${command}`,
+    },
+
     packages: {
         Slugger: { label: 'The command' },
         'Slugger.Core': { label: 'The engine — the library itself' },

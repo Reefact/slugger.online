@@ -65,6 +65,12 @@ export const fr: Copy = {
         noDescription: 'Ce thème ne déclare aucune description.',
     },
 
+    copyButton: {
+        label: 'Copier',
+        copied: 'Copié',
+        describe: (command: string): string => `Copier la commande : ${command}`,
+    },
+
     packages: {
         Slugger: { label: 'La commande' },
         'Slugger.Core': { label: 'Le moteur — la bibliothèque elle-même' },

@@ -404,6 +404,60 @@ for page in dist/404.html dist/fr/404.html; do
 done
 if [[ -z $switching ]]; then ok; else bad "offers to switch to nothing: $switching"; fi
 
+# §6.5 — a French page links inside French, wherever French exists.
+#
+# The playground check above covers the one target that CANNOT take a prefix. This covers the
+# opposite mistake and the one that actually shipped: a hard-coded link to a target that does
+# have a French route. The theme pages having no French route made it look reasonable for a
+# theme link to be English — but the CATALOGUE has one, so a French label leading to
+# /themes/ is the silent switch §5.7 refuses rather than the case §6.5 allows.
+#
+# TWO EXEMPTIONS, and the first version of this check had neither, so it reported the one
+# link that is meant to cross: the language switch. A link carrying `hreflang` says which
+# language it leads to, which is the whole of what §6.5 asks; and the head's `alternate` is
+# not a link a reader follows. Everything else in the body is a crossing.
+#
+# Read off the artefact: whatever a component intended, this is what a reader can click.
+check "every French page links inside French where French exists (§6.5)"
+crossing="$(python3 -I - <<'CROSSING'
+import pathlib, re
+
+found = []
+
+for page in sorted(pathlib.Path("dist/fr").rglob("*.html")):
+    html = page.read_text(encoding="utf-8")
+
+    # The head is metadata, not navigation.
+    html = re.sub(r"<head\b[^>]*>.*?</head>", " ", html, flags=re.S | re.I)
+
+    for tag in re.findall(r"<a\b[^>]*>", html, flags=re.I):
+        # A link that names the language it leads to is not leaving French in silence.
+        if re.search(r"\bhreflang\s*=", tag, flags=re.I):
+            continue
+
+        href = re.search(r"\bhref\s*=\s*\"([^\"]*)\"", tag)
+
+        if href is None:
+            continue
+
+        target = href.group(1)
+
+        if not target.startswith("/") or target.startswith("/fr/"):
+            continue
+
+        # Does this target have a French route at all? If not, §6.5 allows the link.
+        bare = target.split("?")[0].split("#")[0]
+        french = pathlib.Path("dist/fr") / bare.strip("/")
+
+        if (french / "index.html").is_file() or french.with_suffix(".html").is_file():
+            found.append(f"{page} -> {target}")
+
+for line in found:
+    print(line)
+CROSSING
+)"
+if [[ -z $crossing ]]; then ok; else bad "leaves French without saying so:"$'\n'"$crossing"; fi
+
 # §8.5 — the mark. The reference check above already proves the three files are in the
 # artefact; this one proves every page still asks for them. The two failures it is for: a
 # layout that loses a link in a refactor, and the playground drifting away from the site it

@@ -200,8 +200,8 @@ internal sealed record PlaygroundCopy {
         ThemesHeading = "Thèmes",
         ThemesLeadBefore = "Les thèmes du catalogue, au tag depuis lequel ce site a été "
                          + "construit. Cochez-en plusieurs et le moteur tire de tous à la fois, "
-                         + "exactement comme ",
-        ThemesLeadAfter = " répété le fait.",
+                         + "comme lorsque vous passez l’option ",
+        ThemesLeadAfter = " plusieurs fois.",
         OptionsHeading = "Options",
         OptionsLead = "Les options qu’offre la ligne de commande, lues depuis la commande "
                     + "elle-même plutôt que recopiées ici. Une option est éteinte tant que vous "
