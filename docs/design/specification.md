@@ -1726,6 +1726,7 @@ transformés en contrôles ; il est aussi la liste de ce qu'on saura *ne pas* av
 | Une chaîne affichée écrite en dur dans un composant | 6.2 | Échec de build |
 | Une chaîne affichée écrite en dur dans un script client | 6.2 | Échec de build |
 | Un libellé court, ou un attribut lu à voix haute, écrit en dur | 6.2 | Échec de build |
+| Un contrôle de §6.2 qui rate un cas en silence | 6.2, 16 | Échec de build : il passe ses propres fixtures d'abord |
 | Un synonyme du site pour une notion que la bibliothèque a nommée | 6.7 | Échec de build |
 | Une clé de texte présente dans une langue et absente de l'autre | 6.2 | Erreur de compilation : une langue déclare, l'autre implémente |
 | Une route française qui mène à une route anglaise sans le dire | 6.5, 5.7 | Vérification de l'artefact |
