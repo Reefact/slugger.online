@@ -1,17 +1,18 @@
 /**
- * Les mots du comparatif, en français — spécification §11, §6.2.
+ * The comparison's words, in French — specification §11, §6.2.
  *
- * Le type `ComparisonCopy` impose qu’un axe déclaré par `comparison.ts` porte ici un
- * intitulé, une question et une explication, plus une note par option : §11.4 n’est pas une
- * règle que l’anglais seul doit tenir. Un axe ajouté là-bas et non enseigné ici ne compile
- * pas.
+ * The `ComparisonCopy` type requires an axis declared by `comparison.ts` to carry a label,
+ * a question and an explanation here, plus one note per option: §11.4 is not a rule for
+ * English alone to keep. An axis added there and not taught here does not compile.
  *
- * Les libellés de sources ne sont pas traduits : ce sont les titres que leurs auteurs ont
- * donnés à leurs documents (§6.4).
+ * Source labels are not translated: they are the titles their authors gave their own
+ * documents (§6.4).
  *
- * Typographie : l’apostrophe est courbe, et une espace insécable (U+00A0) précède les
- * deux-points, le point-virgule, le point d’interrogation et le point d’exclamation.
- * Sans elle, la ponctuation se retrouve seule en début de ligne.
+ * Typography: a curly apostrophe, and a no-break space (U+00A0) before a colon, a
+ * semicolon, a question mark and an exclamation mark. Without it, the punctuation ends up
+ * alone at the start of a line.
+ *
+ * THE PROSE IN THIS FILE IS FRENCH; ITS COMMENTS ARE NOT — §1.3.
  */
 
 import type { ComparisonCopy } from './comparison.types';
@@ -69,9 +70,9 @@ export const comparison: ComparisonCopy = {
                 'Sur une liste plate, chaque adjectif peut rencontrer chaque nom. La plupart '
                 + 'des tirages sortent très bien. Le mauvais est rare, et rien ne dit lequel '
                 + 'ce sera.',
-            // §6.7 — « le terme que vous croiserez ailleurs » promet ce que le lecteur
-            // RENCONTRERA, et il le rencontrera en anglais. Traduire le terme sous cette
-            // promesse était un demi-correctif : la phrase se démentait elle-même.
+            // §6.7 — "the term you will meet elsewhere" promises what the reader WILL MEET, and
+            // they will meet it in English. Translating the term under that promise was a
+            // half-fix: the sentence contradicted itself.
             term: 'Restriction by shared category',
             example:
                 'thundering-moon se lit mal ; weeping-willow non. Une liste plate ne peut pas '
@@ -186,9 +187,8 @@ export const comparison: ComparisonCopy = {
         uniqueness: {
             label: 'Deux tirages donnant le même slug',
             question: 'Le résultat est-il garanti unique ?',
-            // Une notion, un mot : ce critère appelait la même chose un suffixe dans son
-            // explication et un jeton dans deux de ses cellules (§6.7). Le mot de la
-            // bibliothèque est « jeton ».
+            // One notion, one word: this criterion called the same thing a suffix in its
+            // explanation and a token in two of its cells (§6.7). The library's word is token.
             explanation:
                 'Un vocabulaire est fini, donc un slug qui en sort peut se répéter. Un jeton — '
                 + 'quelques caractères tirés au hasard derrière le nom — rend une collision '
